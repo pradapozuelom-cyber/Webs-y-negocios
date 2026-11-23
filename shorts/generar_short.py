@@ -30,6 +30,8 @@ FONT_BLACK = "/usr/share/fonts/opentype/inter/Inter-Black.otf"
 FONT_BOLD = "/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf"
 
 TEMAS = {
+    "negocio": {"bg1": (12, 28, 66), "bg2": (31, 78, 156), "acento": (240, 183, 57),
+                "tag": (240, 183, 57), "etiqueta": "SEVILLA", "marca": "WEBS Y NEGOCIOS"},
     "ciencia": {"bg1": (8, 20, 52), "bg2": (18, 70, 110), "acento": (255, 214, 10),
                 "tag": (0, 200, 170), "etiqueta": "CIENCIA"},
     "gta": {"bg1": (24, 8, 48), "bg2": (120, 20, 90), "acento": (255, 214, 10),
@@ -264,9 +266,11 @@ def dibujar_cabecera(img, d, tema, progreso):
     d.rounded_rectangle([60, 70, W - 60, 82], 6, fill=(255, 255, 255, 50))
     d.rounded_rectangle([60, 70, 60 + max(12, (W - 120) * progreso), 82], 6, fill=tema["acento"])
     # marca
-    d.rounded_rectangle([60, 115, 470, 195], 40, fill=(10, 14, 40, 220), outline=tema["acento"], width=3)
+    marca_txt = tema.get("marca", "LO ÚLTIMO Y YA")
+    fm = font(FONT_BLACK, 38)
+    d.rounded_rectangle([60, 115, 170 + d.textlength(marca_txt, font=fm), 195], 40, fill=(10, 14, 40, 220), outline=tema["acento"], width=3)
     rayo(d, 82, 127, 56, tema["acento"])
-    d.text((150, 133), "LO ÚLTIMO Y YA", font=font(FONT_BLACK, 38), fill=(255, 255, 255))
+    d.text((150, 133), marca_txt, font=fm, fill=(255, 255, 255))
     # etiqueta de tema
     f = font(FONT_BLACK, 36)
     tw = d.textlength(tema["etiqueta"], font=f)
@@ -339,7 +343,9 @@ def dibujar_subtitulos(base, palabras, t, tema):
 # ---------------------------------------------------------------- principal
 def main(ruta):
     guion = json.loads(Path(ruta).read_text(encoding="utf-8"))
-    tema = TEMAS[guion.get("tema", "ciencia")]
+    tema = dict(TEMAS[guion.get("tema", "ciencia")])
+    if guion.get("marca"):
+        tema["marca"] = guion["marca"]
     voz = guion.get("voz", "es-ES-AlvaroNeural")
     rate = guion.get("velocidad", "+12%")
     pitch = guion.get("tono", "+0Hz")

@@ -1,0 +1,18 @@
+{
+  "id": "anuncio_webs_y_negocios",
+  "tema": "negocio",
+  "voz": "es-ES-AlvaroNeural",
+  "velocidad": "+10%",
+  "segmentos": [
+    {"tipo": "gancho", "grande": "?", "titulo": "¿Tienes un negocio en Sevilla?",
+     "voz": "¿Tienes un negocio en Sevilla y nadie te ve en redes? Escucha esto."},
+    {"grande": "1", "titulo": "Vídeos como este", "titulo_color": "acento",
+     "voz": "Te hacemos vídeos como este, con voz, subtítulos y tus precios, listos para Instagram y TikTok."},
+    {"grande": "2", "titulo": "Desde 30 €", "titulo_color": "acento",
+     "voz": "Desde treinta euros el vídeo, o cuatro vídeos al mes por cien euros."},
+    {"grande": "3", "titulo": "Tu web desde 199 €", "titulo_color": "acento",
+     "voz": "Y si no tienes página web, te la hacemos desde ciento noventa y nueve euros, con WhatsApp, horario y mapa."},
+    {"tipo": "cta", "grande": "+", "titulo": "WhatsApp 644\u00a0168\u00a0165",
+     "voz": "Escríbenos por WhatsApp al seis, cuatro, cuatro, uno, seis, ocho, uno, seis, cinco, y te hacemos un vídeo de muestra gratis."}
+  ]
+}
