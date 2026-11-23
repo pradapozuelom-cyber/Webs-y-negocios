@@ -1,0 +1,36 @@
+{
+  "id": "salero_novedades_invierno",
+  "marca": "Salero",
+  "sub_marca": "Sevilla · Pino Montano",
+  "color": [110, 28, 45],
+  "dorado": [226, 190, 130],
+  "voz_tts": "es-ES-ElviraNeural",
+  "velocidad": "+6%",
+  "segmentos": [
+    {"foto": "../tienda_salero/fotos/oxford_espalda.jpg", "etiqueta": "Recién llegado", "titulo": "Novedades de invierno",
+     "voz": "Si eres de Sevilla, apunta: ya han llegado las novedades de invierno a Salero."},
+    {"foto": "../tienda_salero/fotos/oxford.jpg", "titulo": "Chaqueta Oxford", "detalle": "Corte entallado · botones de pasamanería", "precio": "39,95 €",
+     "voz": "La chaqueta Oxford, entallada y elegante, para ir perfecta cualquier día."},
+    {"foto": "../tienda_salero/fotos/siena.jpg", "titulo": "Chaqueta Siena", "detalle": "Con cuello de pelo", "precio": "39,95 €",
+     "voz": "La chaqueta Siena, con ese cuello de pelo que lo cambia todo."},
+    {"foto": "../tienda_salero/fotos/balaclava.jpg", "etiqueta": "Tendencia", "titulo": "Balaclavas Irina", "detalle": "5 colores", "precio": "12,95 €",
+     "voz": "Las balaclavas que se llevan este invierno, en cinco colores."},
+    {"foto": "../tienda_salero/fotos/poncho.jpg", "titulo": "Poncho Nivi", "detalle": "Con volantes", "precio": "22,95 €",
+     "voz": "El poncho Nivi, comodísimo y con mucho estilo."},
+    {"foto": "../tienda_salero/fotos/bolso_maison.jpg", "titulo": "Bolso Maison", "detalle": "Negro, topo, camel, chocolate y verde", "precio": "39,95 €",
+     "voz": "Y el bolso Maison, que pega con todo."},
+    {"foto": "../tienda_salero/fotos/prendas10.jpg", "etiqueta": "Chollo", "titulo": "Prendas a 10 €", "detalle": "Faldas, pantalones, blusas y camisetas", "precio": "10 €",
+     "voz": "Ojo, que también tienen prendas a solo diez euros."},
+    {"foto": "../tienda_salero/fotos/martina.jpg", "cierre": true, "min": 4.5,
+     "voz": "Ven a verlas a Salero, en Pino Montano, o pídelas en salerocomplementos punto com. Envíos a toda España."}
+  ],
+  "cierre": [
+    ["SALERO", "titulo", "blanco"],
+    ["ropa y complementos", "sub", "dorado"],
+    ["C/ Corral del Agua, 11", "dato", "blanco"],
+    ["Pino Montano · Sevilla", "dato", "blanco"],
+    ["", "dato", "blanco"],
+    ["salerocomplementos.com", "web", "dorado"],
+    ["Envíos a toda España", "dato", "blanco"]
+  ]
+}
