@@ -1,0 +1,405 @@
+<title>Webs y Negocios Sevilla</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: escaparate de barrio — portada con dos móviles reproduciendo, después pasos, tarifas por bloques y una web de ejemplo dentro de un móvil. */
+:root {
+  --bg: #fbfaf7;
+  --surface: #ffffff;
+  --ink: #142036;
+  --muted: #5a6478;
+  --line: #e3e1da;
+  --azulejo: #1f4e9c;
+  --azulejo-soft: #e8eef9;
+  --albero: #e0a526;
+  --albero-ink: #3a2a05;
+  --albero-soft: #fbf1d9;
+  --ok: #1d7a4c;
+  --phone: #0d1424;
+  --font-display: "Bricolage Grotesque", "Inter", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1523; --surface: #161f33; --ink: #eef1f7; --muted: #a3adc2; --line: #273350;
+    --azulejo: #7fa6ef; --azulejo-soft: #1a2846; --albero: #f0b739; --albero-ink: #2a1e02; --albero-soft: #2e2510;
+    --ok: #5cc493; --phone: #05080f; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1523; --surface: #161f33; --ink: #eef1f7; --muted: #a3adc2; --line: #273350;
+  --azulejo: #7fa6ef; --azulejo-soft: #1a2846; --albero: #f0b739; --albero-ink: #2a1e02; --albero-soft: #2e2510;
+  --ok: #5cc493; --phone: #05080f; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.55; }
+.wrap { max-width: 1080px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+section { padding-block: 56px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; line-height: 1.08; }
+h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 800; letter-spacing: -0.02em; }
+h3 { font-size: 1.25rem; font-weight: 700; }
+p { margin: 0; }
+.lede { color: var(--muted); max-width: 60ch; font-size: 1.05rem; }
+.eyebrow { font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--azulejo); }
+.head { display: grid; gap: 12px; margin-bottom: 32px; }
+
+/* Portada */
+.hero { padding-block: 40px 56px; }
+.hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; }
+.brand { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 800; font-size: 1.15rem; margin-bottom: 36px; }
+.brand-mark { width: 34px; height: 34px; border-radius: 9px; background: var(--azulejo); display: grid; place-items: center; }
+.brand-mark svg { width: 18px; height: 18px; }
+.hero h1 { font-size: clamp(2.4rem, 6vw, 4.2rem); font-weight: 800; letter-spacing: -0.03em; }
+.hero h1 mark { background: linear-gradient(transparent 58%, var(--albero) 58%, var(--albero) 92%, transparent 92%); color: inherit; padding: 0 .08em; }
+.hero .lede { margin-top: 20px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.chip { font-size: .85rem; font-weight: 600; padding: 6px 12px; border-radius: 999px; background: var(--azulejo-soft); color: var(--azulejo); }
+.cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 1rem; padding: 14px 22px; border-radius: 12px; text-decoration: none; border: 0; cursor: pointer; font-family: inherit; }
+.btn-primary { background: var(--albero); color: var(--albero-ink); }
+.btn-ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--line); }
+.btn:focus-visible, button:focus-visible { outline: 3px solid var(--azulejo); outline-offset: 3px; }
+
+.phones { display: flex; justify-content: center; gap: 18px; }
+.phone { width: 210px; max-width: 46%; aspect-ratio: 9 / 19; background: var(--phone); border-radius: 30px; padding: 8px; box-shadow: 0 24px 50px -20px rgba(10, 20, 40, .45); flex-shrink: 1; }
+.phone:nth-child(2) { transform: translateY(36px); }
+.phone video, .phone .screen { width: 100%; height: 100%; object-fit: cover; border-radius: 23px; display: block; background: #000; }
+
+/* Muestras */
+.samples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.sample { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 20px; align-items: start; padding: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; }
+.sample video { width: 100%; aspect-ratio: 9 / 16; border-radius: 12px; background: #000; display: block; }
+.sample .tag { font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.sample h3 { margin: 6px 0 10px; }
+.sample ul { margin: 12px 0 0; padding-left: 18px; color: var(--muted); font-size: .95rem; display: grid; gap: 4px; }
+.stat { display: inline-flex; align-items: baseline; gap: 6px; margin-top: 14px; font-family: var(--font-display); }
+.stat b { font-size: 1.6rem; font-variant-numeric: tabular-nums; }
+.stat span { color: var(--muted); font-size: .9rem; font-family: var(--font-body); }
+
+/* Pasos */
+.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; counter-reset: paso; list-style: none; padding: 0; margin: 0; }
+.steps li { counter-increment: paso; padding-top: 18px; border-top: 3px solid var(--azulejo); display: grid; gap: 8px; align-content: start; }
+.steps li::before { content: "Paso " counter(paso); font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--azulejo); }
+.steps p { color: var(--muted); font-size: .95rem; }
+
+/* Tarifas */
+.tabs { display: inline-flex; padding: 4px; background: var(--azulejo-soft); border-radius: 12px; gap: 4px; margin-bottom: 24px; }
+.tabs button { font: 700 .95rem var(--font-body); padding: 10px 18px; border: 0; border-radius: 9px; background: transparent; color: var(--azulejo); cursor: pointer; }
+.tabs button[aria-selected="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+.plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.plan { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 24px; display: grid; gap: 14px; align-content: start; position: relative; }
+.plan.top { border: 2px solid var(--albero); }
+.badge { position: absolute; top: -13px; left: 24px; background: var(--albero); color: var(--albero-ink); font-size: .75rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; }
+.price { font-family: var(--font-display); font-weight: 800; font-size: 2.6rem; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; line-height: 1; }
+.price small { font-family: var(--font-body); font-size: .95rem; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+.plan p.for { color: var(--muted); font-size: .95rem; }
+.plan ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; font-size: .95rem; }
+.plan li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 8px; }
+.plan li::before { content: ""; width: 14px; height: 8px; border-left: 2.5px solid var(--ok); border-bottom: 2.5px solid var(--ok); transform: rotate(-45deg); margin-top: 6px; }
+.extras { margin-top: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.extra { display: flex; justify-content: space-between; gap: 12px; padding: 14px 16px; border-radius: 12px; background: var(--surface); border: 1px dashed var(--line); font-size: .95rem; }
+.extra b { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.note { margin-top: 14px; color: var(--muted); font-size: .88rem; }
+
+.combo { margin-top: 28px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px; align-items: center; padding: 26px; border-radius: 18px; background: var(--albero-soft); border: 1px solid var(--albero); }
+.combo .price { font-size: 2.2rem; }
+.combo s { color: var(--muted); font-size: 1rem; font-family: var(--font-body); font-weight: 500; margin-right: 8px; }
+
+/* Web de ejemplo */
+.demo { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 40px; align-items: center; }
+.demo .phone { width: 300px; max-width: 100%; aspect-ratio: 9 / 18.5; }
+.demo .phone:nth-child(2) { transform: none; }
+.site { overflow-y: auto; background: #f6f3ee; color: #1b1b1b; font-family: var(--font-body); font-size: 12px; scrollbar-width: none; }
+.site::-webkit-scrollbar { display: none; }
+.site-hero { background: #1c1c1c; color: #f6f3ee; padding: 30px 16px 22px; text-align: left; }
+.site-hero small { color: #d9b25f; font-weight: 700; letter-spacing: .12em; font-size: 9px; }
+.site-hero h4 { font-family: var(--font-display); font-size: 24px; margin: 6px 0 6px; line-height: 1.05; }
+.site-hero p { color: #c9c4ba; font-size: 11px; }
+.site-btn { display: inline-block; margin-top: 12px; background: #25d366; color: #0b2b16; font-weight: 700; padding: 8px 12px; border-radius: 8px; font-size: 11px; }
+.site-sec { padding: 16px; display: grid; gap: 8px; }
+.site-sec h5 { margin: 0; font-size: 13px; font-family: var(--font-display); }
+.site-row { display: flex; justify-content: space-between; border-bottom: 1px solid #e2ddd3; padding-bottom: 6px; }
+.site-map { height: 80px; border-radius: 8px; background:
+  linear-gradient(90deg, transparent 48%, #fff 48%, #fff 52%, transparent 52%),
+  linear-gradient(0deg, transparent 40%, #fff 40%, #fff 45%, transparent 45%), #dfe7d6; position: relative; }
+.site-map::after { content: ""; position: absolute; left: 50%; top: 42%; width: 14px; height: 14px; background: #d4442c; border-radius: 50% 50% 50% 0; transform: translate(-50%, -100%) rotate(-45deg); }
+.demo-points { display: grid; gap: 14px; margin-top: 20px; }
+.demo-points div { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 12px; align-items: start; }
+.demo-points i { width: 34px; height: 34px; border-radius: 10px; background: var(--azulejo-soft); color: var(--azulejo); display: grid; place-items: center; font-style: normal; font-weight: 800; font-family: var(--font-display); }
+.demo-points p { color: var(--muted); font-size: .95rem; }
+.demo-points b { color: var(--ink); display: block; }
+
+/* Contacto */
+.contact { background: var(--azulejo); color: #fff; }
+.contact .wrap { padding-block: 56px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px; align-items: center; }
+.contact h2 { color: #fff; }
+.contact p { color: rgba(255,255,255,.82); margin-top: 12px; max-width: 52ch; }
+.contact-card { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.25); border-radius: 16px; padding: 20px 22px; display: grid; gap: 10px; min-width: 0; }
+.contact-card .label { font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.7); }
+.contact-card .num { font-family: var(--font-display); font-size: 1.6rem; font-weight: 800; user-select: all; }
+.copy { background: var(--albero); color: var(--albero-ink); }
+footer { padding-block: 24px; color: var(--muted); font-size: .85rem; }
+
+@media (max-width: 860px) {
+  .hero-grid, .demo, .contact .wrap, .combo { grid-template-columns: 1fr; }
+  .samples, .plans { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .demo .phone { margin: 0 auto; }
+}
+@media (max-width: 480px) {
+  .sample { grid-template-columns: 1fr; }
+  .sample video { max-width: 220px; }
+  .steps { grid-template-columns: 1fr; }
+  .phone:nth-child(2) { transform: translateY(20px); }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="#e0a526"/></svg></span>
+      Webs y Negocios
+    </div>
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">Sevilla · Pino Montano</p>
+        <h1 style="margin-top:12px">Que tu negocio <mark>se vea</mark> en Instagram, TikTok y Google</h1>
+        <p class="lede">Hacemos vídeos con voz y webs para comercios de barrio. Tú nos pasas las fotos y nosotros te lo devolvemos listo para publicar.</p>
+        <div class="chips">
+          <span class="chip">Vídeo listo en 48 h</span>
+          <span class="chip">Con voz y subtítulos</span>
+          <span class="chip">Sin permanencia</span>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#precios">Ver precios</a>
+          <a class="btn btn-ghost" href="#ejemplos">Ver ejemplos</a>
+        </div>
+      </div>
+      <div class="phones" aria-label="Vídeos de ejemplo reproduciéndose">
+        <div class="phone"><video src="media/salero_novedades_invierno.mp4" poster="media/salero_novedades_invierno.jpg" autoplay muted loop playsinline></video></div>
+        <div class="phone"><video src="media/bostezo.mp4" poster="media/bostezo.jpg" autoplay muted loop playsinline></video></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="ejemplos">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Ejemplos reales</p>
+      <h2>Así quedan nuestros vídeos</h2>
+      <p class="lede">Dale al play con sonido. Cada vídeo lleva voz, música, textos animados y tu dirección al final.</p>
+    </div>
+    <div class="samples">
+      <article class="sample">
+        <video src="media/salero_novedades_invierno.mp4" poster="media/salero_novedades_invierno.jpg" controls playsinline preload="none"></video>
+        <div>
+          <span class="tag">Tienda de ropa y complementos</span>
+          <h3>Novedades de invierno</h3>
+          <p class="lede">Muestra para Salero Complementos, en Pino Montano. Sus fotos de la web convertidas en un escaparate de 30 segundos.</p>
+          <ul>
+            <li>6 productos con nombre y precio</li>
+            <li>Voz femenina y música</li>
+            <li>Cierre con dirección y web</li>
+          </ul>
+        </div>
+      </article>
+      <article class="sample">
+        <video src="media/bostezo.mp4" poster="media/bostezo.jpg" controls playsinline preload="none"></video>
+        <div>
+          <span class="tag">Canal propio de curiosidades</span>
+          <h3>¿Por qué bostezamos?</h3>
+          <p class="lede">De nuestro canal "Lo Último y Ya". Probamos aquí qué funciona en redes antes de usarlo con tu negocio.</p>
+          <div class="stat"><b>9,7 K</b><span>visualizaciones con un canal recién creado</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--surface);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Cómo trabajamos</p>
+      <h2>Tú atiendes tu negocio, nosotros lo grabamos en redes</h2>
+    </div>
+    <ol class="steps">
+      <li><h3>Nos cuentas</h3><p>Qué quieres enseñar: novedades, una oferta, tu local. Nos pasas fotos por WhatsApp o tu Instagram.</p></li>
+      <li><h3>Escribimos el guion</h3><p>Un texto corto que engancha en los dos primeros segundos, con precios y tu dirección.</p></li>
+      <li><h3>Montamos el vídeo</h3><p>Voz profesional, subtítulos, música y tus colores. En 48 horas lo tienes para revisar.</p></li>
+      <li><h3>Lo publicas</h3><p>Te damos el vídeo con el texto y los hashtags. Si cambias algo, lo retocamos gratis una vez.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="precios">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Precios</p>
+      <h2>Tarifas claras, sin sorpresas</h2>
+      <p class="lede">Precios con todo incluido para negocios de Sevilla. Pagas al recibir el primer vídeo.</p>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Tipo de servicio">
+      <button id="tab-videos" role="tab" aria-selected="true" aria-controls="panel-videos">Vídeos para redes</button>
+      <button id="tab-webs" role="tab" aria-selected="false" aria-controls="panel-webs">Páginas web</button>
+    </div>
+
+    <div id="panel-videos" role="tabpanel" aria-labelledby="tab-videos">
+      <div class="plans">
+        <article class="plan">
+          <h3>Vídeo suelto</h3>
+          <div class="price">30 €</div>
+          <p class="for">Para probar o para una oferta puntual.</p>
+          <ul><li>1 vídeo vertical de 20 a 45 s</li><li>Voz, música y subtítulos</li><li>Texto y hashtags para publicar</li><li>1 cambio incluido</li></ul>
+        </article>
+        <article class="plan top">
+          <span class="badge">El más pedido</span>
+          <h3>Pack Barrio</h3>
+          <div class="price">100 € <small>/ mes</small></div>
+          <p class="for">Un vídeo por semana para no desaparecer de las redes.</p>
+          <ul><li>4 vídeos al mes</li><li>Novedades, ofertas y "cómo combinar"</li><li>Tu logo y tus colores</li><li>Texto y hashtags de cada vídeo</li></ul>
+        </article>
+        <article class="plan">
+          <h3>Pack Escaparate</h3>
+          <div class="price">180 € <small>/ mes</small></div>
+          <p class="for">Para quien quiere publicar casi a diario.</p>
+          <ul><li>8 vídeos al mes</li><li>Calendario de publicación</li><li>Versión para Instagram, TikTok y YouTube</li><li>Vídeo especial de rebajas o fechas clave</li></ul>
+        </article>
+      </div>
+      <div class="extras">
+        <div class="extra"><span>Entrega urgente en 24 h</span><b>+10 €</b></div>
+        <div class="extra"><span>Vídeo de presentación del negocio (1–2 min)</span><b>60 €</b></div>
+        <div class="extra"><span>Grabación en tu local</span><b>desde 40 €</b></div>
+      </div>
+    </div>
+
+    <div id="panel-webs" role="tabpanel" aria-labelledby="tab-webs" hidden>
+      <div class="plans">
+        <article class="plan">
+          <h3>Web Tarjeta</h3>
+          <div class="price">199 €</div>
+          <p class="for">Una página con lo esencial para que te encuentren.</p>
+          <ul><li>Quiénes sois, servicios y fotos</li><li>Horario, mapa y botón de WhatsApp</li><li>Adaptada al móvil</li><li>Lista en 5 días</li></ul>
+        </article>
+        <article class="plan top">
+          <span class="badge">Recomendada</span>
+          <h3>Web Negocio</h3>
+          <div class="price">399 €</div>
+          <p class="for">Para aparecer en Google cuando buscan lo tuyo en Sevilla.</p>
+          <ul><li>Hasta 5 secciones</li><li>Galería, precios y formulario</li><li>Alta en Google Maps</li><li>Textos pensados para Google</li></ul>
+        </article>
+        <article class="plan">
+          <h3>Tienda online</h3>
+          <div class="price">desde 699 €</div>
+          <p class="for">Vende tus productos por internet con envíos.</p>
+          <ul><li>Catálogo con fotos y tallas</li><li>Pago con tarjeta y Bizum</li><li>Gestión de envíos</li><li>Te enseñamos a subir productos</li></ul>
+        </article>
+      </div>
+      <div class="extras">
+        <div class="extra"><span>Mantenimiento y cambios</span><b>15 € / mes</b></div>
+        <div class="extra"><span>Sección o página extra</span><b>50 €</b></div>
+        <div class="extra"><span>Fotos de producto para la web</span><b>desde 40 €</b></div>
+      </div>
+      <p class="note">Dominio y alojamiento aparte, unos 50–80 € al año. Te ayudamos a contratarlo a tu nombre.</p>
+    </div>
+
+    <div class="combo">
+      <div>
+        <p class="eyebrow">Oferta de lanzamiento</p>
+        <h3 style="font-size:1.5rem;margin-top:6px">Web Tarjeta + primer mes de Pack Barrio</h3>
+        <p class="lede" style="margin-top:6px">Tu web y 4 vídeos para arrancar. Plazas limitadas este mes.</p>
+      </div>
+      <div class="price"><s>299 €</s>249 €</div>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--surface);border-block:1px solid var(--line)">
+  <div class="wrap demo">
+    <div>
+      <p class="eyebrow">Demostración de web</p>
+      <h2 style="margin-top:12px">Así sería tu Web Tarjeta</h2>
+      <p class="lede" style="margin-top:14px">Ejemplo con una barbería inventada. Desliza dentro del móvil para verla entera. La tuya llevaría tus fotos, tus precios y tus colores.</p>
+      <div class="demo-points">
+        <div><i>1</i><p><b>Botón de WhatsApp arriba</b>El cliente te escribe o pide cita con un toque.</p></div>
+        <div><i>2</i><p><b>Precios a la vista</b>Menos preguntas y más clientes que llegan decididos.</p></div>
+        <div><i>3</i><p><b>Horario y mapa</b>Para que te encuentren en Google y sepan cuándo abres.</p></div>
+      </div>
+    </div>
+    <div class="phone" aria-label="Ejemplo de web en un móvil">
+      <div class="screen site">
+        <div class="site-hero">
+          <small>EJEMPLO · PINO MONTANO</small>
+          <h4>Barbería La Esquina</h4>
+          <p>Cortes, barba y degradados desde 2015. Sin esperas con cita previa.</p>
+          <span class="site-btn">Pedir cita por WhatsApp</span>
+        </div>
+        <div class="site-sec">
+          <h5>Precios</h5>
+          <div class="site-row"><span>Corte de pelo</span><b>12 €</b></div>
+          <div class="site-row"><span>Corte + barba</span><b>17 €</b></div>
+          <div class="site-row"><span>Arreglo de barba</span><b>7 €</b></div>
+          <div class="site-row"><span>Corte infantil</span><b>10 €</b></div>
+        </div>
+        <div class="site-sec">
+          <h5>Horario</h5>
+          <div class="site-row"><span>Lunes a viernes</span><span>10:00–14:00 · 17:00–21:00</span></div>
+          <div class="site-row"><span>Sábado</span><span>10:00–14:00</span></div>
+        </div>
+        <div class="site-sec">
+          <h5>Dónde estamos</h5>
+          <div class="site-map" aria-hidden="true"></div>
+          <p>Pino Montano, Sevilla</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" style="padding:0">
+  <div class="wrap">
+    <div>
+      <h2>¿Hablamos de tu negocio?</h2>
+      <p>Escríbenos por WhatsApp con el nombre de tu negocio y te preparamos un vídeo de muestra sin compromiso.</p>
+    </div>
+    <div class="contact-card">
+      <span class="label">WhatsApp</span>
+      <span class="num" id="numero">Número pendiente</span>
+      <button class="btn copy" id="copiar" type="button" hidden>Copiar número</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Webs y Negocios · Vídeos para redes y páginas web en Sevilla</div>
+</footer>
+
+<script>
+(function () {
+  var tabs = [document.getElementById('tab-videos'), document.getElementById('tab-webs')];
+  var panels = [document.getElementById('panel-videos'), document.getElementById('panel-webs')];
+  function show(i) {
+    tabs.forEach(function (t, j) { t.setAttribute('aria-selected', String(i === j)); });
+    panels.forEach(function (p, j) { p.hidden = i !== j; });
+  }
+  tabs.forEach(function (t, i) { t.addEventListener('click', function () { show(i); }); });
+
+  var btn = document.getElementById('copiar');
+  var num = document.getElementById('numero');
+  btn.addEventListener('click', function () {
+    var txt = num.textContent.replace(/\s/g, '');
+    function fallback() {
+      var r = document.createRange(); r.selectNodeContents(num);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      btn.textContent = 'Número seleccionado';
+    }
+    try {
+      navigator.clipboard.writeText(txt).then(function () { btn.textContent = 'Copiado'; }, fallback);
+    } catch (e) { fallback(); }
+  });
+})();
+</script>
