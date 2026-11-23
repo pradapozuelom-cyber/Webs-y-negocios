@@ -1,0 +1,21 @@
+{
+  "id": "presentacion",
+  "tema": "negocio",
+  "tema_extra": {"etiqueta": "VÍDEOS · WEBS"},
+  "voz": "es-ES-AlvaroNeural",
+  "velocidad": "+8%",
+  "segmentos": [
+    {"grande": "!", "titulo": "¿Tu negocio se ve en redes?",
+     "voz": "Hola. Me dedico a que los negocios se vean en redes sociales y en internet."},
+    {"clip": "../salida/salero_novedades_invierno.mp4", "desde": 3.2, "etiqueta": "Tiendas",
+     "voz": "Hago vídeos como este, con voz, subtítulos, música y tus productos, listos para Instagram y TikTok."},
+    {"clip": "../salida/fili_muestra.mp4", "desde": 3.5, "etiqueta": "Gimnasios",
+     "voz": "Da igual si tienes una tienda, un gimnasio, una peluquería o un bar."},
+    {"captura": "../web_demo.png", "etiqueta": "Páginas web",
+     "voz": "Y si no tienes página web, también te la hago, con tu WhatsApp, tu horario y tu mapa, para que te encuentren en Google."},
+    {"grande": "→", "titulo": "Tú me mandas fotos",
+     "voz": "Tú solo me mandas unas fotos, y yo me encargo de todo lo demás."},
+    {"tipo": "cta", "grande": "+", "titulo": "WhatsApp 644 168 165",
+     "voz": "Escríbeme, y te preparo un vídeo de muestra de tu negocio, gratis."}
+  ]
+}
