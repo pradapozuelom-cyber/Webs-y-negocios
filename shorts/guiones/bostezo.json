@@ -1,0 +1,20 @@
+{
+  "id": "bostezo",
+  "tema": "ciencia",
+  "voz": "es-ES-AlvaroNeural",
+  "velocidad": "+12%",
+  "segmentos": [
+    {"tipo": "gancho", "grande": "?", "titulo": "Vas a bostezar con este vídeo",
+     "voz": "Te apuesto algo: vas a bostezar antes de que acabe este vídeo."},
+    {"titulo": "Ver bostezar te hace bostezar",
+     "voz": "Bostezar es contagioso. Ver a alguien bostezar, oírlo, o incluso leer la palabra bostezo, puede provocarte uno."},
+    {"grande": "1", "titulo": "Enfría tu cerebro", "titulo_color": "acento",
+     "voz": "Una de las teorías más aceptadas: al bostezar entra aire más frío, que ayudaría a refrigerar el cerebro y a mantenerte alerta."},
+    {"grande": "2", "titulo": "Es empatía", "titulo_color": "acento",
+     "voz": "Y el contagio tiene que ver con la empatía: se pega más entre familiares y amigos que entre desconocidos."},
+    {"grande": "3", "titulo": "Tu perro también", "titulo_color": "acento",
+     "voz": "Lo más loco: muchos perros bostezan cuando ven bostezar a su dueño."},
+    {"tipo": "cta", "grande": "+", "titulo": "Sígueme para más",
+     "voz": "¿Has bostezado? Dímelo en comentarios, y sígueme para un por qué nuevo cada día."}
+  ]
+}
