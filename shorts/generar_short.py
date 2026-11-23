@@ -385,7 +385,7 @@ def main(ruta):
             sfx[i0:i0 + len(p)] += p
     voz_norm = vozfull / (np.abs(vozfull).max() + 1e-6) * 0.92
     mezcla_sin = np.clip(voz_norm + sfx * 0.6, -1, 1)
-    mus = musica(len(vozfull) / SR)[: len(vozfull)]
+    mus = musica(len(vozfull) / SR + 0.1)[: len(vozfull)]
     mezcla_con = np.clip(voz_norm + sfx * 0.6 + mus, -1, 1)
 
     def guardar_wav(nombre, datos):

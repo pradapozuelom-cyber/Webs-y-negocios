@@ -196,7 +196,7 @@ def main(ruta):
         i0 = max(0, int((s["ini"] - 0.2) * SR))
         w = whoosh()[: len(sfx) - i0] * 0.6
         sfx[i0:i0 + len(w)] += w
-    mezcla = np.clip(voz + sfx + musica(len(voz) / SR)[: len(voz)] * 1.1, -1, 1)
+    mezcla = np.clip(voz + sfx + musica(len(voz) / SR + 0.1)[: len(voz)] * 1.1, -1, 1)
     wav = out_dir / f"{sid}.wav"
     with wave.open(str(wav), "wb") as wf:
         wf.setnchannels(1)
