@@ -1,0 +1,25 @@
+{
+  "id": "presentacion_peluquerias",
+  "tema": "negocio",
+  "tema_extra": {"etiqueta": "VÍDEOS · WEBS"},
+  "voz": "es-ES-AlvaroNeural",
+  "velocidad": "+8%",
+  "segmentos": [
+    {"grande": "!", "titulo": "Somos Webs y Negocios",
+     "voz": "Hola. Somos Webs y Negocios, y ayudamos a peluquerías y barberías a conseguir más clientes en redes y en Google."},
+    {"grande": "?", "titulo": "¿Tu peluquería sale en redes?",
+     "voz": "Hoy, mucha gente elige peluquería por lo que ve en Instagram y TikTok. Si no subes vídeos, no te ven."},
+    {"clip": "../salida/salero_novedades_invierno.mp4", "desde": 3.2, "etiqueta": "Vídeos con voz",
+     "voz": "Nosotros te hacemos vídeos como este, con tus cortes, tus trabajos y tu local, con voz, música y subtítulos."},
+    {"clip": "../salida/fili_muestra.mp4", "desde": 3.5, "etiqueta": "Listos para subir",
+     "voz": "Te los damos listos para publicar. Tú no tienes que grabar ni editar nada."},
+    {"captura": "../web_demo.png", "etiqueta": "Tu página web",
+     "voz": "Y también te hacemos tu página web, con botón para pedir cita por WhatsApp, para que te encuentren en Google."},
+    {"grande": "1", "titulo": "Nos mandas fotos", "titulo_color": "acento",
+     "voz": "Funciona así: nos mandas unas fotos de tus trabajos y de tu local."},
+    {"grande": "2", "titulo": "Te lo damos hecho", "titulo_color": "acento",
+     "voz": "Y en un par de días tienes tu vídeo listo para subir."},
+    {"tipo": "cta", "grande": "+", "titulo": "WhatsApp 644 168 165",
+     "voz": "Escríbenos, y te hacemos un vídeo de muestra de tu peluquería, gratis."}
+  ]
+}
