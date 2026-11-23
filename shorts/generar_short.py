@@ -33,7 +33,7 @@ TEMAS = {
     "ciencia": {"bg1": (8, 20, 52), "bg2": (18, 70, 110), "acento": (255, 214, 10),
                 "tag": (0, 200, 170), "etiqueta": "CIENCIA"},
     "gta": {"bg1": (24, 8, 48), "bg2": (120, 20, 90), "acento": (255, 214, 10),
-            "tag": (255, 60, 150), "etiqueta": "GTA 6"},
+            "tag": (255, 60, 150), "etiqueta": "GTA 6", "estilo": "atardecer"},
 }
 
 _fonts = {}
@@ -160,6 +160,80 @@ class Particulas:
         return capa.filter(ImageFilter.GaussianBlur(6)).resize((W, H), Image.BILINEAR)
 
 
+def palmera(d, x, base_y, alto, lado, color):
+    """Silueta de palmera: tronco curvo + hojas."""
+    pts = []
+    for i in range(21):
+        k = i / 20
+        pts.append((x + lado * 90 * k ** 2, base_y - alto * k))
+    for i in range(len(pts) - 1):
+        grosor = int(34 - 18 * i / 20)
+        d.line([pts[i], pts[i + 1]], fill=color, width=grosor)
+    cx, cy = pts[-1]
+    for ang in (-170, -140, -110, -70, -40, -10, 20, 200):
+        a = math.radians(ang)
+        hoja = []
+        for j in range(13):
+            k = j / 12
+            hoja.append((cx + math.cos(a) * 230 * k, cy + math.sin(a) * 230 * k + 140 * k ** 2))
+        for j in range(len(hoja) - 1):
+            d.line([hoja[j], hoja[j + 1]], fill=color, width=int(26 * (1 - j / 13)) + 4)
+    d.ellipse([cx - 22, cy - 22, cx + 22, cy + 22], fill=color)
+
+
+def fondo_atardecer():
+    """Atardecer retro de Miami: degradado, sol a rayas, rejilla y palmeras."""
+    y = np.linspace(0, 1, H)[:, None, None]
+    paradas = [(0.0, (14, 6, 40)), (0.35, (70, 16, 100)), (0.62, (230, 60, 120)), (0.76, (255, 150, 80)),
+               (0.761, (30, 8, 50)), (1.0, (8, 4, 24))]
+    img = np.zeros((H, W, 3))
+    for (p0, c0), (p1, c1) in zip(paradas, paradas[1:]):
+        m = ((y >= p0) & (y <= p1))[..., 0]
+        k = ((y - p0) / max(p1 - p0, 1e-6))
+        col = np.array(c0) * (1 - k) + np.array(c1) * k
+        img[m[:, 0]] = np.broadcast_to(col, (H, W, 3))[m[:, 0]]
+    im = Image.fromarray(img.astype(np.uint8), "RGB").convert("RGBA")
+    horizonte = int(H * 0.76)
+    # sol
+    sol = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ds = ImageDraw.Draw(sol)
+    r, scx, scy = 330, W // 2, horizonte - 40
+    for i in range(r * 2):
+        yy = scy - r + i
+        if yy > horizonte:
+            break
+        k = i / (2 * r)
+        col = (int(255), int(230 - 150 * k), int(90 - 20 * k), 255)
+        dx = math.sqrt(max(0, r * r - (yy - scy) ** 2))
+        franja = k > 0.5 and int((yy - scy) / 22) % 2 == 1
+        if not franja:
+            ds.line([(scx - dx, yy), (scx + dx, yy)], fill=col)
+    resplandor = sol.filter(ImageFilter.GaussianBlur(60))
+    im.alpha_composite(resplandor)
+    im.alpha_composite(sol)
+    d = ImageDraw.Draw(im)
+    # rejilla
+    neon = (255, 60, 170, 170)
+    for i in range(-14, 15):
+        d.line([(W / 2 + i * 40, horizonte), (W / 2 + i * 260, H)], fill=neon, width=3)
+    yy, paso = horizonte, 10
+    while yy < H:
+        d.line([(0, yy), (W, yy)], fill=neon, width=3)
+        paso *= 1.32
+        yy += paso
+    # palmeras
+    sombra = (12, 4, 26, 255)
+    palmera(d, 60, horizonte + 30, 760, 1, sombra)
+    palmera(d, 175, horizonte + 30, 560, 1, sombra)
+    palmera(d, W - 70, horizonte + 30, 700, -1, sombra)
+    # oscurecer arriba para que se lea la cabecera
+    sup = Image.new("RGBA", (W, 320), (0, 0, 0, 0))
+    a = np.linspace(150, 0, 320).astype(np.uint8)
+    sup.putalpha(Image.fromarray(np.repeat(a[:, None], W, 1), "L"))
+    im.alpha_composite(sup)
+    return im.convert("RGB")
+
+
 def rayo(d, x, y, s, color):
     pts = [(0.55, 0), (0.1, 0.58), (0.45, 0.58), (0.3, 1), (0.9, 0.38), (0.52, 0.38), (0.75, 0)]
     d.polygon([(x + px * s, y + py * s) for px, py in pts], fill=color)
@@ -172,7 +246,7 @@ def texto_centrado(d, cx, y, txt, f, fill, stroke=0, stroke_fill=(0, 0, 0)):
 
 def partir(txt, f, ancho, d):
     lineas, actual = [], ""
-    for p in txt.split():
+    for p in txt.replace("GTA 6", "GTA\u00a06").split(" "):
         prueba = (actual + " " + p).strip()
         if d.textlength(prueba, font=f) <= ancho:
             actual = prueba
@@ -321,7 +395,7 @@ def main(ruta):
     wav_sin = guardar_wav(f"{sid}_sin.wav", mezcla_sin)
 
     # 2) vídeo
-    base = fondo_base(tema).convert("RGBA")
+    base = (fondo_atardecer() if tema.get("estilo") == "atardecer" else fondo_base(tema)).convert("RGBA")
     parts = Particulas()
     todas = [p for s in segs for p in s["palabras"]]
     nfr = int(total * FPS)
@@ -360,7 +434,7 @@ def main(ruta):
 
     for wav, nombre in ((wav_con, f"{sid}.mp4"), (wav_sin, f"{sid}_sin_musica.mp4")):
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(tmp_video), "-i", str(wav),
-                        "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest",
+                        "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart",
                         str(out_dir / nombre)], check=True)
     for p in (tmp_video, wav_con, wav_sin):
         p.unlink()
