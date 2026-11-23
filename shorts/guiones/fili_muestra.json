@@ -1,0 +1,34 @@
+{
+  "id": "fili_muestra",
+  "marca": "Fili",
+  "logo": "../tienda_fili/logo.png",
+  "color": [1, 31, 91],
+  "dorado": [110, 200, 255],
+  "voz_tts": "es-ES-AlvaroNeural",
+  "velocidad": "+10%",
+  "segmentos": [
+    {"foto": "../tienda_fili/fotos/pesas.jpg", "etiqueta": "Tu gimnasio en Sevilla", "titulo": "Fili Pino Montano",
+     "voz": "¿Buscas gimnasio en Sevilla? Mira todo lo que tienes en Fili Pino Montano."},
+    {"foto": "../tienda_fili/fotos/sala.jpg", "titulo": "Sala de fitness", "detalle": "Máquinas de última generación · peso libre",
+     "voz": "Una sala de fitness enorme, con máquinas de última generación y zona de peso libre."},
+    {"foto": "../tienda_fili/fotos/piscina.jpg", "titulo": "Piscinas climatizadas", "detalle": "Natación · aquagym · aquazumba",
+     "voz": "Piscinas climatizadas para nadar, o para clases de aquagym y aquazumba."},
+    {"foto": "../tienda_fili/fotos/ciclo.jpg", "titulo": "Actividades dirigidas", "detalle": "Ciclo · Zumba · Combat · Pilates · HBX Boxing",
+     "voz": "Clases dirigidas para todos los gustos: ciclo, zumba, combat, pilates o boxeo."},
+    {"foto": "../tienda_fili/fotos/padel.jpg", "titulo": "Pádel", "detalle": "Escuelas y reserva de pistas",
+     "voz": "Pistas de pádel, con escuelas y reserva de pistas."},
+    {"foto": "../tienda_fili/fotos/entreno.jpg", "etiqueta": "Para ti", "titulo": "Plan a tu medida", "detalle": "Evaluación inicial · seguimiento en la app",
+     "voz": "Y un plan de entrenamiento a tu medida, con seguimiento desde la app."},
+    {"foto": "../tienda_fili/fotos/entrada.jpg", "cierre": true, "min": 5,
+     "voz": "Abierto de ocho de la mañana a diez y media de la noche, y también los fines de semana. ¿Empiezas hoy?"}
+  ],
+  "cierre": [
+    ["FILI", "titulo", "blanco"],
+    ["Pino Montano · Sevilla", "sub", "dorado"],
+    ["C/ Corral de los Olmos s/n", "dato", "blanco"],
+    ["De 8:00 a 22:30 · también findes", "dato", "blanco"],
+    ["", "dato", "blanco"],
+    ["filipinomontano.es", "web", "dorado"],
+    ["WhatsApp 664 22 77 24", "dato", "blanco"]
+  ]
+}

@@ -15,7 +15,7 @@ import wave
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 sys.path.insert(0, str(Path(__file__).parent))
 from generar_short import SR, _tts, mp3_a_pcm, musica, whoosh, ease_out  # noqa: E402
@@ -35,8 +35,28 @@ def F(p, s):
 
 
 def cubrir(img, escala=1.12):
-    """Escala la foto para cubrir 1080x1920 con margen para el zoom."""
+    """Escala la foto para cubrir 1080x1920 con margen para el zoom.
+    Las fotos horizontales se montan como tarjeta nítida sobre su propia foto desenfocada."""
     img = img.convert("RGB")
+    if img.width / img.height > 0.8:
+        cw, ch = int(W * escala), int(H * escala)
+        k = max(cw / img.width, ch / img.height)
+        fondo = img.resize((int(img.width * k), int(img.height * k)), Image.BILINEAR)
+        fondo = fondo.crop(((fondo.width - cw) // 2, (fondo.height - ch) // 2,
+                            (fondo.width - cw) // 2 + cw, (fondo.height - ch) // 2 + ch))
+        fondo = fondo.filter(ImageFilter.GaussianBlur(45))
+        fondo = Image.blend(fondo, Image.new("RGB", fondo.size, (0, 0, 0)), 0.35).convert("RGBA")
+        tw = int(cw * 0.82)
+        th = int(tw * img.height / img.width)
+        foto = img.resize((tw, th), Image.LANCZOS)
+        x0, y0 = (cw - tw) // 2, int(ch * 0.40) - th // 2
+        sombra = Image.new("RGBA", fondo.size, (0, 0, 0, 0))
+        ImageDraw.Draw(sombra).rounded_rectangle([x0 + 10, y0 + 30, x0 + tw + 10, y0 + th + 40], 40, fill=(0, 0, 0, 160))
+        fondo.alpha_composite(sombra.filter(ImageFilter.GaussianBlur(30)))
+        mascara = Image.new("L", (tw, th), 0)
+        ImageDraw.Draw(mascara).rounded_rectangle([0, 0, tw, th], 36, fill=255)
+        fondo.paste(foto, (x0, y0), mascara)
+        return fondo.convert("RGB")
     k = max(W * escala / img.width, H * escala / img.height)
     return img.resize((int(img.width * k), int(img.height * k)), Image.LANCZOS)
 
@@ -72,6 +92,12 @@ GRAD_ARRIBA = None
 
 def marca(frame, cfg):
     d = ImageDraw.Draw(frame)
+    if cfg.get("_logo") is not None:
+        lg = cfg["_logo"]
+        x0 = (W - 150) // 2
+        d.rounded_rectangle([x0, 60, x0 + 150, 210], 34, fill=(255, 255, 255))
+        frame.alpha_composite(lg, (x0 + 10, 70))
+        return
     nombre = cfg["marca"].upper()
     f = F(SERIF, 64)
     # espaciado entre letras
@@ -146,6 +172,9 @@ def main(ruta):
     out_dir = Path(__file__).parent / "salida"
     out_dir.mkdir(exist_ok=True)
     sid = cfg["id"]
+    cfg["_logo"] = None
+    if cfg.get("logo"):
+        cfg["_logo"] = Image.open((base_dir / cfg["logo"]).resolve()).convert("RGBA").resize((130, 130), Image.LANCZOS)
 
     segs, pcms, t = [], [], 0.0
     for s in cfg["segmentos"]:
@@ -203,6 +232,8 @@ def main(ruta):
         marca(frame, cfg)
         if s.get("cierre"):
             tarjeta_final(frame, tl, cfg)
+            if cfg.get("_logo") is not None:
+                marca(frame, cfg)
         else:
             tarjeta_producto(frame, s, tl, cfg)
         rgb = frame.convert("RGB")
