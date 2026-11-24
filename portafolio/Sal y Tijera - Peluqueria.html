@@ -1,0 +1,838 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Sal y Tijera, estudio de peluquería en Sevilla. Reserva tu cita online: cortes, color y tratamientos.">
+<meta name="theme-color" content="#4b1f45">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%234b1f45'/%3E%3Ctext x='32' y='43' font-size='30' text-anchor='middle' fill='%23f1c9bd' font-family='Georgia' font-style='italic'%3Es%3C/text%3E%3C/svg%3E">
+<style>body{margin:0}img{max-width:100%}</style>
+<title>Sal y Tijera · Peluquería en Sevilla</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout: estudio de peluquería — portada con tijeras dibujándose, cinta de servicios, carta de precios por pestañas, equipo, horario en directo y una reserva en hoja deslizante de 5 pasos. */
+:root {
+  --paper: #fbf6f3;
+  --surface: #ffffff;
+  --ink: #1d1720;
+  --muted: #6e6371;
+  --line: #ece1dc;
+  --plum: #4b1f45;
+  --plum-2: #6d2d63;
+  --blush: #f1c9bd;
+  --blush-ink: #3a1832;
+  --soft: #f7e8e2;
+  --ok: #2e7d5b;
+  --busy: #d9cfd3;
+  --on-plum: #ffffff;
+  --display: "Fraunces", Georgia, serif;
+  --body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #151016; --surface: #1f1820; --ink: #f6eef2; --muted: #b6a6b3; --line: #352a35;
+    --plum: #c48fbd; --plum-2: #d9a6d0; --blush: #f1c9bd; --blush-ink: #2a0f25; --soft: #2a2029; --ok: #6fd1a3; --busy: #3a3039; --on-plum: #2a0f25; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #151016; --surface: #1f1820; --ink: #f6eef2; --muted: #b6a6b3; --line: #352a35;
+  --plum: #c48fbd; --plum-2: #d9a6d0; --blush: #f1c9bd; --blush-ink: #2a0f25; --soft: #2a2029; --ok: #6fd1a3; --busy: #3a3039; --on-plum: #2a0f25; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+body { background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.6; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.05; margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+h2 { font-size: clamp(2rem, 5vw, 3.2rem); }
+p { margin: 0; }
+button { font: inherit; cursor: pointer; color: inherit; }
+:focus-visible { outline: 3px solid var(--plum-2); outline-offset: 3px; }
+.eyebrow { font-size: .76rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: var(--plum-2); }
+.muted { color: var(--muted); }
+section { padding-block: 72px; scroll-margin-top: 70px; }
+.head { display: grid; gap: 12px; margin-bottom: 36px; max-width: 640px; }
+
+/* barra superior */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--paper); }
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 25; background: color-mix(in srgb, var(--paper) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.bar .wrap { display: flex; align-items: center; gap: 20px; padding-block: 12px; }
+.logo { font-family: var(--display); font-size: 1.45rem; font-weight: 800; text-decoration: none; color: var(--ink); display: flex; align-items: center; gap: 8px; }
+.logo i { font-style: italic; font-weight: 400; color: var(--plum-2); }
+.links { display: flex; gap: 22px; margin-left: auto; }
+.links a { text-decoration: none; color: var(--muted); font-weight: 600; font-size: .95rem; }
+.links a:hover { color: var(--ink); }
+.btn { border: 0; border-radius: 999px; padding: 13px 24px; font-weight: 800; background: var(--plum); color: var(--on-plum); text-decoration: none; display: inline-flex; align-items: center; gap: 8px; transition: transform .15s, box-shadow .15s; }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -10px var(--plum); }
+.btn.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--line); }
+.btn.blush { background: var(--blush); color: var(--blush-ink); }
+@media (max-width: 760px) { .links { display: none; } .bar .btn { margin-left: auto; padding: 10px 18px; } }
+
+/* portada */
+.hero { padding-block: 48px 56px; }
+.hero .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; }
+.hero h1 { font-size: clamp(2.8rem, 8vw, 5.6rem); font-weight: 800; letter-spacing: -0.03em; }
+.hero h1 em { font-style: italic; font-weight: 400; color: var(--plum-2); }
+.hero .lede { font-size: 1.15rem; color: var(--muted); margin-top: 18px; max-width: 46ch; }
+.hero .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.estado { display: inline-flex; align-items: center; gap: 8px; margin-top: 22px; font-weight: 700; font-size: .92rem; padding: 8px 14px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); }
+.estado i { width: 9px; height: 9px; border-radius: 50%; background: #c0392b; }
+.estado.on i { background: #2fb36a; animation: late 1.6s infinite; }
+@keyframes late { 0% { box-shadow: 0 0 0 0 rgba(47,179,106,.5); } 100% { box-shadow: 0 0 0 10px rgba(47,179,106,0); } }
+.arte { position: relative; aspect-ratio: 1; max-width: 100%; border-radius: 40% 60% 55% 45% / 50% 45% 55% 50%; background: radial-gradient(circle at 30% 30%, var(--blush), var(--soft) 70%); display: grid; place-items: center; animation: blob 12s ease-in-out infinite; }
+@keyframes blob { 50% { border-radius: 55% 45% 40% 60% / 45% 55% 45% 55%; } }
+.arte svg { width: 78%; height: auto; }
+.arte svg.sello { width: 120px; height: 120px; }
+.arte .trazo { fill: none; stroke: var(--plum); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 900; stroke-dashoffset: 900; animation: dibuja 2.6s ease forwards; }
+.arte .trazo.b { animation-delay: .5s; } .arte .trazo.c { animation-delay: 1s; stroke: var(--plum-2); }
+@keyframes dibuja { to { stroke-dashoffset: 0; } }
+.sello { position: absolute; right: 2%; bottom: 6%; width: 120px; height: 120px; animation: gira 18s linear infinite; }
+.sello text { font-family: var(--body); font-weight: 800; font-size: 11px; letter-spacing: 3px; fill: var(--plum); }
+@keyframes gira { to { transform: rotate(360deg); } }
+@media (max-width: 860px) { .hero .wrap { grid-template-columns: 1fr; } .arte { max-width: 420px; margin: 0 auto; width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .arte, .sello, .cinta-in { animation: none !important; } .arte .trazo { stroke-dashoffset: 0; animation: none; } }
+
+/* cinta */
+.cinta { background: var(--plum); color: var(--on-plum); overflow: hidden; padding-block: 14px; }
+.cinta-in { display: flex; gap: 36px; width: max-content; animation: corre 30s linear infinite; font-family: var(--display); font-size: 1.4rem; font-style: italic; }
+.cinta-in span::after { content: "✦"; margin-left: 36px; font-style: normal; opacity: .6; }
+@keyframes corre { to { transform: translateX(-50%); } }
+
+/* carta */
+.tabs { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin-bottom: 22px; }
+.tabs button { border: 1.5px solid var(--line); background: var(--surface); padding: 10px 18px; border-radius: 999px; font-weight: 700; white-space: nowrap; }
+.tabs button[aria-selected="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.carta { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 28px; align-items: start; }
+@media (max-width: 860px) { .carta { grid-template-columns: 1fr; } }
+.servicio { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 16px 4px; border-bottom: 1px dashed var(--line); }
+.servicio .chk { width: 26px; height: 26px; border-radius: 8px; border: 2px solid var(--line); display: grid; place-items: center; background: var(--surface); transition: all .15s; }
+.servicio[aria-pressed="true"] .chk { background: var(--plum); border-color: var(--plum); }
+.servicio[aria-pressed="true"] .chk::after { content: ""; width: 10px; height: 6px; border-left: 2.5px solid var(--paper); border-bottom: 2.5px solid var(--paper); transform: rotate(-45deg) translate(1px, -1px); }
+.servicio { background: none; border-left: 0; border-right: 0; border-top: 0; text-align: left; width: 100%; }
+.servicio b { font-size: 1.05rem; }
+.servicio small { display: block; color: var(--muted); }
+.servicio .p { font-family: var(--display); font-size: 1.35rem; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.presu { position: sticky; top: 90px; background: var(--ink); color: var(--paper); border-radius: 24px; padding: 26px; display: grid; gap: 14px; }
+.presu h3 { font-size: 1.6rem; }
+.presu .lista { display: grid; gap: 6px; font-size: .92rem; opacity: .9; min-height: 24px; }
+.presu .tot { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid rgba(255,255,255,.2); padding-top: 14px; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .presu .tot { border-color: rgba(0,0,0,.2); } }
+.presu .tot b { font-family: var(--display); font-size: 2.6rem; font-variant-numeric: tabular-nums; }
+.presu .btn { justify-content: center; background: var(--blush); color: var(--blush-ink); }
+
+/* equipo */
+.equipo { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+@media (max-width: 760px) { .equipo { grid-template-columns: 1fr; } }
+.persona { background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 22px; display: grid; gap: 12px; }
+.avatar { width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center; font-family: var(--display); font-size: 2rem; font-weight: 800; color: #fff; }
+.persona h3 { font-size: 1.5rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips span { font-size: .8rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--soft); }
+
+/* estilos */
+.estilos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 860px) { .estilos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.estilo { aspect-ratio: 3 / 4; border-radius: 22px; position: relative; overflow: hidden; display: flex; align-items: end; padding: 16px; color: #fff; border: 0; text-align: left; }
+.estilo canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.estilo b { position: relative; font-family: var(--display); font-size: 1.35rem; text-shadow: 0 2px 12px rgba(0,0,0,.35); }
+.estilo small { position: relative; display: block; font-size: .8rem; opacity: .9; font-weight: 700; }
+
+/* horario + faq */
+.dos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+@media (max-width: 860px) { .dos { grid-template-columns: 1fr; } }
+.caja { background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 26px; display: grid; gap: 12px; align-content: start; min-width: 0; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+td { padding: 10px 2px; border-bottom: 1px solid var(--line); }
+td:last-child { text-align: right; }
+tr.hoy td { font-weight: 800; color: var(--plum-2); }
+details { border-bottom: 1px solid var(--line); padding: 12px 0; }
+summary { font-weight: 700; cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+summary::after { content: "+"; font-size: 1.4rem; line-height: 1; color: var(--plum-2); transition: transform .2s; }
+details[open] summary::after { transform: rotate(45deg); }
+details p { color: var(--muted); margin-top: 8px; }
+
+/* mis citas */
+.cita { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 14px 16px; border-radius: 16px; background: var(--soft); }
+footer { border-top: 1px solid var(--line); }
+footer .wrap { padding-block: 34px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; }
+
+/* reserva: hoja */
+.velo { position: fixed; inset: 0; background: rgba(20, 8, 18, .55); z-index: 40; opacity: 0; transition: opacity .25s; }
+.velo.on { opacity: 1; }
+.hoja { position: fixed; left: 0; right: 0; bottom: 0; z-index: 41; max-width: 640px; margin: 0 auto; background: var(--paper); border-radius: 28px 28px 0 0; max-height: 92vh; display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; transform: translateY(105%); transition: transform .35s cubic-bezier(.2,.9,.3,1); box-shadow: 0 -20px 60px rgba(0,0,0,.25); }
+.hoja.on { transform: none; }
+.hoja header { padding: 14px 22px 6px; display: flex; align-items: center; gap: 12px; }
+.hoja header::before { content: ""; position: absolute; left: 50%; top: 8px; width: 44px; height: 5px; border-radius: 3px; background: var(--line); transform: translateX(-50%); }
+.hoja header h3 { font-size: 1.5rem; }
+.cerrar { margin-left: auto; width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--soft); font-size: 1.3rem; }
+.prog { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; padding: 0 22px 10px; }
+.prog i { height: 5px; border-radius: 3px; background: var(--line); transition: background .3s; }
+.prog i.on { background: var(--plum); }
+.cuerpo { overflow-y: auto; padding: 8px 22px 16px; }
+.pie { padding: 14px 22px calc(14px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line); display: flex; align-items: center; gap: 12px; background: var(--surface); }
+.pie .res { font-size: .9rem; color: var(--muted); line-height: 1.3; }
+.pie .res b { color: var(--ink); font-size: 1.05rem; }
+.pie .btn { margin-left: auto; }
+.btn[disabled] { opacity: .45; transform: none; box-shadow: none; cursor: not-allowed; }
+.opcion { width: 100%; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 14px; border-radius: 16px; border: 1.5px solid var(--line); background: var(--surface); text-align: left; margin-bottom: 10px; transition: all .15s; }
+.opcion[aria-pressed="true"] { border-color: var(--plum); background: var(--soft); }
+.opcion .mini { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; color: #fff; }
+.mes { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.mes b { font-family: var(--display); font-size: 1.3rem; text-transform: capitalize; }
+.mes button { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); }
+.cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; text-align: center; }
+.cal .dn { font-size: .72rem; font-weight: 800; color: var(--muted); padding: 4px 0; }
+.cal button { aspect-ratio: 1; border-radius: 12px; border: 1.5px solid transparent; background: var(--surface); font-weight: 700; position: relative; font-variant-numeric: tabular-nums; }
+.cal button:disabled { background: transparent; color: var(--busy); cursor: default; text-decoration: line-through; }
+.cal button[aria-pressed="true"] { background: var(--plum); color: var(--paper); }
+.cal button .pt { position: absolute; left: 50%; bottom: 5px; width: 5px; height: 5px; border-radius: 50%; transform: translateX(-50%); background: var(--ok); }
+.cal button .pt.poco { background: #e08a2e; }
+.leyenda { display: flex; gap: 14px; font-size: .8rem; color: var(--muted); margin-top: 10px; flex-wrap: wrap; }
+.leyenda span::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; background: var(--ok); }
+.leyenda span.poco::before { background: #e08a2e; }
+.horas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.horas button { padding: 12px 0; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); font-weight: 700; font-variant-numeric: tabular-nums; }
+.horas button:disabled { background: var(--soft); color: var(--busy); border-color: transparent; text-decoration: line-through; cursor: default; }
+.horas button[aria-pressed="true"] { background: var(--plum); color: var(--paper); border-color: var(--plum); }
+.franja { font-size: .78rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 14px 0 8px; }
+.campo { display: grid; gap: 6px; margin-bottom: 14px; }
+.campo label { font-weight: 700; font-size: .92rem; }
+.campo input, .campo textarea { font: inherit; padding: 13px 14px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); width: 100%; }
+.campo input.mal { border-color: #c0392b; }
+.aviso { font-size: .82rem; color: #c0392b; min-height: 1.1em; }
+.switch { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; }
+.switch input { width: 46px; height: 26px; appearance: none; background: var(--line); border-radius: 999px; position: relative; transition: background .2s; cursor: pointer; }
+.switch input::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform .2s; }
+.switch input:checked { background: var(--plum); }
+.switch input:checked::after { transform: translateX(20px); }
+.ticket { background: var(--ink); color: var(--paper); border-radius: 22px; padding: 24px; display: grid; gap: 12px; position: relative; overflow: hidden; animation: aparece .5s cubic-bezier(.3,1.4,.5,1); }
+@keyframes aparece { from { transform: scale(.85); opacity: 0; } }
+.ticket h3 { font-size: 1.7rem; }
+.ticket dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 16px; margin: 0; }
+.ticket dt { opacity: .65; } .ticket dd { margin: 0; font-weight: 700; }
+.ticket .cod { font-family: var(--display); font-size: 1.6rem; letter-spacing: .1em; color: var(--blush); }
+.confeti { position: absolute; inset: 0; pointer-events: none; }
+
+/* antes y después */
+.ad { position: relative; aspect-ratio: 16 / 10; max-width: 100%; border-radius: 28px; overflow: hidden; user-select: none; touch-action: pan-y; background: #000; }
+.ad canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ad .tapa { position: absolute; inset: 0; clip-path: inset(0 50% 0 0); }
+.ad .linea { position: absolute; top: 0; bottom: 0; left: 50%; width: 3px; background: #fff; transform: translateX(-50%); pointer-events: none; }
+.ad .asa { position: absolute; top: 50%; left: 50%; width: 54px; height: 54px; border-radius: 50%; background: #fff; transform: translate(-50%, -50%); display: grid; place-items: center; box-shadow: 0 6px 20px rgba(0,0,0,.3); pointer-events: none; color: #1d1720; font-weight: 800; }
+.ad .et { position: absolute; top: 16px; padding: 6px 12px; border-radius: 999px; background: rgba(0,0,0,.45); color: #fff; font-weight: 800; font-size: .8rem; letter-spacing: .08em; }
+.ad input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; }
+.ad-sel { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+.ad-sel button { border: 1.5px solid var(--line); background: var(--surface); padding: 8px 14px; border-radius: 999px; font-weight: 700; }
+.ad-sel button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+/* tarjeta regalo */
+.regalo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: center; }
+@media (max-width: 860px) { .regalo { grid-template-columns: 1fr; } }
+.gift { aspect-ratio: 1.6; max-width: 100%; border-radius: 24px; padding: 26px; color: #fff; display: grid; grid-template-rows: auto 1fr auto; position: relative; overflow: hidden; box-shadow: 0 30px 60px -25px rgba(75,31,69,.7); transition: background .4s, transform .4s; transform: rotate(-2deg); }
+.gift:hover { transform: rotate(0) scale(1.01); }
+.gift::after { content: ""; position: absolute; width: 260px; height: 260px; right: -80px; top: -90px; border-radius: 50%; border: 30px solid rgba(255,255,255,.12); }
+.gift .gl { font-family: var(--display); font-size: 1.5rem; font-weight: 800; }
+.gift .gl i { font-weight: 400; }
+.gift .gm { align-self: center; font-family: var(--display); font-style: italic; font-size: 1.15rem; opacity: .95; overflow-wrap: anywhere; }
+.gift .gb { display: flex; justify-content: space-between; align-items: end; gap: 10px; }
+.gift .gi { font-family: var(--display); font-size: 3rem; font-weight: 800; line-height: 1; }
+.gift .gp { font-size: .85rem; opacity: .9; text-align: right; }
+.importes { display: flex; gap: 8px; flex-wrap: wrap; }
+.importes button { border: 1.5px solid var(--line); background: var(--surface); padding: 10px 16px; border-radius: 14px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.importes button[aria-pressed="true"] { background: var(--plum); color: var(--on-plum); border-color: var(--plum); }
+.temas { display: flex; gap: 10px; }
+.temas button { width: 36px; height: 36px; border-radius: 50%; border: 3px solid transparent; }
+.temas button[aria-pressed="true"] { border-color: var(--ink); }
+
+/* panel del negocio */
+.panel { background: var(--ink); color: var(--paper); border-radius: 28px; padding: 24px; display: grid; gap: 18px; min-width: 0; }
+.panel > * { min-width: 0; }
+@media (max-width: 520px) { .panel { padding: 18px 14px; } .kpi b { font-size: 1.5rem; } .kpi { padding: 10px; } }
+.panel .tit { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+.panel .dias { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+.panel .dias button { border: 1px solid rgba(255,255,255,.2); background: transparent; color: inherit; padding: 8px 12px; border-radius: 12px; font-weight: 700; white-space: nowrap; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .panel .dias button { border-color: rgba(0,0,0,.2); } }
+.panel .dias button[aria-pressed="true"] { background: var(--blush); color: var(--blush-ink); border-color: var(--blush); }
+.kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.kpi { background: rgba(255,255,255,.07); border-radius: 16px; padding: 14px; }
+.kpi b { display: block; font-family: var(--display); font-size: 1.9rem; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.kpi span { font-size: .78rem; opacity: .75; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+.agenda-wrap { overflow-x: auto; min-width: 0; -webkit-overflow-scrolling: touch; }
+.agenda { display: grid; grid-template-columns: 54px repeat(3, minmax(120px, 1fr)); gap: 0 8px; min-width: 460px; }
+.agenda .ch { font-weight: 800; padding: 6px 4px; display: flex; align-items: center; gap: 8px; }
+.agenda .ch i { width: 12px; height: 12px; border-radius: 50%; }
+.agenda .hr { font-size: .75rem; opacity: .6; font-variant-numeric: tabular-nums; height: 30px; display: flex; align-items: start; }
+.agenda .col { position: relative; border-left: 1px solid rgba(255,255,255,.12); }
+.agenda .slot { height: 30px; border-top: 1px dashed rgba(255,255,255,.08); }
+.agenda .blq { position: absolute; left: 4px; right: 4px; border-radius: 10px; padding: 4px 8px; font-size: .76rem; font-weight: 700; color: #fff; overflow: hidden; line-height: 1.25; animation: entraB .4s ease both; }
+.agenda .blq.nueva { background: var(--blush) !important; color: var(--blush-ink); box-shadow: 0 0 0 2px #fff inset; }
+.agenda .cerrado { position: absolute; left: 0; right: 0; background: repeating-linear-gradient(45deg, rgba(255,255,255,.05) 0 8px, transparent 8px 16px); }
+@keyframes entraB { from { opacity: 0; transform: scaleY(.6); } }
+
+/* contacto */
+.contacto { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; }
+@media (max-width: 860px) { .contacto { grid-template-columns: 1fr; } }
+.mapa { border-radius: 24px; min-height: 280px; position: relative; overflow: hidden; background:
+  linear-gradient(90deg, transparent 47%, var(--surface) 47%, var(--surface) 53%, transparent 53%),
+  linear-gradient(0deg, transparent 30%, var(--surface) 30%, var(--surface) 34%, transparent 34%),
+  linear-gradient(30deg, transparent 60%, var(--surface) 60%, var(--surface) 63%, transparent 63%), var(--soft); }
+.mapa .pin { position: absolute; left: 50%; top: 45%; transform: translate(-50%, -100%); display: grid; justify-items: center; gap: 6px; }
+.mapa .pin b { background: var(--plum); color: var(--on-plum); padding: 8px 14px; border-radius: 999px; font-size: .9rem; white-space: nowrap; box-shadow: 0 10px 20px -8px var(--plum); }
+.mapa .pin i { width: 18px; height: 18px; border-radius: 50%; background: var(--plum); box-shadow: 0 0 0 8px color-mix(in srgb, var(--plum) 25%, transparent); animation: late2 2s infinite; }
+@keyframes late2 { 50% { box-shadow: 0 0 0 16px color-mix(in srgb, var(--plum) 0%, transparent); } }
+
+.toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 60; background: var(--ink); color: var(--paper); padding: 12px 18px; border-radius: 14px; font-weight: 700; box-shadow: 0 12px 30px rgba(0,0,0,.25); }
+.fab { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 20; box-shadow: 0 12px 30px -8px var(--plum); }
+@media (min-width: 761px) { .fab { display: none; } }
+</style>
+</head>
+<body>
+
+
+<div class="bar">
+  <div class="wrap">
+    <a class="logo" href="#inicio">Sal <i>y</i> Tijera</a>
+    <nav class="links" aria-label="Secciones">
+      <a href="#carta">Servicios</a><a href="#equipo">Equipo</a><a href="#cambio">Antes y después</a><a href="#regalo">Regalo</a><a href="#negocio">Para el negocio</a><a href="#contacto">Contacto</a>
+    </nav>
+    <button class="btn" type="button" data-reservar>Reservar cita</button>
+  </div>
+</div>
+
+<header class="hero" id="inicio">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Estudio de peluquería · Sevilla</p>
+      <h1 style="margin-top:14px">Tu pelo, <em>sin prisas</em> y con mimo.</h1>
+      <p class="lede">Cortes, color y tratamientos para mujer y hombre. Reserva en un minuto, elige a tu estilista y recibe un recordatorio el día antes.</p>
+      <div class="cta">
+        <button class="btn" type="button" data-reservar>Reservar cita →</button>
+        <a class="btn ghost" href="#carta">Ver precios</a>
+      </div>
+      <div class="estado" id="estado"><i></i><span>Comprobando horario…</span></div>
+    </div>
+    <div class="arte" aria-hidden="true">
+      <svg viewBox="0 0 300 300">
+        <circle class="trazo" cx="95" cy="215" r="34"/>
+        <circle class="trazo" cx="175" cy="235" r="34"/>
+        <path class="trazo b" d="M118 190 L232 58 M152 212 L245 78"/>
+        <path class="trazo c" d="M60 70 C 90 40, 130 40, 150 70 S 210 100, 240 60"/>
+        <path class="trazo c" d="M50 110 C 80 85, 120 85, 140 110"/>
+      </svg>
+      <svg class="sello" viewBox="0 0 120 120"><defs><path id="circ" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs>
+        <text><textPath href="#circ">RESERVA ONLINE · 24 HORAS · </textPath></text></svg>
+    </div>
+  </div>
+</header>
+
+<div class="cinta" aria-hidden="true"><div class="cinta-in" id="cinta"></div></div>
+
+<section id="carta">
+  <div class="wrap">
+    <div class="head"><p class="eyebrow">Carta de servicios</p><h2>Elige y te decimos el precio y el tiempo</h2>
+      <p class="muted">Marca los servicios que quieras: el presupuesto se calcula al momento y puedes reservarlo directamente.</p></div>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="carta">
+      <div id="lista"></div>
+      <aside class="presu" aria-live="polite">
+        <h3>Tu presupuesto</h3>
+        <div class="lista" id="pLista"><span style="opacity:.7">Aún no has elegido nada.</span></div>
+        <div class="tot"><span id="pDur">0 min</span><b id="pTot">0 €</b></div>
+        <button class="btn" type="button" id="pReservar" disabled>Reservar esto</button>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="equipo" style="background:var(--surface);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <div class="head"><p class="eyebrow">El equipo</p><h2>Manos que saben lo que hacen</h2></div>
+    <div class="equipo" id="equipoGrid"></div>
+  </div>
+</section>
+
+<section id="estilos">
+  <div class="wrap">
+    <div class="head"><p class="eyebrow">Inspiración</p><h2>Estilos de la temporada</h2><p class="muted">Toca uno para reservarlo directamente.</p></div>
+    <div class="estilos" id="estilosGrid"></div>
+  </div>
+</section>
+
+<section id="horario" style="padding-top:0">
+  <div class="wrap dos">
+    <div class="caja">
+      <p class="eyebrow">Horario</p><h3 style="font-size:1.8rem">Cuándo estamos</h3>
+      <table id="tHorario"></table>
+    </div>
+    <div class="caja">
+      <p class="eyebrow">Preguntas frecuentes</p><h3 style="font-size:1.8rem">Antes de venir</h3>
+      <details><summary>¿Puedo cambiar o anular mi cita?</summary><p>Sí. Desde "Mis citas" en esta misma página puedes anularla. Te pedimos avisar con al menos 24 horas.</p></details>
+      <details><summary>¿Hacéis prueba de color?</summary><p>Para cambios de color grandes hacemos una prueba de sensibilidad 48 horas antes, sin coste.</p></details>
+      <details><summary>¿Cuánto dura un balayage?</summary><p>Entre 2 y 3 horas según el largo. Al reservar te calculamos el tiempo exacto.</p></details>
+      <details><summary>¿Atendéis a niños?</summary><p>Sí, corte infantil hasta 12 años. Reserva "Corte infantil" en la carta.</p></details>
+    </div>
+  </div>
+</section>
+
+
+<section id="cambio" style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><p class="eyebrow">Antes y después</p><h2>Desliza y mira el cambio</h2><p class="muted">Arrastra la línea para comparar. Elige un servicio para verlo.</p></div>
+    <div class="ad" id="ad">
+      <canvas id="adDesp" width="960" height="600"></canvas>
+      <div class="tapa" id="adTapa"><canvas id="adAntes" width="960" height="600"></canvas></div>
+      <span class="et" style="left:16px">ANTES</span><span class="et" style="right:16px">DESPUÉS</span>
+      <div class="linea" id="adLinea"></div><div class="asa" id="adAsa">‹ ›</div>
+      <input type="range" min="0" max="100" value="50" id="adRango" aria-label="Comparar antes y después">
+    </div>
+    <div class="ad-sel" id="adSel"></div>
+  </div>
+</section>
+
+<section id="regalo" style="background:var(--surface);border-block:1px solid var(--line)">
+  <div class="wrap regalo">
+    <div style="display:grid;gap:16px">
+      <p class="eyebrow">Tarjeta regalo</p><h2>Regala un día de mimo</h2>
+      <p class="muted">Elige el importe y escribe tu dedicatoria. La tarjeta se envía por WhatsApp o correo y vale para cualquier servicio durante 12 meses.</p>
+      <div class="importes" id="gImp"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <div class="campo" style="margin:0"><label for="gPara">Para</label><input id="gPara" value="Mamá" maxlength="24"></div>
+        <div class="campo" style="margin:0"><label for="gDe">De</label><input id="gDe" value="Lucía y Pablo" maxlength="24"></div>
+      </div>
+      <div class="campo" style="margin:0"><label for="gMsg">Dedicatoria</label><input id="gMsg" value="Porque te lo mereces todo ✨" maxlength="70"></div>
+      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><span class="muted" style="font-weight:700">Diseño</span><div class="temas" id="gTemas"></div></div>
+      <button class="btn" type="button" id="gComprar" style="width:fit-content">Regalar esta tarjeta</button>
+    </div>
+    <div class="gift" id="gift">
+      <div class="gl">Sal <i>y</i> Tijera</div>
+      <div class="gm" id="gMsgV"></div>
+      <div class="gb"><div class="gi" id="gImpV"></div><div class="gp" id="gParaV"></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="negocio">
+  <div class="wrap">
+    <div class="head"><p class="eyebrow">Para el negocio</p><h2>Tu agenda, siempre ordenada</h2>
+      <p class="muted">Así ve el salón las citas: cada reserva online entra sola en la agenda de su estilista, con la ocupación y los ingresos del día. Haz una reserva arriba y aparecerá aquí resaltada.</p></div>
+    <div class="panel">
+      <div class="tit"><h3 style="font-size:1.6rem">Agenda del salón</h3><div class="dias" id="pDias"></div></div>
+      <div class="kpis"><div class="kpi"><span>Citas</span><b id="kCitas">0</b></div><div class="kpi"><span>Ocupación</span><b id="kOcu">0 %</b></div><div class="kpi"><span>Ingresos previstos</span><b id="kIng">0 €</b></div></div>
+      <div class="agenda-wrap"><div class="agenda" id="agenda"></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="contacto" style="padding-top:0">
+  <div class="wrap contacto">
+    <div class="caja">
+      <p class="eyebrow">Contacto</p><h3 style="font-size:1.8rem">¿Dudas? Escríbenos</h3>
+      <form id="cForm" novalidate>
+        <div class="campo"><label for="cNom">Nombre</label><input id="cNom" autocomplete="name"></div>
+        <div class="campo"><label for="cTel">Móvil</label><input id="cTel" type="tel" inputmode="tel" placeholder="6XX XXX XXX"></div>
+        <div class="campo"><label for="cMsg">Mensaje</label><textarea id="cMsg" rows="3" placeholder="Quiero pedir presupuesto para una boda…"></textarea></div>
+        <span class="aviso" id="cErr"></span>
+        <button class="btn" type="submit">Enviar mensaje</button>
+      </form>
+      <div id="cOk" hidden style="text-align:center;display:grid;gap:8px;padding:20px 0"><b style="font-family:var(--display);font-size:1.6rem">¡Mensaje enviado!</b><p class="muted">Te respondemos en menos de 24 horas.</p></div>
+    </div>
+    <div class="mapa" aria-label="Mapa de ubicación"><div class="pin"><b>Sal y Tijera · Sevilla</b><i></i></div></div>
+  </div>
+</section>
+
+<section id="mis" style="padding-top:0" hidden>
+  <div class="wrap"><div class="caja"><p class="eyebrow">Mis citas</p><div id="misLista" style="display:grid;gap:10px"></div></div></div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#inicio">Sal <i>y</i> Tijera</a>
+    <span class="muted" style="font-size:.85rem">Proyecto de muestra · Negocio ficticio</span>
+  </div>
+</footer>
+
+<button class="btn fab" type="button" data-reservar>Reservar</button>
+
+<div class="velo" id="velo" hidden></div>
+<div class="hoja" id="hoja" role="dialog" aria-modal="true" aria-labelledby="hTit" hidden>
+  <header><h3 id="hTit">Reservar cita</h3><button class="cerrar" type="button" id="cerrar" aria-label="Cerrar">×</button></header>
+  <div class="prog" id="prog"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="cuerpo" id="cuerpo"></div>
+  <div class="pie"><button class="btn ghost" type="button" id="atras">Atrás</button><div class="res" id="res"></div><button class="btn" type="button" id="sig">Continuar</button></div>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function toast(t) { var el = $("toast"); el.textContent = t; el.hidden = false; clearTimeout(toast.k); toast.k = setTimeout(function () { el.hidden = true; }, 2600); }
+  var store = { get: function (k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+                set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+
+  /* ---------- datos ---------- */
+  var CAT = [
+    { id: "mujer", nombre: "Mujer", items: [
+      { id: "cm", n: "Corte y peinado", d: "Lavado, corte y secado", p: 28, t: 60 },
+      { id: "lp", n: "Lavar y peinar", d: "Secado con cepillo o plancha", p: 18, t: 40 },
+      { id: "rec", n: "Recogido", d: "Bodas, comuniones y eventos", p: 40, t: 60 } ] },
+    { id: "hombre", nombre: "Hombre", items: [
+      { id: "ch", n: "Corte de caballero", d: "Tijera o máquina, con lavado", p: 15, t: 30 },
+      { id: "deg", n: "Degradado", d: "Fade a medida y perfilado", p: 17, t: 40 },
+      { id: "bar", n: "Arreglo de barba", d: "Perfilado con navaja y toalla caliente", p: 10, t: 20 },
+      { id: "inf", n: "Corte infantil", d: "Hasta 12 años", p: 12, t: 30 } ] },
+    { id: "color", nombre: "Color", items: [
+      { id: "tin", n: "Tinte raíz", d: "Cobertura de canas", p: 35, t: 60 },
+      { id: "mec", n: "Mechas", d: "Clásicas con papel", p: 55, t: 90 },
+      { id: "bal", n: "Balayage", d: "Degradado de luz a mano alzada", p: 85, t: 150 },
+      { id: "mat", n: "Matiz", d: "Corrige tonos amarillos o naranjas", p: 20, t: 30 } ] },
+    { id: "trat", nombre: "Tratamientos", items: [
+      { id: "hid", n: "Hidratación profunda", d: "Mascarilla y calor", p: 22, t: 30 },
+      { id: "ker", n: "Alisado de keratina", d: "Hasta 4 meses de duración", p: 120, t: 150 },
+      { id: "masa", n: "Masaje capilar", d: "Relajante, 15 minutos", p: 10, t: 15 } ] }
+  ];
+  var TODOS = []; CAT.forEach(function (c) { c.items.forEach(function (i) { TODOS.push(i); }); });
+  function srv(id) { return TODOS.filter(function (s) { return s.id === id; })[0]; }
+  var EQUIPO = [
+    { id: "lucia", n: "Lucía", r: "Colorista", c: "#a84a7a", tags: ["Balayage", "Mechas", "Color"], dias: [2, 3, 4, 5, 6] },
+    { id: "marcos", n: "Marcos", r: "Barbero", c: "#3f6b8f", tags: ["Degradados", "Barba", "Caballero"], dias: [1, 2, 3, 4, 5] },
+    { id: "carmen", n: "Carmen", r: "Estilista", c: "#c27a3a", tags: ["Cortes", "Recogidos", "Keratina"], dias: [1, 2, 4, 5, 6] }
+  ];
+  // 0 = domingo. Tramos en minutos.
+  var HORARIO = { 0: [], 1: [[16 * 60, 20 * 60 + 30]], 2: [[9 * 60 + 30, 14 * 60], [16 * 60, 20 * 60 + 30]], 3: [[9 * 60 + 30, 14 * 60], [16 * 60, 20 * 60 + 30]],
+    4: [[9 * 60 + 30, 14 * 60], [16 * 60, 20 * 60 + 30]], 5: [[9 * 60 + 30, 20 * 60 + 30]], 6: [[9 * 60, 14 * 60]] };
+  var DIAS = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
+  var DC = ["L", "M", "X", "J", "V", "S", "D"];
+  function hh(m) { return String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0"); }
+
+  /* ---------- abierto ahora + horario ---------- */
+  function pintaEstado() {
+    var n = new Date(), d = n.getDay(), m = n.getHours() * 60 + n.getMinutes(), el = $("estado");
+    var abierto = (HORARIO[d] || []).some(function (r) { return m >= r[0] && m < r[1]; });
+    if (abierto) { var r = HORARIO[d].filter(function (r) { return m >= r[0] && m < r[1]; })[0]; el.className = "estado on"; el.querySelector("span").textContent = "Abierto ahora · hasta las " + hh(r[1]); return; }
+    for (var k = 0; k < 8; k++) { var dd = (d + k) % 7; var r2 = (HORARIO[dd] || []).filter(function (r) { return k > 0 || r[0] > m; })[0];
+      if (r2) { el.className = "estado"; el.querySelector("span").textContent = "Cerrado · abrimos " + (k === 0 ? "hoy" : k === 1 ? "mañana" : "el " + DIAS[dd].toLowerCase()) + " a las " + hh(r2[0]); return; } }
+  }
+  pintaEstado(); setInterval(pintaEstado, 60000);
+  var hoyD = new Date().getDay();
+  $("tHorario").innerHTML = [1, 2, 3, 4, 5, 6, 0].map(function (d) {
+    var t = HORARIO[d].length ? HORARIO[d].map(function (r) { return hh(r[0]) + "–" + hh(r[1]); }).join(" · ") : "Cerrado";
+    return '<tr class="' + (d === hoyD ? "hoy" : "") + '"><td>' + DIAS[d] + (d === hoyD ? " (hoy)" : "") + "</td><td>" + t + "</td></tr>"; }).join("");
+
+  /* ---------- cinta ---------- */
+  var palabras = ["Balayage", "Degradados", "Recogidos de novia", "Keratina", "Barba con navaja", "Color sin amoniaco", "Corte infantil", "Mechas"];
+  $("cinta").innerHTML = palabras.concat(palabras).map(function (p) { return "<span>" + p + "</span>"; }).join("");
+
+  /* ---------- carta + presupuesto ---------- */
+  var elegidos = [], catAct = "mujer";
+  function pintaTabs() {
+    $("tabs").innerHTML = CAT.map(function (c) { return '<button role="tab" type="button" data-c="' + c.id + '" aria-selected="' + (c.id === catAct) + '">' + c.nombre + "</button>"; }).join("");
+    var c = CAT.filter(function (x) { return x.id === catAct; })[0];
+    $("lista").innerHTML = c.items.map(function (s) {
+      return '<button type="button" class="servicio" data-s="' + s.id + '" aria-pressed="' + (elegidos.indexOf(s.id) >= 0) + '"><span class="chk"></span><span><b>' + esc(s.n) + "</b><small>" + esc(s.d) + " · " + s.t + " min</small></span><span class=\"p\">" + s.p + " €</span></button>"; }).join("");
+  }
+  function totales(ids) { return ids.reduce(function (a, id) { var s = srv(id); return { p: a.p + s.p, t: a.t + s.t }; }, { p: 0, t: 0 }); }
+  function durTxt(t) { return t >= 60 ? Math.floor(t / 60) + " h" + (t % 60 ? " " + (t % 60) + " min" : "") : t + " min"; }
+  function pintaPresu() {
+    var tt = totales(elegidos);
+    $("pLista").innerHTML = elegidos.length ? elegidos.map(function (id) { var s = srv(id); return "<div style=\"display:flex;justify-content:space-between;gap:10px\"><span>" + esc(s.n) + "</span><span>" + s.p + " €</span></div>"; }).join("") : '<span style="opacity:.7">Aún no has elegido nada.</span>';
+    $("pTot").textContent = tt.p + " €"; $("pDur").textContent = durTxt(tt.t);
+    $("pReservar").disabled = !elegidos.length;
+  }
+  $("tabs").addEventListener("click", function (e) { var b = e.target.closest("[data-c]"); if (!b) return; catAct = b.dataset.c; pintaTabs(); });
+  $("lista").addEventListener("click", function (e) { var b = e.target.closest("[data-s]"); if (!b) return; var id = b.dataset.s, i = elegidos.indexOf(id);
+    if (i >= 0) elegidos.splice(i, 1); else elegidos.push(id); b.setAttribute("aria-pressed", i < 0); pintaPresu(); });
+  $("pReservar").addEventListener("click", function () { abrir({ servicios: elegidos.slice(), paso: 1 }); });
+  pintaTabs(); pintaPresu();
+
+  /* ---------- equipo ---------- */
+  $("equipoGrid").innerHTML = EQUIPO.map(function (p) {
+    return '<div class="persona"><div class="avatar" style="background:' + p.c + '">' + p.n[0] + "</div><div><h3>" + p.n + '</h3><p class="muted">' + p.r + '</p></div><div class="chips">' +
+      p.tags.map(function (t) { return "<span>" + t + "</span>"; }).join("") + '</div><p class="muted" style="font-size:.88rem">Trabaja: ' + p.dias.map(function (d) { return DIAS[d].slice(0, 3); }).join(", ") +
+      '</p><button class="btn ghost" type="button" data-con="' + p.id + '">Reservar con ' + p.n + "</button></div>"; }).join("");
+  $("equipoGrid").addEventListener("click", function (e) { var b = e.target.closest("[data-con]"); if (!b) return; abrir({ servicios: [], pro: b.dataset.con, paso: 0 }); });
+
+  /* ---------- estilos: lienzos generativos ---------- */
+  var ESTILOS = [
+    { n: "Balayage miel", s: "bal", c: ["#3b2416", "#c98d4f", "#f3d29b"] },
+    { n: "Bob francés", s: "cm", c: ["#1d1416", "#4a2b2f", "#8c5a55"] },
+    { n: "Fade texturizado", s: "deg", c: ["#121417", "#3b4350", "#8a96a8"] },
+    { n: "Cobre intenso", s: "tin", c: ["#3a0f08", "#a8401f", "#f08a4b"] }
+  ];
+  $("estilosGrid").innerHTML = ESTILOS.map(function (e, i) { return '<button class="estilo" type="button" data-e="' + i + '"><canvas width="300" height="400"></canvas><span><small>Reservar</small><b>' + e.n + "</b></span></button>"; }).join("");
+  var lienzos = Array.prototype.slice.call(document.querySelectorAll(".estilo canvas"));
+  var reducido = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function dibujaEstilos(t) {
+    lienzos.forEach(function (cv, i) {
+      var g = cv.getContext("2d"), col = ESTILOS[i].c, w = cv.width, h = cv.height;
+      var gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, col[0]); gr.addColorStop(1, col[1]); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+      g.lineWidth = 3; g.lineCap = "round";
+      for (var k = 0; k < 46; k++) {
+        var x0 = (k / 46) * w * 1.3 - w * 0.15, a = Math.sin(t / 1400 + k * .35 + i) * 30;
+        g.strokeStyle = k % 3 ? col[2] : col[1]; g.globalAlpha = .35 + (k % 5) * .1;
+        g.beginPath(); g.moveTo(x0, -10);
+        g.bezierCurveTo(x0 + a, h * .3, x0 - a * 1.5 + 30, h * .6, x0 + a * .5 + (i % 2 ? 40 : -20), h + 10); g.stroke();
+      }
+      g.globalAlpha = 1; var sh = g.createLinearGradient(0, h * .5, 0, h); sh.addColorStop(0, "rgba(0,0,0,0)"); sh.addColorStop(1, "rgba(0,0,0,.55)"); g.fillStyle = sh; g.fillRect(0, 0, w, h);
+    });
+  }
+  function bucle(t) { dibujaEstilos(t); if (!reducido) requestAnimationFrame(bucle); }
+  requestAnimationFrame(bucle);
+  $("estilosGrid").addEventListener("click", function (e) { var b = e.target.closest("[data-e]"); if (!b) return; abrir({ servicios: [ESTILOS[+b.dataset.e].s], paso: 1 }); });
+
+  /* ---------- disponibilidad simulada ---------- */
+  function semilla(str) { var h = 2166136261; for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+  function ocupado(fecha, pro, minuto) { return (semilla(fecha + pro + minuto) % 100) < 25; }
+  function trabaja(pro, d) { return pro === "any" ? EQUIPO.some(function (p) { return p.dias.indexOf(d) >= 0; }) : EQUIPO.filter(function (p) { return p.id === pro; })[0].dias.indexOf(d) >= 0; }
+  function ymd(f) { return f.getFullYear() + "-" + String(f.getMonth() + 1).padStart(2, "0") + "-" + String(f.getDate()).padStart(2, "0"); }
+  function huecos(f, pro, dur) {
+    var d = f.getDay(), out = [], ahora = new Date(), esHoy = ymd(f) === ymd(ahora), mAhora = ahora.getHours() * 60 + ahora.getMinutes();
+    if (!trabaja(pro, d)) return out;
+    var pros = pro === "any" ? EQUIPO.filter(function (p) { return p.dias.indexOf(d) >= 0; }).map(function (p) { return p.id; }) : [pro];
+    (HORARIO[d] || []).forEach(function (r) {
+      for (var m = r[0]; m + Math.max(dur, 30) <= r[1]; m += 30) {
+        var fin = m + Math.max(dur, 30) - 30;
+        var libre = pros.some(function (p) { return !ocupado(ymd(f), p, m) && !ocupado(ymd(f), p, fin); });
+        out.push({ m: m, libre: libre && !(esHoy && m <= mAhora + 30) });
+      }
+    });
+    return out;
+  }
+
+  /* ---------- reserva ---------- */
+  var R = null;
+  var PASOS = ["Servicios", "Profesional", "Día", "Hora", "Tus datos"];
+  var MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+  function abrir(op) {
+    var hoy = new Date();
+    R = { paso: op.paso || 0, servicios: op.servicios || [], pro: op.pro || null, fecha: null, hora: null, mes: new Date(hoy.getFullYear(), hoy.getMonth(), 1), nombre: "", tel: "", nota: "", recordar: true, hecha: null };
+    if (R.servicios.length && !op.pro) R.paso = 1;
+    if (op.pro && !R.servicios.length) R.paso = 0;
+    $("velo").hidden = false; $("hoja").hidden = false;
+    requestAnimationFrame(function () { $("velo").classList.add("on"); $("hoja").classList.add("on"); });
+    document.body.style.overflow = "hidden"; pinta();
+  }
+  function cerrar() {
+    $("velo").classList.remove("on"); $("hoja").classList.remove("on"); document.body.style.overflow = "";
+    setTimeout(function () { $("velo").hidden = true; $("hoja").hidden = true; }, 320);
+  }
+  document.addEventListener("click", function (e) { if (e.target.closest("[data-reservar]")) abrir({}); });
+  $("cerrar").addEventListener("click", cerrar); $("velo").addEventListener("click", cerrar);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !$("hoja").hidden) cerrar(); });
+
+  function nombrePro(id) { if (id === "any") return "Cualquiera"; var p = EQUIPO.filter(function (x) { return x.id === id; })[0]; return p ? p.n : ""; }
+  function puedeSeguir() {
+    if (R.hecha) return true;
+    return [R.servicios.length > 0, !!R.pro, !!R.fecha, R.hora !== null, R.nombre.trim().length > 1 && /^[6-9]\d{8}$/.test(R.tel.replace(/\s/g, ""))][R.paso];
+  }
+  function pintaPie() {
+    var tt = totales(R.servicios);
+    var partes = [];
+    if (R.servicios.length) partes.push("<b>" + tt.p + " €</b> · " + durTxt(tt.t));
+    if (R.fecha) partes.push(R.fecha.getDate() + " " + MESES[R.fecha.getMonth()].slice(0, 3) + (R.hora !== null ? " · " + hh(R.hora) : ""));
+    $("res").innerHTML = partes.join("<br>");
+    $("atras").hidden = R.paso === 0 || !!R.hecha;
+    $("sig").textContent = R.hecha ? "Listo" : R.paso === 4 ? "Confirmar reserva" : "Continuar";
+    $("sig").disabled = !puedeSeguir();
+    Array.prototype.forEach.call($("prog").children, function (el, i) { el.classList.toggle("on", R.hecha || i <= R.paso); });
+    $("hTit").textContent = R.hecha ? "¡Cita reservada!" : PASOS[R.paso];
+  }
+  function pinta() {
+    var c = $("cuerpo"), html = "";
+    if (R.hecha) {
+      var h = R.hecha;
+      html = '<div class="ticket"><canvas class="confeti" id="conf"></canvas><p class="eyebrow" style="color:var(--blush)">Te esperamos</p><h3>' + esc(h.nombre.split(" ")[0]) + ", tu cita está confirmada</h3>" +
+        "<dl><dt>Día</dt><dd>" + h.diaTxt + "</dd><dt>Hora</dt><dd>" + h.hora + "</dd><dt>Con</dt><dd>" + esc(h.pro) + "</dd><dt>Servicios</dt><dd>" + esc(h.serv) + "</dd><dt>Total</dt><dd>" + h.total + " € · " + h.dur + "</dd></dl>" +
+        '<div style="display:flex;justify-content:space-between;align-items:end;gap:10px"><span class="cod">' + h.cod + '</span><span style="font-size:.82rem;opacity:.75">' + (h.recordar ? "Te avisaremos el día antes" : "") + "</span></div></div>" +
+        '<button class="btn ghost" type="button" id="copiar" style="margin-top:14px;width:100%;justify-content:center">Copiar resumen</button>' +
+        '<p class="muted" style="font-size:.82rem;margin-top:10px;text-align:center">La encontrarás en "Mis citas", al final de la página.</p>';
+      c.innerHTML = html; pintaPie(); confeti(); return;
+    }
+    if (R.paso === 0) {
+      html = CAT.map(function (cat) { return '<p class="franja">' + cat.nombre + "</p>" + cat.items.map(function (s) {
+        return '<button type="button" class="opcion" data-s="' + s.id + '" aria-pressed="' + (R.servicios.indexOf(s.id) >= 0) + '"><span class="mini" style="background:var(--plum)">' + s.n[0] + "</span><span><b>" + esc(s.n) + '</b><br><small class="muted">' + s.t + " min</small></span><b>" + s.p + " €</b></button>"; }).join(""); }).join("");
+    } else if (R.paso === 1) {
+      html = '<button type="button" class="opcion" data-p="any" aria-pressed="' + (R.pro === "any") + '"><span class="mini" style="background:var(--muted)">★</span><span><b>Cualquiera</b><br><small class="muted">La primera hora libre</small></span><span></span></button>' +
+        EQUIPO.map(function (p) { return '<button type="button" class="opcion" data-p="' + p.id + '" aria-pressed="' + (R.pro === p.id) + '"><span class="mini" style="background:' + p.c + '">' + p.n[0] + "</span><span><b>" + p.n + '</b><br><small class="muted">' + p.r + " · " + p.tags.slice(0, 2).join(", ") + "</small></span><span></span></button>"; }).join("");
+    } else if (R.paso === 2) {
+      var mes = R.mes, primero = (mes.getDay() + 6) % 7, dias = new Date(mes.getFullYear(), mes.getMonth() + 1, 0).getDate();
+      var hoy = new Date(); hoy.setHours(0, 0, 0, 0); var lim = new Date(hoy); lim.setDate(lim.getDate() + 45);
+      var dur = totales(R.servicios).t;
+      html = '<div class="mes"><button type="button" data-mes="-1" aria-label="Mes anterior">‹</button><b>' + MESES[mes.getMonth()] + " " + mes.getFullYear() + '</b><button type="button" data-mes="1" aria-label="Mes siguiente">›</button></div><div class="cal">' +
+        DC.map(function (d) { return '<span class="dn">' + d + "</span>"; }).join("");
+      for (var i = 0; i < primero; i++) html += "<span></span>";
+      for (var dd = 1; dd <= dias; dd++) {
+        var f = new Date(mes.getFullYear(), mes.getMonth(), dd), hs = (f >= hoy && f <= lim) ? huecos(f, R.pro, dur) : [];
+        var libres = hs.filter(function (x) { return x.libre; }).length;
+        var sel = R.fecha && ymd(R.fecha) === ymd(f);
+        html += '<button type="button" data-d="' + ymd(f) + '" aria-pressed="' + !!sel + '"' + (libres ? "" : " disabled") + ">" + dd + (libres ? '<span class="pt' + (libres <= 4 ? " poco" : "") + '"></span>' : "") + "</button>";
+      }
+      html += '</div><div class="leyenda"><span>Hay huecos</span><span class="poco">Pocos huecos</span></div>';
+    } else if (R.paso === 3) {
+      var hs2 = huecos(R.fecha, R.pro, totales(R.servicios).t);
+      var man = hs2.filter(function (x) { return x.m < 15 * 60; }), tar = hs2.filter(function (x) { return x.m >= 15 * 60; });
+      function grupo(t, arr) { if (!arr.length) return ""; return '<p class="franja">' + t + '</p><div class="horas">' + arr.map(function (x) { return '<button type="button" data-h="' + x.m + '" aria-pressed="' + (R.hora === x.m) + '"' + (x.libre ? "" : " disabled") + ">" + hh(x.m) + "</button>"; }).join("") + "</div>"; }
+      html = '<p class="muted">' + DIAS[R.fecha.getDay()] + " " + R.fecha.getDate() + " de " + MESES[R.fecha.getMonth()] + " · con " + nombrePro(R.pro) + "</p>" + grupo("Mañana", man) + grupo("Tarde", tar);
+    } else if (R.paso === 4) {
+      html = '<div class="campo"><label for="rNom">Nombre</label><input id="rNom" autocomplete="name" value="' + esc(R.nombre) + '"></div>' +
+        '<div class="campo"><label for="rTel">Móvil</label><input id="rTel" type="tel" inputmode="tel" autocomplete="tel" placeholder="6XX XXX XXX" value="' + esc(R.tel) + '"><span class="aviso" id="rTelA"></span></div>' +
+        '<div class="campo"><label for="rNota">¿Algo que debamos saber? (opcional)</label><textarea id="rNota" rows="2">' + esc(R.nota) + "</textarea></div>" +
+        '<label class="switch"><span><b>Recordatorio por SMS</b><br><small class="muted">El día antes de tu cita</small></span><input type="checkbox" id="rRec"' + (R.recordar ? " checked" : "") + "></label>";
+    }
+    c.innerHTML = html; c.scrollTop = 0; pintaPie();
+  }
+  $("cuerpo").addEventListener("click", function (e) {
+    var b;
+    if ((b = e.target.closest("[data-s]"))) { var id = b.dataset.s, i = R.servicios.indexOf(id); if (i >= 0) R.servicios.splice(i, 1); else R.servicios.push(id); b.setAttribute("aria-pressed", i < 0); R.fecha = null; R.hora = null; pintaPie(); }
+    else if ((b = e.target.closest("[data-p]"))) { R.pro = b.dataset.p; R.fecha = null; R.hora = null; Array.prototype.forEach.call($("cuerpo").querySelectorAll("[data-p]"), function (x) { x.setAttribute("aria-pressed", x === b); }); pintaPie(); setTimeout(siguiente, 180); }
+    else if ((b = e.target.closest("[data-mes]"))) { R.mes = new Date(R.mes.getFullYear(), R.mes.getMonth() + +b.dataset.mes, 1); pinta(); }
+    else if ((b = e.target.closest("[data-d]"))) { var p = b.dataset.d.split("-"); R.fecha = new Date(+p[0], +p[1] - 1, +p[2]); R.hora = null; pinta(); setTimeout(siguiente, 200); }
+    else if ((b = e.target.closest("[data-h]"))) { R.hora = +b.dataset.h; Array.prototype.forEach.call($("cuerpo").querySelectorAll("[data-h]"), function (x) { x.setAttribute("aria-pressed", x === b); }); pintaPie(); setTimeout(siguiente, 180); }
+    else if ((b = e.target.closest("#copiar"))) {
+      var h = R.hecha, txt = "Cita en Sal y Tijera: " + h.diaTxt + " a las " + h.hora + " con " + h.pro + " (" + h.serv + "). Código " + h.cod;
+      try { navigator.clipboard.writeText(txt).then(function () { toast("Resumen copiado"); }, function () { toast("No se pudo copiar"); }); } catch (er) { toast("No se pudo copiar"); }
+    }
+  });
+  $("cuerpo").addEventListener("input", function (e) {
+    if (e.target.id === "rNom") R.nombre = e.target.value;
+    if (e.target.id === "rTel") { R.tel = e.target.value; var ok = /^[6-9]\d{8}$/.test(R.tel.replace(/\s/g, "")); e.target.classList.toggle("mal", R.tel.length > 8 && !ok); $("rTelA").textContent = R.tel.length > 8 && !ok ? "Escribe un móvil español de 9 cifras" : ""; }
+    if (e.target.id === "rNota") R.nota = e.target.value;
+    if (e.target.id === "rRec") R.recordar = e.target.checked;
+    pintaPie();
+  });
+  $("cuerpo").addEventListener("change", function (e) { if (e.target.id === "rRec") { R.recordar = e.target.checked; } });
+  function siguiente() {
+    if (!puedeSeguir()) return;
+    if (R.hecha) { cerrar(); return; }
+    if (R.paso < 4) { R.paso++; if (R.paso === 2 && R.fecha) { R.mes = new Date(R.fecha.getFullYear(), R.fecha.getMonth(), 1); } pinta(); return; }
+    var tt = totales(R.servicios), proReal = R.pro;
+    if (R.pro === "any") { var d = R.fecha.getDay(); var libres = EQUIPO.filter(function (p) { return p.dias.indexOf(d) >= 0 && huecos(R.fecha, p.id, tt.t).some(function (x) { return x.m === R.hora && x.libre; }); }); proReal = (libres[0] || EQUIPO[0]).id; }
+    R.hecha = { nombre: R.nombre.trim(), diaTxt: DIAS[R.fecha.getDay()] + " " + R.fecha.getDate() + " de " + MESES[R.fecha.getMonth()], hora: hh(R.hora), pro: nombrePro(proReal),
+      serv: R.servicios.map(function (id) { return srv(id).n; }).join(", "), total: tt.p, dur: durTxt(tt.t), recordar: R.recordar,
+      cod: "ST-" + (semilla(R.nombre + R.tel + Date.now()) % 9000 + 1000), fecha: ymd(R.fecha) };
+    var mis = store.get("st-citas", []); mis.push(R.hecha); store.set("st-citas", mis); pintaMis(); pinta();
+  }
+  $("sig").addEventListener("click", siguiente);
+  $("atras").addEventListener("click", function () { if (R.paso > 0) { R.paso--; pinta(); } });
+
+  function confeti() {
+    var cv = $("conf"); if (!cv || reducido) return;
+    var g = cv.getContext("2d"), W = cv.width = cv.offsetWidth, H = cv.height = cv.offsetHeight, ps = [], cols = ["#f1c9bd", "#c48fbd", "#ffffff", "#e8b04b"];
+    for (var i = 0; i < 90; i++) ps.push({ x: W / 2, y: H * .3, vx: (Math.random() - .5) * 9, vy: -Math.random() * 9 - 3, r: Math.random() * 6 + 3, c: cols[i % 4], a: Math.random() * 6 });
+    var t0 = performance.now();
+    (function f(t) { var k = (t - t0) / 1600; g.clearRect(0, 0, W, H); if (k > 1) return;
+      ps.forEach(function (p) { p.x += p.vx; p.y += p.vy; p.vy += .3; p.a += .2; g.globalAlpha = 1 - k; g.fillStyle = p.c; g.save(); g.translate(p.x, p.y); g.rotate(p.a); g.fillRect(-p.r / 2, -p.r / 4, p.r, p.r / 2); g.restore(); });
+      requestAnimationFrame(f); })(t0);
+  }
+
+  /* ---------- mis citas ---------- */
+  function pintaMis() {
+    var mis = store.get("st-citas", []), hoy = ymd(new Date());
+    mis = mis.filter(function (c) { return c.fecha >= hoy; });
+    $("mis").hidden = !mis.length;
+    $("misLista").innerHTML = mis.map(function (c, i) { return '<div class="cita"><div><b>' + c.diaTxt + " · " + c.hora + '</b><br><span class="muted" style="font-size:.9rem">' + esc(c.serv) + " · con " + esc(c.pro) + " · " + c.cod + '</span></div><button class="btn ghost" type="button" data-anular="' + c.cod + '" style="padding:8px 14px">Anular</button></div>'; }).join("");
+  }
+  $("misLista").addEventListener("click", function (e) { var b = e.target.closest("[data-anular]"); if (!b) return;
+    var mis = store.get("st-citas", []).filter(function (c) { return c.cod !== b.dataset.anular; }); store.set("st-citas", mis); pintaMis(); toast("Cita anulada"); });
+  pintaMis();
+
+  /* ---------- antes y después ---------- */
+  var AD = [
+    { n: "Balayage", a: ["#2a1d17", "#4a3427", "#6b4c38"], d: ["#3b2416", "#c98d4f", "#f3d29b"] },
+    { n: "Cobre", a: ["#1d1513", "#3c2b25", "#5a4339"], d: ["#3a0f08", "#a8401f", "#f08a4b"] },
+    { n: "Rubio ceniza", a: ["#3a2b1c", "#7a5a32", "#b88a4a"], d: ["#6d6a63", "#c9c3b6", "#f1ede4"] },
+    { n: "Morado fantasía", a: ["#1a1414", "#352828", "#4f3c3a"], d: ["#2a0f3a", "#7a3fa8", "#d6a2f2"] }
+  ];
+  var adI = 0;
+  function pelo(cv, col, t, liso) {
+    var g = cv.getContext("2d"), w = cv.width, h = cv.height;
+    var gr = g.createLinearGradient(0, 0, w, h); gr.addColorStop(0, col[0]); gr.addColorStop(1, col[1]); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+    g.lineCap = "round";
+    for (var k = 0; k < 120; k++) {
+      var y0 = (k / 120) * h * 1.2 - h * .1, a = Math.sin(t / 1600 + k * .21) * (liso ? 12 : 28);
+      g.strokeStyle = k % 3 ? col[2] : col[1]; g.globalAlpha = .25 + (k % 4) * .12; g.lineWidth = 2 + (k % 3);
+      g.beginPath(); g.moveTo(-10, y0); g.bezierCurveTo(w * .3, y0 + a, w * .6, y0 - a, w + 10, y0 + a * .5); g.stroke();
+    }
+    g.globalAlpha = 1;
+  }
+  $("adSel").innerHTML = AD.map(function (x, i) { return '<button type="button" data-ad="' + i + '" aria-pressed="' + (i === 0) + '">' + x.n + "</button>"; }).join("");
+  $("adSel").addEventListener("click", function (e) { var b = e.target.closest("[data-ad]"); if (!b) return; adI = +b.dataset.ad;
+    Array.prototype.forEach.call(this.children, function (c) { c.setAttribute("aria-pressed", c === b); }); });
+  function adPos(v) { $("adTapa").style.clipPath = "inset(0 " + (100 - v) + "% 0 0)"; $("adLinea").style.left = v + "%"; $("adAsa").style.left = v + "%"; }
+  $("adRango").addEventListener("input", function () { adPos(+this.value); });
+  adPos(50);
+  (function adLoop(t) { pelo($("adAntes"), AD[adI].a, t, false); pelo($("adDesp"), AD[adI].d, t, true); if (!reducido) requestAnimationFrame(adLoop); })(0);
+
+  /* ---------- tarjeta regalo ---------- */
+  var gImp = 50, gTema = 0, TEMAS = ["linear-gradient(135deg,#4b1f45,#a14f8c)", "linear-gradient(135deg,#1d1720,#5a4a5f)", "linear-gradient(135deg,#c0603f,#e8a87c)", "linear-gradient(135deg,#2f5d50,#7fb3a0)"];
+  $("gImp").innerHTML = [25, 50, 75, 100, 150].map(function (v) { return '<button type="button" data-v="' + v + '" aria-pressed="' + (v === gImp) + '">' + v + " €</button>"; }).join("");
+  $("gTemas").innerHTML = TEMAS.map(function (t, i) { return '<button type="button" data-t="' + i + '" aria-pressed="' + (i === 0) + '" style="background:' + t + '" aria-label="Diseño ' + (i + 1) + '"></button>'; }).join("");
+  function pintaGift() {
+    $("gift").style.background = TEMAS[gTema]; $("gImpV").textContent = gImp + " €"; $("gMsgV").textContent = "“" + ($("gMsg").value || "Para ti") + "”";
+    $("gParaV").innerHTML = "Para <b>" + esc($("gPara").value || "—") + "</b><br>De " + esc($("gDe").value || "—");
+  }
+  $("gImp").addEventListener("click", function (e) { var b = e.target.closest("[data-v]"); if (!b) return; gImp = +b.dataset.v; Array.prototype.forEach.call(this.children, function (c) { c.setAttribute("aria-pressed", c === b); }); pintaGift(); });
+  $("gTemas").addEventListener("click", function (e) { var b = e.target.closest("[data-t]"); if (!b) return; gTema = +b.dataset.t; Array.prototype.forEach.call(this.children, function (c) { c.setAttribute("aria-pressed", c === b); }); pintaGift(); });
+  ["gPara", "gDe", "gMsg"].forEach(function (id) { $(id).addEventListener("input", pintaGift); });
+  $("gComprar").addEventListener("click", function () { toast("Tarjeta de " + gImp + " € lista · en la web real se paga con tarjeta o Bizum"); });
+  pintaGift();
+
+  /* ---------- panel del negocio ---------- */
+  var SERV_AG = ["Corte", "Color", "Mechas", "Degradado", "Barba", "Peinado", "Balayage", "Keratina"];
+  var pDia = 0;
+  function diaN(n) { var d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + n); return d; }
+  function pintaDias() {
+    var html = "";
+    for (var i = 0; i < 6; i++) { var d = diaN(i); html += '<button type="button" data-pd="' + i + '" aria-pressed="' + (i === pDia) + '">' + (i === 0 ? "Hoy" : i === 1 ? "Mañana" : DIAS[d.getDay()].slice(0, 3) + " " + d.getDate()) + "</button>"; }
+    $("pDias").innerHTML = html;
+  }
+  function pintaAgenda() {
+    var f = diaN(pDia), d = f.getDay(), tramos = HORARIO[d] || [], ini = 9 * 60, fin = 21 * 60, mis = store.get("st-citas", []).filter(function (c) { return c.fecha === ymd(f); });
+    var html = "<span></span>" + EQUIPO.map(function (p) { return '<div class="ch"><i style="background:' + p.c + '"></i>' + p.n + "</div>"; }).join("");
+    var horas = "", nSlots = (fin - ini) / 30;
+    for (var m = ini; m < fin; m += 30) horas += '<div class="hr">' + (m % 60 === 0 ? hh(m) : "") + "</div>";
+    html += "<div>" + horas + "</div>";
+    var citas = 0, ocup = 0, total = 0, ingresos = 0;
+    EQUIPO.forEach(function (p) {
+      var col = '<div class="col">'; for (var k = 0; k < nSlots; k++) col += '<div class="slot"></div>';
+      var trabajaHoy = p.dias.indexOf(d) >= 0;
+      for (var m2 = ini; m2 < fin; m2 += 30) {
+        var abierto = trabajaHoy && tramos.some(function (r) { return m2 >= r[0] && m2 < r[1]; });
+        if (!abierto) { col += '<div class="cerrado" style="top:' + ((m2 - ini) / 30 * 30) + 'px;height:30px"></div>'; continue; }
+        total++;
+        if (ocupado(ymd(f), p.id, m2)) {
+          var largo = 1 + (semilla(ymd(f) + p.id + m2 + "l") % 2);
+          var srvN = SERV_AG[semilla(p.id + m2 + ymd(f)) % SERV_AG.length];
+          col += '<div class="blq" style="background:' + p.c + ";top:" + ((m2 - ini) / 30 * 30 + 1) + "px;height:" + (largo * 30 - 3) + 'px">' + hh(m2) + " · " + srvN + "</div>";
+          citas++; ocup += largo; ingresos += 18 + (semilla(srvN + m2) % 40); m2 += (largo - 1) * 30;
+        }
+      }
+      mis.filter(function (c) { return c.pro === p.n; }).forEach(function (c) {
+        var hm = c.hora.split(":"), mm = +hm[0] * 60 + +hm[1], durM = Math.max(30, parseInt(c.dur, 10) * (/h/.test(c.dur) ? 60 : 1) || 60);
+        col += '<div class="blq nueva" style="top:' + ((mm - ini) / 30 * 30 + 1) + "px;height:" + Math.max(27, durM / 30 * 30 - 3) + 'px">' + c.hora + " · Reserva online · " + esc(c.nombre.split(" ")[0]) + "</div>";
+        citas++; ingresos += c.total; ocup += Math.ceil(durM / 30);
+      });
+      html += col + "</div>";
+    });
+    $("agenda").innerHTML = html;
+    $("kCitas").textContent = citas; $("kOcu").textContent = (total ? Math.min(100, Math.round(ocup / total * 100)) : 0) + " %"; $("kIng").textContent = ingresos + " €";
+  }
+  $("pDias").addEventListener("click", function (e) { var b = e.target.closest("[data-pd]"); if (!b) return; pDia = +b.dataset.pd; pintaDias(); pintaAgenda(); });
+  pintaDias(); pintaAgenda();
+  var pintaMisOrig = pintaMis; pintaMis = function () { pintaMisOrig(); pintaAgenda(); };
+
+  /* ---------- contacto ---------- */
+  $("cForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var ok = $("cNom").value.trim().length > 1 && /^[6-9]\d{8}$/.test($("cTel").value.replace(/\s/g, "")) && $("cMsg").value.trim().length > 3;
+    if (!ok) { $("cErr").textContent = "Rellena tu nombre, un móvil válido y el mensaje."; return; }
+    $("cForm").hidden = true; $("cOk").hidden = false;
+  });
+})();
+</script>
+
+</body>
+</html>
