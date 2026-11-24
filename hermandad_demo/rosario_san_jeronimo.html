@@ -1,0 +1,335 @@
+<title>Rosario de San Jerónimo</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+/* Layout: web de hermandad — cabecera morada con nombre en versalitas, menú de secciones (inicio, hazte hermano, papeleta de sitio, horarios, titulares, documentos) y formularios que funcionan en la página. */
+:root {
+  --bg: #fbf8f3;
+  --surface: #ffffff;
+  --ink: #241a2b;
+  --muted: #6c6172;
+  --line: #e7dfd3;
+  --morado: #4a2457;
+  --morado-ink: #ffffff;
+  --oro: #b8913a;
+  --oro-soft: #f5ecd8;
+  --ok: #2f7a4d;
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-body: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #17111b; --surface: #211827; --ink: #f2ebf4; --muted: #b5a8bb; --line: #3a2d42;
+    --morado: #5b2d6b; --morado-ink: #ffffff; --oro: #d7b363; --oro-soft: #3a2f1c; --ok: #6cc592; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #17111b; --surface: #211827; --ink: #f2ebf4; --muted: #b5a8bb; --line: #3a2d42;
+  --morado: #5b2d6b; --morado-ink: #ffffff; --oro: #d7b363; --oro-soft: #3a2f1c; --ok: #6cc592; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16.5px; line-height: 1.6; }
+.wrap { max-width: 980px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.1; margin: 0; text-wrap: balance; }
+h2 { font-size: clamp(1.9rem, 4.5vw, 2.6rem); }
+h3 { font-size: 1.45rem; }
+p { margin: 0; }
+.muted { color: var(--muted); }
+
+.demo-bar { background: var(--oro); color: #241a2b; font-weight: 700; font-size: .85rem; text-align: center; padding-block: 6px; letter-spacing: .04em; }
+.top { background: var(--morado); color: var(--morado-ink); margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: env(safe-area-inset-top, 0px); }
+.top .wrap { padding-block: 28px 0; }
+.crest { display: flex; gap: 18px; align-items: center; }
+.crest svg { width: 58px; height: 58px; flex-shrink: 0; }
+.crest small { display: block; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; opacity: .8; }
+.crest h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); font-variant: small-caps; letter-spacing: .02em; }
+nav { display: flex; gap: 4px; overflow-x: auto; margin-top: 22px; scrollbar-width: none; }
+nav::-webkit-scrollbar { display: none; }
+nav a { color: var(--morado-ink); text-decoration: none; padding: 12px 14px; font-weight: 600; font-size: .95rem; white-space: nowrap; border-bottom: 3px solid transparent; opacity: .85; }
+nav a[aria-current="page"] { border-color: var(--oro); opacity: 1; }
+nav a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--oro); outline-offset: 2px; }
+
+main section { padding-block: 40px 56px; display: grid; gap: 28px; }
+.rule { display: flex; align-items: center; gap: 12px; color: var(--oro); font-size: .8rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+.rule::after { content: ""; flex: 1; height: 1px; background: var(--oro); opacity: .5; }
+
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.quick { text-decoration: none; color: inherit; }
+.quick:hover { border-color: var(--oro); }
+.quick b { font-family: var(--font-display); font-size: 1.4rem; }
+.pill { display: inline-block; background: var(--oro-soft); color: var(--ink); font-size: .8rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; width: fit-content; }
+
+.countdown { background: var(--morado); color: var(--morado-ink); border-radius: 16px; padding: 26px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px; align-items: center; }
+.countdown .n { font-family: var(--font-display); font-size: 3.4rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+.table-wrap { overflow-x: auto; }
+
+form { display: grid; gap: 16px; }
+.field { display: grid; gap: 6px; min-width: 0; }
+label { font-weight: 600; font-size: .95rem; }
+input, select, textarea { font: inherit; padding: 11px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); width: 100%; }
+.check { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; font-size: .92rem; }
+.check input { width: auto; margin-top: 5px; }
+.btn { font: 700 1rem var(--font-body); background: var(--morado); color: var(--morado-ink); border: 0; padding: 13px 20px; border-radius: 10px; cursor: pointer; width: fit-content; }
+.btn.oro { background: var(--oro); color: #241a2b; }
+.ok { border: 1px solid var(--ok); color: var(--ok); background: var(--surface); border-radius: 12px; padding: 16px; font-weight: 600; }
+
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; counter-reset: p; }
+.steps li { counter-increment: p; display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; }
+.steps li::before { content: counter(p); width: 40px; height: 40px; border-radius: 50%; background: var(--oro-soft); color: var(--ink); display: grid; place-items: center; font-family: var(--font-display); font-weight: 700; font-size: 1.3rem; }
+
+.sitio { display: grid; gap: 8px; }
+.sitio label.opt { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); font-weight: 600; cursor: pointer; }
+.sitio label.opt:has(input:checked) { border-color: var(--oro); background: var(--oro-soft); }
+.sitio input { width: auto; }
+.total { display: flex; justify-content: space-between; align-items: baseline; padding: 14px 0 0; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.total b { font-family: var(--font-display); font-size: 2rem; }
+
+.titular { display: grid; gap: 12px; }
+.marco { aspect-ratio: 3 / 4; max-width: 100%; border-radius: 12px; border: 6px double var(--oro); background:
+  radial-gradient(circle at 50% 35%, var(--oro-soft), transparent 60%), var(--morado); display: grid; place-items: center; color: var(--morado-ink); text-align: center; padding: 16px; }
+.marco span { font-family: var(--font-display); font-size: 1.15rem; opacity: .9; }
+
+.docs { display: grid; gap: 10px; }
+.doc { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.doc i { width: 44px; height: 52px; border-radius: 6px; background: var(--oro-soft); display: grid; place-items: center; font-style: normal; font-weight: 700; font-size: .75rem; color: var(--ink); }
+.doc span.size { color: var(--muted); font-size: .85rem; }
+
+footer { background: var(--morado); color: var(--morado-ink); }
+footer .wrap { padding-block: 30px; display: grid; gap: 6px; font-size: .92rem; }
+
+@media (max-width: 760px) { .grid2, .grid3 { grid-template-columns: 1fr; } .countdown { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="demo-bar">PROPUESTA DE WEB · Horarios y precios de ejemplo, a confirmar</div>
+<header class="top">
+  <div class="wrap">
+    <div class="crest">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="none" stroke="#d7b363" stroke-width="2"/><path d="M29 10h6v16h14v6H35v22h-6V32H15v-6h14z" fill="#d7b363"/></svg>
+      <div>
+        <small>Agrupación Parroquial · San Jerónimo · Sevilla</small>
+        <h1>Ntra. Sra. del Rosario</h1>
+      </div>
+    </div>
+    <nav aria-label="Secciones">
+      <a href="#inicio" data-v="inicio">Inicio</a>
+      <a href="#hazte-hermano" data-v="hazte-hermano">Hazte hermano</a>
+      <a href="#papeleta" data-v="papeleta">Papeleta de sitio</a>
+      <a href="#horarios" data-v="horarios">Horarios</a>
+      <a href="#titulares" data-v="titulares">Titulares</a>
+      <a href="#documentos" data-v="documentos">Documentos</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- INICIO -->
+  <section id="v-inicio">
+    <div class="countdown">
+      <div>
+        <div class="rule" style="color:var(--oro)">Estación de penitencia</div>
+        <h2 style="margin-top:8px">Faltan para el Sábado de Pasión</h2>
+        <p style="opacity:.85;margin-top:6px">20 de marzo de 2027 · Salida prevista a las 17:30 desde la Parroquia</p>
+      </div>
+      <div class="n" id="dias">—</div>
+    </div>
+    <div class="grid3">
+      <a class="card quick" href="#hazte-hermano"><span class="pill">Nuevo</span><b>Hazte hermano</b><p class="muted">Solicitud en línea y documentos que necesitas.</p></a>
+      <a class="card quick" href="#papeleta"><span class="pill">Reparto abierto</span><b>Papeleta de sitio</b><p class="muted">Pide tu sitio en la cofradía desde el móvil.</p></a>
+      <a class="card quick" href="#horarios"><span class="pill">Esta semana</span><b>Horarios</b><p class="muted">Templo, secretaría, misas y cultos.</p></a>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <div class="rule">Próximos cultos</div>
+        <table>
+          <tr><td><b>Vía Crucis con el Señor del Amor</b><br><span class="muted">Cuaresma</span></td><td>Por confirmar</td></tr>
+          <tr><td><b>Estación de penitencia</b><br><span class="muted">Sábado de Pasión</span></td><td>17:30</td></tr>
+          <tr><td><b>Salida de Ntra. Sra. del Rosario</b><br><span class="muted">Octubre</span></td><td>Por confirmar</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <div class="rule">Avisos</div>
+        <p><b>Cuotas 2027.</b> Ya puedes domiciliar tu cuota anual en secretaría o con el formulario de alta.</p>
+        <p><b>Igualá de costaleros.</b> Consulta día y hora con el capataz en secretaría.</p>
+        <p><b>Bolsa de caridad.</b> Recogida de alimentos todos los martes en la parroquia.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HAZTE HERMANO -->
+  <section id="v-hazte-hermano" hidden>
+    <div><div class="rule">Alta de hermano</div><h2 style="margin-top:8px">Hazte hermano</h2></div>
+    <div class="grid2">
+      <div class="card">
+        <h3>Cómo hacerte hermano</h3>
+        <ol class="steps">
+          <li><p><b>Rellena la solicitud</b><br><span class="muted">Aquí mismo o en secretaría.</span></p></li>
+          <li><p><b>Prepara los documentos</b><br><span class="muted">DNI, partida de bautismo y la orden de domiciliación de la cuota.</span></p></li>
+          <li><p><b>Presentación de dos hermanos</b><br><span class="muted">Te presentan dos hermanos con más de un año de antigüedad.</span></p></li>
+          <li><p><b>Jura de reglas</b><br><span class="muted">Te avisamos de la fecha de la próxima jura.</span></p></li>
+        </ol>
+        <div class="pill" style="margin-top:6px">Cuota anual de ejemplo: 30 € · menores de 14 años: 15 €</div>
+      </div>
+      <div class="card">
+        <h3>Solicitud de alta</h3>
+        <form id="f-alta" novalidate>
+          <div class="field"><label for="a-nombre">Nombre y apellidos</label><input id="a-nombre" required value="María García López"></div>
+          <div class="grid2" style="gap:12px">
+            <div class="field"><label for="a-dni">DNI</label><input id="a-dni" required value="12345678Z"></div>
+            <div class="field"><label for="a-nac">Fecha de nacimiento</label><input id="a-nac" type="date" value="1995-04-12"></div>
+          </div>
+          <div class="field"><label for="a-tel">Teléfono</label><input id="a-tel" inputmode="tel" value="600 000 000"></div>
+          <div class="field"><label for="a-pres">Hermanos que te presentan</label><input id="a-pres" placeholder="Nombre de dos hermanos" value="José Pérez y Ana Ruiz"></div>
+          <label class="check"><input type="checkbox" id="a-rgpd" checked> Acepto que la hermandad trate mis datos para gestionar mi alta, según su política de privacidad.</label>
+          <button class="btn" type="submit">Enviar solicitud</button>
+          <div class="ok" id="ok-alta" hidden></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAPELETA -->
+  <section id="v-papeleta" hidden>
+    <div><div class="rule">Reparto de papeletas</div><h2 style="margin-top:8px">Papeleta de sitio</h2>
+      <p class="muted" style="margin-top:8px;max-width:60ch">Pide tu sitio para la estación de penitencia. Recoges la papeleta en la parroquia los días de reparto.</p></div>
+    <div class="grid2">
+      <form class="card" id="f-papeleta" novalidate>
+        <div class="grid2" style="gap:12px">
+          <div class="field"><label for="p-num">Nº de hermano</label><input id="p-num" inputmode="numeric" value="1254"></div>
+          <div class="field"><label for="p-dni">DNI</label><input id="p-dni" value="12345678Z"></div>
+        </div>
+        <div class="field">
+          <label>Sitio que solicitas</label>
+          <div class="sitio" id="sitios">
+            <label class="opt"><input type="radio" name="sitio" value="25" data-n="Cirio" checked><span>Cirio</span><span>25 €</span></label>
+            <label class="opt"><input type="radio" name="sitio" value="25" data-n="Cruz de penitente"><span>Cruz de penitente</span><span>25 €</span></label>
+            <label class="opt"><input type="radio" name="sitio" value="35" data-n="Vara"><span>Vara</span><span>35 €</span></label>
+            <label class="opt"><input type="radio" name="sitio" value="40" data-n="Insignia"><span>Insignia</span><span>40 €</span></label>
+            <label class="opt"><input type="radio" name="sitio" value="15" data-n="Monaguillo"><span>Monaguillo</span><span>15 €</span></label>
+          </div>
+        </div>
+        <div class="field"><label for="p-tramo">Tramo preferido</label>
+          <select id="p-tramo"><option>Señor del Amor</option><option>Virgen de la Salud</option><option>Sin preferencia</option></select></div>
+        <div class="field"><label for="p-don">Donativo para la bolsa de caridad (opcional)</label><input id="p-don" type="number" min="0" step="1" value="5" inputmode="numeric"></div>
+        <div class="total"><span>Total a pagar</span><b id="p-total">30 €</b></div>
+        <button class="btn oro" type="submit">Solicitar papeleta</button>
+        <div class="ok" id="ok-pap" hidden></div>
+      </form>
+      <div class="card">
+        <h3>Días de reparto</h3>
+        <div class="table-wrap"><table>
+          <tr><th>Día</th><th>Horario</th><th>Para</th></tr>
+          <tr><td>Lunes 1 mar</td><td>19:00–21:30</td><td>Insignias y varas</td></tr>
+          <tr><td>Martes 2 mar</td><td>19:00–21:30</td><td>Cirios y cruces</td></tr>
+          <tr><td>Miércoles 3 mar</td><td>19:00–21:30</td><td>Todos</td></tr>
+        </table></div>
+        <p class="muted" style="margin-top:8px">Para sacar papeleta debes estar al corriente de las cuotas. Las insignias se asignan por antigüedad.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HORARIOS -->
+  <section id="v-horarios" hidden>
+    <div><div class="rule">Horarios</div><h2 style="margin-top:8px">Cuándo puedes venir</h2></div>
+    <div class="grid3">
+      <div class="card"><h3>Templo</h3><table>
+        <tr><td>Lunes a viernes</td><td>9:00–13:00<br>18:00–21:00</td></tr>
+        <tr><td>Sábados</td><td>10:00–13:00</td></tr>
+        <tr><td>Domingos</td><td>10:00–14:00</td></tr></table></div>
+      <div class="card"><h3>Secretaría</h3><table>
+        <tr><td>Martes y jueves</td><td>19:30–21:30</td></tr>
+        <tr><td>Agosto</td><td>Cerrada</td></tr></table>
+        <p class="muted">Altas, cuotas, certificados y papeletas.</p></div>
+      <div class="card"><h3>Misas</h3><table>
+        <tr><td>Diario</td><td>19:30</td></tr>
+        <tr><td>Sábados</td><td>20:00</td></tr>
+        <tr><td>Domingos</td><td>11:00 · 13:00</td></tr></table>
+        <p class="muted">Misa de hermandad: primer jueves de mes.</p></div>
+    </div>
+  </section>
+
+  <!-- TITULARES -->
+  <section id="v-titulares" hidden>
+    <div><div class="rule">Sagrados Titulares</div><h2 style="margin-top:8px">Nuestros Titulares</h2></div>
+    <div class="grid3">
+      <div class="card titular"><div class="marco"><span>Aquí la fotografía<br>del Señor del Amor</span></div><h3>Señor del Amor en su Divina Misericordia</h3><p class="muted">Obra de Mariano Sánchez del Pino, bendecida en 2015.</p></div>
+      <div class="card titular"><div class="marco"><span>Aquí la fotografía<br>de la Virgen de la Salud</span></div><h3>María Santísima de la Salud</h3><p class="muted">Obra de Mariano Sánchez del Pino, bendecida en 2016.</p></div>
+      <div class="card titular"><div class="marco"><span>Aquí la fotografía<br>de Ntra. Sra. del Rosario</span></div><h3>Nuestra Señora del Rosario</h3><p class="muted">Titular de gloria. Imagen donada por las Hermanas de la Cruz y venerada por Santa Ángela.</p></div>
+    </div>
+  </section>
+
+  <!-- DOCUMENTOS -->
+  <section id="v-documentos" hidden>
+    <div><div class="rule">Secretaría</div><h2 style="margin-top:8px">Documentos</h2>
+      <p class="muted" style="margin-top:8px">Descárgalos, rellénalos y entrégalos en secretaría.</p></div>
+    <div class="docs">
+      <div class="doc"><i>PDF</i><div><b>Solicitud de ingreso</b><br><span class="size">2 páginas</span></div><span class="pill">Ejemplo</span></div>
+      <div class="doc"><i>PDF</i><div><b>Orden de domiciliación de la cuota (SEPA)</b><br><span class="size">1 página</span></div><span class="pill">Ejemplo</span></div>
+      <div class="doc"><i>PDF</i><div><b>Autorización para menores</b><br><span class="size">1 página</span></div><span class="pill">Ejemplo</span></div>
+      <div class="doc"><i>PDF</i><div><b>Reglas de la Hermandad</b><br><span class="size">48 páginas</span></div><span class="pill">Ejemplo</span></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <b style="font-family:var(--font-display);font-size:1.3rem">Agrupación Parroquial Ntra. Sra. del Rosario</b>
+    <span>Parroquia de Nuestra Señora del Rosario · C/ Boquerón, 23 · San Jerónimo, Sevilla</span>
+    <span>Propuesta de web preparada por Manuel · 644 168 165</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var vistas = ['inicio', 'hazte-hermano', 'papeleta', 'horarios', 'titulares', 'documentos'];
+  function mostrar() {
+    var v = (location.hash || '#inicio').slice(1);
+    if (vistas.indexOf(v) < 0) v = 'inicio';
+    vistas.forEach(function (x) { document.getElementById('v-' + x).hidden = x !== v; });
+    document.querySelectorAll('nav a').forEach(function (a) {
+      if (a.dataset.v === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', mostrar);
+  mostrar();
+
+  var ramos = new Date(2027, 2, 20);
+  var hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+  var dias = Math.round((ramos - hoy) / 86400000);
+  document.getElementById('dias').textContent = dias > 0 ? dias + ' días' : '¡Ya llegó!';
+
+  function total() {
+    var s = document.querySelector('input[name="sitio"]:checked');
+    var d = parseFloat(document.getElementById('p-don').value) || 0;
+    document.getElementById('p-total').textContent = (parseFloat(s.value) + Math.max(0, d)) + ' €';
+  }
+  document.getElementById('f-papeleta').addEventListener('input', total);
+  total();
+
+  document.getElementById('f-alta').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var ok = document.getElementById('ok-alta');
+    if (!document.getElementById('a-rgpd').checked) { ok.hidden = false; ok.textContent = 'Marca la casilla de protección de datos para enviar la solicitud.'; return; }
+    var n = document.getElementById('a-nombre').value.trim() || 'hermano';
+    ok.hidden = false;
+    ok.textContent = 'Solicitud recibida, ' + n.split(' ')[0] + '. Secretaría te llamará para la presentación y la jura. (Demostración: no se ha enviado nada.)';
+  });
+  document.getElementById('f-papeleta').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var s = document.querySelector('input[name="sitio"]:checked');
+    var ok = document.getElementById('ok-pap');
+    ok.hidden = false;
+    ok.textContent = 'Papeleta de ' + s.dataset.n.toLowerCase() + ' solicitada para el hermano nº ' + (document.getElementById('p-num').value || '—') + '. Total: ' + document.getElementById('p-total').textContent + '. Recógela en los días de reparto. (Demostración: no se ha enviado nada.)';
+  });
+})();
+</script>
