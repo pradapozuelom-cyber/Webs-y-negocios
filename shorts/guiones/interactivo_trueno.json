@@ -1,0 +1,15 @@
+{"id": "interactivo_trueno", "escenas": [
+ {"tipo": "gancho", "fondo": [[12,12,30],[45,50,80]], "titulo": ["¿POR QUÉ VES EL", "RAYO ANTES", "DEL TRUENO?"], "teaser": "truco al final",
+  "voz": "¿Por qué ves el rayo antes de oír el trueno? Al final te enseño un truco para saber a qué distancia está la tormenta."},
+ {"tipo": "anim", "ilustracion": "rayo", "fondo": [[12,12,30],[45,50,80]], "titulo": "MISMO INSTANTE", "etiqueta": "pero llegan a destiempo",
+  "voz": "El rayo y el trueno se producen en el mismo instante. Pero la luz y el sonido no viajan igual de rápido."},
+ {"tipo": "anim", "ilustracion": "carrera", "fondo": [[10,20,50],[30,60,120]], "titulo": "LA CARRERA", "etiqueta": "la luz gana siempre",
+  "voz": "La luz va a trescientos mil kilómetros por segundo. El sonido, a unos trescientos cuarenta metros por segundo."},
+ {"tipo": "dato", "fondo": [[10,20,50],[30,60,120]], "antes": "La luz es", "numero": 874000, "despues": ["veces más rápida", "que el sonido"],
+  "voz": "La luz es unas ochocientas setenta mil veces más rápida. Por eso el rayo te llega al instante, y el trueno después."},
+ {"tipo": "quiz", "pregunta": ["Cuentas 6 segundos", "entre rayo y trueno.", "¿A qué distancia está?"], "opciones": ["A unos 2 kilómetros", "A unos 6 kilómetros"], "correcta": 0, "pausa": 3.2,
+  "voz": "Pregunta: ves un rayo y cuentas seis segundos hasta el trueno. ¿A qué distancia está la tormenta? Tienes tres segundos."},
+ {"tipo": "respuesta", "extra": "Segundos ÷ 3 = kilómetros",
+  "voz": "Respuesta A. El sonido tarda unos tres segundos en recorrer un kilómetro. Divide los segundos entre tres, y tienes los kilómetros."},
+ {"tipo": "cta", "voz": "¿Acertaste? Comenta A o B, y sígueme para más ciencia cada día."}
+]}

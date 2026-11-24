@@ -1,0 +1,13 @@
+{"id": "interactivo_gato", "escenas": [
+ {"tipo": "gancho", "fondo": [[50,25,80],[150,75,135]], "titulo": ["¿POR QUÉ", "RONRONEAN LOS", "GATOS?"], "teaser": "no es solo felicidad",
+  "voz": "¿Por qué ronronean los gatos? Ojo, que no siempre es porque estén contentos."},
+ {"tipo": "anim", "ilustracion": "gato", "fondo": [[40,30,70],[95,60,125]], "titulo": "LA GARGANTA", "etiqueta": "25 a 150 vibraciones/segundo",
+  "voz": "El ronroneo nace en la garganta: unos músculos hacen vibrar las cuerdas vocales entre veinticinco y ciento cincuenta veces por segundo, al respirar."},
+ {"tipo": "quiz", "pregunta": ["¿Los gatos ronronean", "solo cuando están", "felices?"], "opciones": ["Sí, solo cuando están a gusto", "No, también nerviosos o doloridos"], "correcta": 1, "pausa": 3.2,
+  "voz": "Pregunta: ¿los gatos ronronean solo cuando están felices? Tienes tres segundos."},
+ {"tipo": "respuesta", "extra": "Es su forma de calmarse",
+  "voz": "Respuesta B. También ronronean cuando están nerviosos, enfermos o doloridos. Es una forma de calmarse."},
+ {"tipo": "dato", "fondo": [[40,30,70],[95,60,125]], "antes": "Esas vibraciones graves", "numero": "25–50 Hz", "despues": ["podrían ayudarles", "a curar sus huesos"],
+  "voz": "Y algunos científicos creen que esas vibraciones graves podrían ayudarles a curar huesos y músculos."},
+ {"tipo": "cta", "voz": "¿Acertaste? Comenta A o B, y sígueme para más ciencia cada día."}
+]}

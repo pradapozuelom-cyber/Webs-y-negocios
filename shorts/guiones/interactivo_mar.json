@@ -1,0 +1,15 @@
+{"id": "interactivo_mar", "escenas": [
+ {"tipo": "gancho", "fondo": [[8,40,90],[20,110,190]], "titulo": ["¿POR QUÉ EL", "MAR ES", "SALADO?"], "teaser": "y los ríos no",
+  "voz": "¿Por qué el mar es salado, si los ríos que llegan a él son de agua dulce?"},
+ {"tipo": "anim", "ilustracion": "lluvia_rio", "fondo": [[110,140,185],[185,205,230]], "titulo": "LA LLUVIA", "etiqueta": "arrastra sal de las rocas",
+  "voz": "La lluvia desgasta las rocas poco a poco, y los ríos arrastran sus minerales y sus sales hasta el mar."},
+ {"tipo": "anim", "ilustracion": "evaporacion", "fondo": [[255,160,70],[255,215,150]], "titulo": "EL SOL",
+  "voz": "Luego, el sol evapora el agua del mar. El agua sube y forma nubes, pero la sal se queda. Y así, durante millones de años."},
+ {"tipo": "dato", "fondo": [[8,40,90],[20,110,190]], "antes": "Cada litro de mar tiene", "numero": "35 g", "despues": ["de sal", "¡unas 2 cucharadas!"],
+  "voz": "Cada litro de agua de mar tiene unos treinta y cinco gramos de sal. Unas dos cucharadas."},
+ {"tipo": "quiz", "pregunta": ["Si sacáramos toda la sal", "del mar y la extendiéramos", "por los continentes…"], "opciones": ["Haría una capa de 1 centímetro", "Haría una capa de más de 150 metros"], "correcta": 1, "pausa": 3.2,
+  "voz": "Pregunta: si sacáramos toda la sal del mar y la extendiéramos por los continentes, ¿qué capa formaría? Tienes tres segundos."},
+ {"tipo": "respuesta", "extra": "¡Más alta que un edificio de 40 plantas!",
+  "voz": "Respuesta B. Formaría una capa de más de ciento cincuenta metros, más alta que un edificio de cuarenta plantas."},
+ {"tipo": "cta", "voz": "¿Acertaste? Comenta A o B, y sígueme para más ciencia cada día."}
+]}
