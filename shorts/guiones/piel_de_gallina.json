@@ -1,0 +1,20 @@
+{
+  "id": "piel_de_gallina",
+  "tema": "ciencia",
+  "voz": "es-ES-AlvaroNeural",
+  "velocidad": "+12%",
+  "segmentos": [
+    {"tipo": "gancho", "grande": "?", "titulo": "¿Por qué se pone la piel de gallina?",
+     "voz": "¿Por qué se te pone la piel de gallina? La respuesta tiene millones de años."},
+    {"titulo": "Un músculo en cada pelo",
+     "voz": "Cada pelo de tu piel tiene pegado un músculo diminuto. Cuando se contrae, el pelo se levanta y salen esos bultitos."},
+    {"grande": "1", "titulo": "Para no pasar frío", "titulo_color": "acento",
+     "voz": "Uno: el frío. Nuestros antepasados tenían mucho más pelo, y al levantarlo atrapaban aire caliente, como un abrigo."},
+    {"grande": "2", "titulo": "Para parecer más grande", "titulo_color": "acento",
+     "voz": "Dos: el miedo. Con el pelo de punta, un animal parece más grande. Es lo que hace un gato cuando eriza el lomo."},
+    {"grande": "3", "titulo": "Por la emoción", "titulo_color": "acento",
+     "voz": "Tres: la emoción. Una canción o un recuerdo pueden disparar la adrenalina, y tu cuerpo reacciona igual que con frío o miedo."},
+    {"tipo": "cta", "grande": "+", "titulo": "Sígueme para más",
+     "voz": "¿A ti qué te pone la piel de gallina? Dímelo en comentarios, y sígueme para un por qué nuevo cada día."}
+  ]
+}
