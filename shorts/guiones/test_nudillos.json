@@ -1,0 +1,20 @@
+{
+  "id": "test_nudillos",
+  "preguntas": {
+    "1": {"q": ["Cuando te crujes los dedos,", "¿qué es lo que suena?"], "ops": ["Los huesos chocando", "Burbujas de gas"], "ok": 1},
+    "2": {"q": ["¿Cuánto hay que esperar para", "crujir otra vez el mismo dedo?"], "ops": ["Unos 20 minutos", "Nada, se puede al momento"], "ok": 0},
+    "3": {"q": ["¿Crujirte los dedos", "provoca artrosis?"], "ops": ["Sí, con los años", "No, según los estudios"], "ok": 1}
+  },
+  "escenas": [
+    {"tipo": "gancho", "voz": "¿Crujirte los dedos es malo? Test de tres preguntas: cuenta tus aciertos."},
+    {"tipo": "quiz", "n": 1, "pausa": 3.0, "voz": "Pregunta uno: cuando te crujes los dedos, ¿qué es lo que suena? ¿Los huesos chocando, o burbujas de gas?"},
+    {"tipo": "reveal", "n": 1, "voz": "¡Burbujas de gas! Tus articulaciones tienen un líquido que las lubrica."},
+    {"tipo": "nudillo", "voz": "Al estirar el dedo, baja la presión y se forma una burbuja de gas en ese líquido. Ese es el crac."},
+    {"tipo": "quiz", "n": 2, "pausa": 3.0, "voz": "Pregunta dos: ¿cuánto hay que esperar para volver a crujir el mismo dedo?"},
+    {"tipo": "reveal", "n": 2, "extra": "Es lo que tarda el gas en disolverse", "voz": "¡Unos veinte minutos! Es lo que tarda el gas en volver a disolverse en el líquido."},
+    {"tipo": "quiz", "n": 3, "pausa": 3.0, "voz": "Pregunta tres, la difícil: ¿crujirte los dedos provoca artrosis?"},
+    {"tipo": "reveal", "n": 3, "voz": "¡No! Al menos, según los estudios."},
+    {"tipo": "unger", "voz": "Un médico, Donald Unger, se crujió los dedos de una sola mano durante sesenta años. Al final, ninguna de las dos manos tenía artrosis. ¡Y ganó un premio Ig Nobel!"},
+    {"tipo": "nota", "voz": "¿Cuántas acertaste? Comenta tu nota de cero a tres, y sígueme para el próximo test."}
+  ]
+}

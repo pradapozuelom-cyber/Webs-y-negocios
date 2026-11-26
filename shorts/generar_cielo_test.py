@@ -169,7 +169,10 @@ def esc_quiz(frame, p, s, ctx):
     d = ImageDraw.Draw(frame, "RGBA")
     for i, ln in enumerate(PREGUNTAS[n]["q"]):
         k = eb(cl((p - i * 0.05) / 0.15))
-        texto(d, (W / 2, 520 + i * 110), ln, int(80 * max(k, 0.05)), BLANCO, stroke=7)
+        base = 80
+        while d.textlength(ln, font=F(BLACK, base)) > W - 100:
+            base -= 4
+        texto(d, (W / 2, 520 + i * 110), ln, int(base * max(k, 0.05)), BLANCO, stroke=7)
     opciones(d, n, "pregunta", p)
     pausa = s["pausa"] / (s["fin"] - s["ini"])
     ini = 1 - pausa
