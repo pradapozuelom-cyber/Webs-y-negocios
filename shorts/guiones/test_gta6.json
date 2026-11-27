@@ -1,0 +1,19 @@
+{
+  "id": "test_gta6",
+  "etiqueta": ["GTA 6", [255, 90, 170]],
+  "preguntas": {
+    "1": {"q": ["¿En qué estado ficticio", "transcurre GTA 6?"], "ops": ["San Andreas", "Leonida"], "ok": 1},
+    "2": {"q": ["¿Cómo se llama la", "protagonista de GTA 6?"], "ops": ["Lucía", "Isabel"], "ok": 0},
+    "3": {"q": ["¿Cuántas visitas tuvo el primer", "tráiler en sus primeras 24 horas?"], "ops": ["Unos 20 millones", "Más de 90 millones"], "ok": 1}
+  },
+  "escenas": [
+    {"tipo": "gancho_gta", "voz": "¿Eres fan de verdad de GTA 6? Test de tres preguntas. Solo los fans de verdad aciertan las tres."},
+    {"tipo": "quiz", "n": 1, "pausa": 3.0, "voz": "Pregunta uno: ¿en qué estado ficticio transcurre GTA 6? ¿San Andreas, o Leonida?"},
+    {"tipo": "reveal", "n": 1, "extra": "Inspirado en Florida · Vice City = Miami", "voz": "¡Leonida! Es la versión de Florida de Rockstar, y su gran ciudad es Vice City, inspirada en Miami."},
+    {"tipo": "quiz", "n": 2, "pausa": 3.0, "voz": "Pregunta dos: ¿cómo se llama la protagonista?"},
+    {"tipo": "reveal", "n": 2, "extra": "Lucía y Jason, una pareja criminal", "voz": "¡Lucía! Y comparte protagonismo con Jason. Juntos forman una pareja criminal."},
+    {"tipo": "quiz", "n": 3, "pausa": 3.0, "voz": "Pregunta tres, la difícil: ¿cuántas visitas tuvo el primer tráiler en sus primeras veinticuatro horas?"},
+    {"tipo": "reveal", "n": 3, "extra": "Récord en YouTube en 24 horas", "voz": "¡Más de noventa millones! Batió el récord de YouTube para un vídeo que no es musical."},
+    {"tipo": "nota", "voz": "¿Cuántas acertaste? Comenta tu nota de cero a tres, y sígueme para más de GTA 6."}
+  ]
+}

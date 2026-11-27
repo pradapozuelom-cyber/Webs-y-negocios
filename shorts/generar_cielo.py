@@ -86,6 +86,9 @@ def pildora(d, cx, cy, txt, size, bg, fg, pad=34):
     d.text((cx, cy), txt, font=f, fill=fg, anchor="mm")
 
 
+ETIQUETA = ["CIENCIA", (0, 200, 170)]
+
+
 def cabecera(frame, progreso):
     d = ImageDraw.Draw(frame, "RGBA")
     d.rounded_rectangle([60, 70, W - 60, 80], 5, fill=(255, 255, 255, 70))
@@ -93,7 +96,7 @@ def cabecera(frame, progreso):
     d.rounded_rectangle([60, 110, 440, 186], 38, fill=(10, 14, 40, 200), outline=AMARILLO, width=3)
     gs.rayo(d, 80, 120, 54, AMARILLO)
     d.text((145, 128), "LO ÚLTIMO Y YA", font=F(BLACK, 36), fill=BLANCO)
-    pildora(d, W - 200, 148, "CIENCIA", 34, (0, 200, 170), (10, 10, 30))
+    pildora(d, W - 200, 148, ETIQUETA[0], 34, ETIQUETA[1], (10, 10, 30))
 
 
 def subtitulo(frame, palabras, t):

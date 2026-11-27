@@ -20,6 +20,7 @@ from PIL import Image, ImageDraw
 sys.path.insert(0, str(Path(__file__).parent))
 import generar_short as gs  # noqa: E402
 import generar_cielo_test as ct  # noqa: E402
+import generar_cielo as gc  # noqa: E402
 from generar_cielo import (AMARILLO, BLANCO, BLACK, XBOLD, F, cabecera, cl, degradado, eb, eo,  # noqa: E402
                            pildora, subtitulo, texto)
 
@@ -113,12 +114,42 @@ def unger(frame, p, e, ctx):
         pildora(d, W / 2, 1400, "Premio Ig Nobel 2009", 50, AMARILLO, (20, 20, 40))
 
 
-ILUS = {"gancho": gancho, "nudillo": nudillo, "unger": unger}
+def gancho_gta(frame, p, e, ctx):
+    frame.alpha_composite(GTA_FONDO())
+    d = ImageDraw.Draw(frame, "RGBA")
+    k1 = eb(cl(p / 0.15))
+    texto(d, (W / 2, 520), "¿ERES FAN", int(120 * max(k1, 0.05)), BLANCO, stroke=10)
+    texto(d, (W / 2, 650), "DE VERDAD", int(120 * max(k1, 0.05)), BLANCO, stroke=10)
+    k2 = eb(cl((p - 0.1) / 0.15))
+    texto(d, (W / 2, 820), "DE GTA 6?", int(170 * max(k2, 0.05)), (255, 90, 170), stroke=12)
+    if p > 0.45:
+        k4 = eb(cl((p - 0.45) / 0.15))
+        img = Image.new("RGBA", (W, 220), (0, 0, 0, 0))
+        di = ImageDraw.Draw(img)
+        di.rounded_rectangle([170, 20, W - 170, 200], 50, fill=(10, 14, 40, 235), outline=AMARILLO, width=6)
+        di.text((W / 2, 80), "TEST · 3 PREGUNTAS", font=F(BLACK, 52), fill=AMARILLO, anchor="mm")
+        di.text((W / 2, 148), "solo los fans aciertan 3/3", font=F(XBOLD, 38), fill=BLANCO, anchor="mm")
+        img = img.rotate(-3 * k4, resample=3).resize((W, max(1, int(220 * max(k4, 0.05)))))
+        frame.alpha_composite(img, (0, 980))
+
+
+_gta = []
+
+
+def GTA_FONDO():
+    if not _gta:
+        _gta.append(gs.fondo_atardecer().convert("RGBA"))
+    return _gta[0]
+
+
+ILUS = {"gancho": gancho, "nudillo": nudillo, "unger": unger, "gancho_gta": gancho_gta}
 
 
 def main(ruta):
     g = json.loads(Path(ruta).read_text(encoding="utf-8"))
     ct.PREGUNTAS = {int(k): v for k, v in g["preguntas"].items()}
+    if g.get("etiqueta"):
+        gc.ETIQUETA[0], gc.ETIQUETA[1] = g["etiqueta"][0], tuple(g["etiqueta"][1])
     ESC = {"quiz": ct.esc_quiz, "reveal": ct.esc_reveal, "nota": ct.esc_nota}
     ESC.update(ILUS)
     segs, pcms, t = [], [], 0.0
