@@ -1,0 +1,53 @@
+{
+  "id": "largo_gta6",
+  "voz": "es-ES-AlvaroNeural",
+  "velocidad": "+8%",
+  "escenas": [
+    {"tipo": "portada", "lineas": ["GTA 6 YA ESTÁ AQUÍ", "Y HA ROTO TODO"], "destacada": 1, "sub": "Ventas, notas, PC y secretos de Leonida",
+     "voz": "Después de trece años de espera, GTA 6 por fin está aquí. Salió el diecinueve de noviembre para PlayStation 5 y Xbox Series, y en solo una semana ya ha roto récords de todo tipo. En este vídeo te cuento lo que está pasando: las ventas, las notas, qué dicen los jugadores, qué pasa con la versión de PC, y los secretos de Leonida que más se están buscando. Quédate hasta el final, porque te dejo una pregunta."},
+
+    {"tipo": "capitulo", "n": 1, "titulo": "VENTAS DE RÉCORD", "sub": "El lanzamiento más grande de la historia",
+     "voz": "Capítulo uno. Las ventas."},
+    {"tipo": "dato", "antes": "Según Rockstar, el primer día facturó", "numero": 3790, "despues": "millones de dólares", "fuente": "Rockstar Games",
+     "voz": "Según la propia Rockstar, GTA 6 facturó tres mil setecientos noventa millones de dólares el primer día. Para que te hagas una idea, eso es más de lo que recaudan muchas de las películas más taquilleras de la historia en toda su vida en cines."},
+    {"tipo": "dato", "antes": "Copias vendidas solo en reservas", "numero": 32.5, "decimales": 1, "unidad": " M", "despues": "millones de copias antes de salir", "fuente": "Rockstar Games",
+     "voz": "Y también según Rockstar, se vendieron treinta y dos millones y medio de copias solo en reservas, antes incluso de que el juego saliera."},
+    {"tipo": "lista", "titulo": "Ojo: no todos dan las mismas cifras", "items": ["Rockstar: 3.790 millones de dólares el primer día", "Sensor Tower estima unos 19 millones de copias", "Otros analistas: más de 2.000 millones en reservas", "Todas coinciden: es un récord absoluto"],
+     "voz": "Eso sí, ojo, porque no todo el mundo da las mismas cifras. La empresa de análisis Sensor Tower calcula unos diecinueve millones de copias en los primeros días, y otros analistas hablan de más de dos mil millones de dólares en reservas. Los números cambian según quién los mida, pero todos coinciden en una cosa: es el lanzamiento más grande de la historia de los videojuegos."},
+
+    {"tipo": "capitulo", "n": 2, "titulo": "¿ES TAN BUENO?", "sub": "Lo que dicen la crítica y los jugadores",
+     "voz": "Capítulo dos. ¿De verdad es tan bueno?"},
+    {"tipo": "dato", "antes": "Nota media de la crítica en Metacritic", "numero": "99", "despues": "una de las notas más altas de la historia", "fuente": "Metacritic, según varios medios",
+     "voz": "La crítica lo ha puesto por las nubes. Según varios medios, tiene una media de noventa y nueve en Metacritic, con más de cien análisis profesionales. Es una de las notas más altas que ha tenido nunca un videojuego."},
+    {"tipo": "lista", "titulo": "Y los jugadores, ¿qué opinan?", "items": ["Muchos le dan un 10 sin dudarlo", "Otros critican cosas concretas y le bajan la nota", "En tiendas digitales la media es muy alta", "La gente se ha pedido días libres para jugarlo"],
+     "voz": "Los jugadores están algo más divididos. Muchos le dan un diez sin dudarlo, pero otros critican cosas concretas y le ponen notas más bajas. Aun así, en las tiendas digitales, donde solo puntúa quien lo ha comprado, la media es altísima. Y hay un dato curioso: medios de Estados Unidos cuentan que mucha gente se pidió días libres en el trabajo para jugarlo el día de salida."},
+
+    {"tipo": "capitulo", "n": 3, "titulo": "UN FENÓMENO MUNDIAL", "sub": "Streaming y premios",
+     "voz": "Capítulo tres. Un fenómeno mundial."},
+    {"tipo": "dato", "antes": "Horas vistas en streaming en su primera semana", "numero": 420, "unidad": " M", "despues": "millones de horas viendo a otros jugar", "fuente": "VGTimes",
+     "voz": "GTA 6 no solo se juega, también se mira. Según el medio VGTimes, en su primera semana se vieron cuatrocientos veinte millones de horas de directos del juego. Millones de personas viendo a otros jugar a la vez."},
+    {"tipo": "dato", "antes": "Nominaciones en The Game Awards 2026", "numero": 8, "despues": "es el juego con más nominaciones", "fuente": "The Game Awards",
+     "voz": "Y en los premios más importantes del sector, The Game Awards dos mil veintiséis, es el juego con más nominaciones: ocho. Es el gran favorito para llevarse el premio a juego del año."},
+
+    {"tipo": "capitulo", "n": 4, "titulo": "¿Y EN PC?", "sub": "Lo que todavía falta",
+     "voz": "Capítulo cuatro. La gran pregunta: ¿y en PC?"},
+    {"tipo": "lista", "titulo": "Lo que sabemos de la versión de PC", "items": ["Rockstar no ha anunciado versión oficial de PC", "Circulan versiones no oficiales por internet", "Cuidado: pueden traer virus o ser estafas", "Con GTA 5 la versión de PC tardó casi dos años"],
+     "voz": "Por ahora, Rockstar no ha anunciado ninguna versión oficial para PC. Por internet circulan supuestas versiones no oficiales, pero mucho cuidado, porque pueden traer virus o ser directamente una estafa. No te descargues nada raro. Si sirve de pista, con GTA 5 la versión de PC tardó casi dos años en llegar."},
+    {"tipo": "lista", "titulo": "Otras novedades de estos días", "items": ["Primera actualización: el 23 de noviembre", "Banda sonora en edición Deluxe", "Quejas de copias físicas que llegan sin código", "Rockstar no ha dicho nada sobre eso todavía"],
+     "voz": "Otras novedades de estos días: Rockstar sacó la primera actualización del juego el veintitrés de noviembre, y también una edición Deluxe de la banda sonora. Además, algunos jugadores se quejan de copias físicas que llegan sin el código que debería venir dentro, aunque Rockstar todavía no ha dicho nada al respecto."},
+
+    {"tipo": "capitulo", "n": 5, "titulo": "LOS SECRETOS DE LEONIDA", "sub": "Lo que más se está buscando",
+     "voz": "Capítulo cinco. Los secretos de Leonida."},
+    {"tipo": "lista", "titulo": "Las zonas de Leonida (y su versión real)", "items": ["Vice City: inspirada en Miami", "Leonida Keys: los Cayos de Florida", "Grassrivers: los Everglades, con caimanes", "Port Gellhorn, Ambrosia y Mount Kalaga"],
+     "voz": "Leonida es la Florida de Rockstar, y cada zona tiene su versión real. Vice City está inspirada en Miami. Los Leonida Keys son los Cayos de Florida. Grassrivers son los Everglades, los pantanos llenos de caimanes. Y además están Port Gellhorn, Ambrosia y el parque natural de Mount Kalaga."},
+    {"tipo": "lista", "titulo": "Lucía y Jason", "items": ["Primera protagonista femenina del GTA moderno", "Lucía aparece por primera vez en la cárcel", "Jason y Lucía forman una pareja criminal", "Inspirados en historias tipo Bonnie y Clyde"],
+     "voz": "Y en el centro de todo, Lucía y Jason. Lucía es la primera protagonista femenina del GTA moderno, y en el primer tráiler aparece por primera vez en la cárcel. Con Jason forma una pareja criminal, al estilo de las historias de Bonnie y Clyde. Y los jugadores ya están compartiendo por redes todos los secretos y detalles que van encontrando por Leonida."},
+
+    {"tipo": "capitulo", "n": 6, "titulo": "MI CONCLUSIÓN", "sub": "¿Merece la pena?",
+     "voz": "Y para terminar, mi conclusión."},
+    {"tipo": "lista", "titulo": "Resumen en 4 claves", "items": ["Ventas récord: el mayor lanzamiento de la historia", "Notazas de la crítica: 99 en Metacritic", "Sin versión de PC anunciada todavía", "Leonida tiene secretos para años"],
+     "voz": "En resumen: ventas de récord, el mayor lanzamiento de la historia. Notas altísimas de la crítica. Todavía sin versión de PC anunciada. Y un mundo, Leonida, que va a dar para años de secretos y descubrimientos. Después de trece años, parece que la espera ha merecido la pena."},
+    {"tipo": "cierre", "titulo": "¿Y TÚ QUÉ NOTA LE DAS?",
+     "voz": "Y ahora, la pregunta que te prometí: ¿qué nota le das tú a GTA 6, del uno al diez? Déjamelo en los comentarios, que los leo todos. Y si te ha gustado el vídeo, suscríbete y dale a la campanita, que voy a seguir contando todo lo que pase con GTA 6. ¡Nos vemos en el próximo!"}
+  ]
+}

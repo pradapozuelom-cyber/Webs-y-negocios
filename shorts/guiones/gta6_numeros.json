@@ -1,0 +1,18 @@
+{
+  "id": "gta6_numeros",
+  "tema": "gta",
+  "voz": "es-ES-AlvaroNeural",
+  "velocidad": "+14%",
+  "segmentos": [
+    {"tipo": "gancho", "grande": "!", "titulo": "GTA 6 ha roto TODO",
+     "voz": "GTA 6 ha roto todos los récords. Tres números que lo demuestran. El último es una locura."},
+    {"grande": "1", "titulo": "$3.790 millones", "titulo_color": "acento",
+     "voz": "Uno: según Rockstar, facturó tres mil setecientos noventa millones de dólares el primer día."},
+    {"grande": "2", "titulo": "Un 99 en Metacritic", "titulo_color": "acento",
+     "voz": "Dos: la crítica le da una media de noventa y nueve en Metacritic, según varios medios."},
+    {"grande": "3", "titulo": "420 millones de horas", "titulo_color": "acento",
+     "voz": "Tres: en su primera semana se vieron cuatrocientos veinte millones de horas de directos del juego."},
+    {"tipo": "cta", "grande": "+", "titulo": "¿Qué nota le das?",
+     "voz": "¿Y tú qué nota le das, del uno al diez? Comenta y sígueme para más de GTA 6."}
+  ]
+}
