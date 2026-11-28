@@ -1,0 +1,18 @@
+{
+  "id": "gta6_easter_eggs",
+  "tema": "gta",
+  "voz": "es-ES-AlvaroNeural",
+  "velocidad": "+14%",
+  "segmentos": [
+    {"tipo": "gancho", "grande": "?", "titulo": "3 secretos ocultos de GTA 6",
+     "voz": "Tres secretos ocultos que los jugadores están encontrando en GTA 6. El tercero da miedo."},
+    {"grande": "1", "titulo": "Un OVNI en Leonida", "titulo_color": "acento",
+     "voz": "Uno: según las guías de jugadores, una pista en una carretera al este de Port Gellhorn te lleva hasta un OVNI que brilla y flota encima de ti. Y detrás hay toda una historia con un laboratorio subterráneo."},
+    {"grande": "2", "titulo": "El cangrejo gigante", "titulo_color": "acento",
+     "voz": "Dos: en los pantanos de Gullet Marsh hay un laboratorio abandonado donde alguien experimentaba con cangrejos. En el ordenador hay un diario que habla de un cangrejo gigante llamado Karkinos."},
+    {"grande": "3", "titulo": "El Bigfoot del pantano", "titulo_color": "acento",
+     "voz": "Tres: varios jugadores dicen haber visto una criatura tipo Bigfoot, el Skunk Ape, entre los pantanos y bosques de Leonida. ¿Real, o leyenda?"},
+    {"tipo": "cta", "grande": "+", "titulo": "¿Has encontrado alguno?",
+     "voz": "¿Has encontrado tú alguno? Cuéntamelo en comentarios, y sígueme para más secretos de GTA 6."}
+  ]
+}

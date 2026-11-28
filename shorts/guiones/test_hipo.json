@@ -1,0 +1,21 @@
+{
+  "id": "test_hipo",
+  "preguntas": {
+    "1": {"q": ["¿Qué músculo", "provoca el hipo?"], "ops": ["El corazón", "El diafragma"], "ok": 1},
+    "2": {"q": ["¿De dónde sale", "el sonido «hip»?"], "ops": ["La garganta se cierra de golpe", "Del estómago"], "ok": 0},
+    "3": {"q": ["¿Cuánto duró el hipo", "más largo registrado?"], "ops": ["3 días", "68 años"], "ok": 1}
+  },
+  "escenas": [
+    {"tipo": "gancho_texto", "icono": "HIP!", "salta": true, "lineas": ["¿POR QUÉ NOS", "DA HIPO?"],
+     "voz": "¿Por qué nos da hipo? Test de tres preguntas. La última te va a dejar loco."},
+    {"tipo": "quiz", "n": 1, "pausa": 3.0, "voz": "Pregunta uno: ¿qué músculo provoca el hipo? ¿El corazón, o el diafragma?"},
+    {"tipo": "reveal", "n": 1, "voz": "¡El diafragma! Es el músculo que está debajo de los pulmones y te ayuda a respirar."},
+    {"tipo": "diafragma", "voz": "Con el hipo, el diafragma se contrae de golpe, sin que tú lo controles. Puede pasar al comer muy rápido, beber refrescos con gas, o por nervios."},
+    {"tipo": "quiz", "n": 2, "pausa": 3.0, "voz": "Pregunta dos: ¿de dónde sale el sonido hip?"},
+    {"tipo": "reveal", "n": 2, "extra": "La glotis cierra el paso del aire", "voz": "¡De la garganta! Justo después de cada contracción, la entrada del aire se cierra de golpe, y eso hace el hip."},
+    {"tipo": "quiz", "n": 3, "pausa": 3.0, "voz": "Pregunta tres, la difícil: ¿cuánto duró el hipo más largo registrado?"},
+    {"tipo": "reveal", "n": 3, "voz": "¡Sesenta y ocho años!"},
+    {"tipo": "osborne", "voz": "Un estadounidense, Charles Osborne, tuvo hipo desde mil novecientos veintidós hasta mil novecientos noventa. Es el récord Guinness."},
+    {"tipo": "nota", "voz": "¿Cuántas acertaste? Comenta tu nota de cero a tres, y sígueme para el próximo test."}
+  ]
+}

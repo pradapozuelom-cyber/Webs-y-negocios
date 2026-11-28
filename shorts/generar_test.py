@@ -133,6 +133,66 @@ def gancho_gta(frame, p, e, ctx):
         frame.alpha_composite(img, (0, 980))
 
 
+def gancho_texto(frame, p, e, ctx):
+    a, b = e.get("fondo", [[25, 15, 45], [90, 40, 110]])
+    frame.alpha_composite(degradado(tuple(a), tuple(b)))
+    d = ImageDraw.Draw(frame, "RGBA")
+    salto = abs(math.sin(ctx["t"] * 5)) * 40 if e.get("salta") else 0
+    if e.get("icono"):
+        k0 = eb(cl(p / 0.15))
+        texto(d, (W / 2, 520 - salto), e["icono"], int(200 * max(k0, 0.05)), AMARILLO, stroke=12)
+    y = 820
+    for i, ln in enumerate(e["lineas"]):
+        k = eb(cl((p - 0.05 - i * 0.06) / 0.15))
+        grande = i == e.get("destacada", len(e["lineas"]) - 1)
+        base = 150 if grande else 100
+        while d.textlength(ln, font=F(BLACK, base)) > W - 90:
+            base -= 6
+        texto(d, (W / 2, y), ln, int(base * max(k, 0.05)), AMARILLO if grande else BLANCO, stroke=10)
+        y += 150 if grande else 120
+    if p > 0.5:
+        k4 = eb(cl((p - 0.5) / 0.15))
+        img = Image.new("RGBA", (W, 220), (0, 0, 0, 0))
+        di = ImageDraw.Draw(img)
+        di.rounded_rectangle([170, 20, W - 170, 200], 50, fill=(10, 14, 40, 235), outline=AMARILLO, width=6)
+        di.text((W / 2, 80), "TEST · 3 PREGUNTAS", font=F(BLACK, 52), fill=AMARILLO, anchor="mm")
+        di.text((W / 2, 148), e.get("sub", "cuenta tus aciertos"), font=F(XBOLD, 40), fill=BLANCO, anchor="mm")
+        img = img.rotate(-3 * k4, resample=3).resize((W, max(1, int(220 * max(k4, 0.05)))))
+        frame.alpha_composite(img, (0, int(y + 20)))
+
+
+def diafragma(frame, p, e, ctx):
+    frame.alpha_composite(degradado((10, 20, 45), (35, 25, 70)))
+    d = ImageDraw.Draw(frame, "RGBA")
+    texto(d, (W / 2, 330), "DENTRO DE TU PECHO", 70, BLANCO, stroke=6)
+    t = ctx["t"]
+    golpe = max(0, math.sin(t * 2.2)) ** 12
+    cy = 860
+    for s in (-1, 1):
+        d.ellipse([W / 2 + s * 40 - (s < 0) * 300, cy - 330, W / 2 + s * 40 + (s > 0) * 300, cy + 110 + 40 * golpe], fill=(255, 140, 160, 200))
+    d.rectangle([W / 2 - 18, cy - 420, W / 2 + 18, cy - 260], fill=(255, 190, 200))
+    dy = 150 + 70 * golpe
+    d.arc([W / 2 - 380, cy + dy - 120, W / 2 + 380, cy + dy + 160], 180, 360, fill=AMARILLO, width=22)
+    pildora(d, W / 2, cy + dy + 110, "diafragma", 46, AMARILLO, (20, 20, 40))
+    if golpe > 0.3:
+        texto(d, (W / 2 + 320, cy - 380), "¡HIP!", int(110 + 40 * golpe), AMARILLO, stroke=9)
+    pildora(d, W / 2, 1420, "se contrae de golpe, sin avisar", 44, BLANCO, (20, 20, 40))
+
+
+def osborne(frame, p, e, ctx):
+    frame.alpha_composite(degradado((15, 35, 30), (30, 90, 70)))
+    d = ImageDraw.Draw(frame, "RGBA")
+    texto(d, (W / 2, 330), "EL RÉCORD", 80, BLANCO, stroke=6)
+    años = int(68 * eo(cl((p - 0.05) / 0.5)))
+    texto(d, (W / 2, 560), f"{años} AÑOS", 170, AMARILLO, stroke=12)
+    texto(d, (W / 2, 720), "con hipo sin parar", 64, BLANCO, fuente=XBOLD, stroke=5)
+    if p > 0.45:
+        k = eb(cl((p - 0.45) / 0.2))
+        pildora(d, W / 2, 900, "Charles Osborne · 1922 - 1990", int(48 * max(k, .05)), BLANCO, (20, 20, 40))
+    if p > 0.65:
+        pildora(d, W / 2, 1040, "Récord Guinness", 52, AMARILLO, (20, 20, 40))
+
+
 _gta = []
 
 
@@ -142,7 +202,8 @@ def GTA_FONDO():
     return _gta[0]
 
 
-ILUS = {"gancho": gancho, "nudillo": nudillo, "unger": unger, "gancho_gta": gancho_gta}
+ILUS = {"gancho": gancho, "nudillo": nudillo, "unger": unger, "gancho_gta": gancho_gta,
+        "gancho_texto": gancho_texto, "diafragma": diafragma, "osborne": osborne}
 
 
 def main(ruta):
