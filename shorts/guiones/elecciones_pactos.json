@@ -1,0 +1,20 @@
+{
+  "id": "elecciones_pactos",
+  "tema": "actualidad",
+  "voz": "es-ES-AlvaroNeural",
+  "velocidad": "+12%",
+  "segmentos": [
+    {"tipo": "gancho", "grande": "?", "titulo": "¿Quién gobierna si nadie gana?",
+     "voz": "Hoy votamos, pero ¿quién gobierna si ningún partido gana por mayoría? Así funciona, en cuatro pasos."},
+    {"grande": "176", "titulo": "La mayoría absoluta", "titulo_color": "acento",
+     "voz": "Uno: el Congreso tiene trescientos cincuenta diputados. Para tener mayoría absoluta hacen falta ciento setenta y seis. Si un partido los consigue, puede gobernar solo."},
+    {"grande": "+", "titulo": "Si nadie llega: pactos", "titulo_color": "acento",
+     "voz": "Dos: si nadie llega, toca negociar. Los partidos suman sus escaños, en un gobierno de coalición, o apoyando al candidato desde fuera."},
+    {"grande": "SÍ", "titulo": "La investidura", "titulo_color": "acento",
+     "voz": "Tres: el candidato se somete a la investidura en el Congreso. En la primera votación necesita mayoría absoluta. Si no, dos días después basta con tener más síes que noes."},
+    {"grande": "!", "titulo": "2 meses o se repite", "titulo_color": "acento",
+     "voz": "Cuatro: si en dos meses desde la primera votación nadie consigue ser investido, se repiten las elecciones."},
+    {"tipo": "cta", "grande": "+", "titulo": "¿Lo sabías?",
+     "voz": "¿Lo sabías? Cuéntamelo en comentarios, y sígueme para entender las noticias en un minuto."}
+  ]
+}

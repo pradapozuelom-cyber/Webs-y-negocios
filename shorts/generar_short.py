@@ -30,6 +30,8 @@ FONT_BLACK = "/usr/share/fonts/opentype/inter/Inter-Black.otf"
 FONT_BOLD = "/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf"
 
 TEMAS = {
+    "actualidad": {"bg1": (8, 20, 55), "bg2": (25, 60, 130), "acento": (255, 214, 10),
+                   "tag": (90, 200, 255), "etiqueta": "29-N"},
     "negocio": {"bg1": (12, 28, 66), "bg2": (31, 78, 156), "acento": (240, 183, 57),
                 "tag": (240, 183, 57), "etiqueta": "SEVILLA", "marca": "WEBS Y NEGOCIOS"},
     "ciencia": {"bg1": (8, 20, 52), "bg2": (18, 70, 110), "acento": (255, 214, 10),
@@ -286,7 +288,8 @@ def dibujar_tarjeta(base, seg, t_local, tema):
     cy = 700
     if seg.get("grande"):
         g = seg["grande"]
-        f = font(FONT_BLACK, int(260 * max(0.05, k)))
+        tam = 260 if len(g) == 1 else (190 if len(g) == 2 else 140)
+        f = font(FONT_BLACK, int(tam * max(0.05, k)))
         r = int(190 * max(0.05, k))
         d.ellipse([W / 2 - r, cy - r, W / 2 + r, cy + r], fill=tema["acento"] if seg.get("tipo") != "cta" else tema["tag"])
         bb = d.textbbox((0, 0), g, font=f)

@@ -1,0 +1,20 @@
+{
+  "id": "test_elecciones",
+  "etiqueta": ["29-N", [90, 200, 255]],
+  "preguntas": {
+    "1": {"q": ["¿Cuántos diputados", "tiene el Congreso?"], "ops": ["350", "500"], "ok": 0},
+    "2": {"q": ["¿A qué hora cierran", "los colegios electorales?"], "ops": ["A las 8 de la tarde", "A las 10 de la noche"], "ok": 0},
+    "3": {"q": ["¿Cómo se llama el sistema", "que reparte los escaños?"], "ops": ["Ley D'Hondt", "Ley de Newton"], "ok": 0}
+  },
+  "escenas": [
+    {"tipo": "gancho_texto", "fondo": [[10, 25, 60], [30, 70, 140]], "icono": "29-N", "lineas": ["HOY HAY ELECCIONES:", "¿CUÁNTO SABES?"], "sub": "¿te sabes las 3?",
+     "voz": "Hoy hay elecciones generales en España. ¿Cuánto sabes de cómo funcionan? Test de tres preguntas."},
+    {"tipo": "quiz", "n": 1, "pausa": 3.0, "voz": "Pregunta uno: ¿cuántos diputados tiene el Congreso? ¿Trescientos cincuenta, o quinientos?"},
+    {"tipo": "reveal", "n": 1, "extra": "Y además se eligen 208 senadores", "voz": "¡Trescientos cincuenta! Y en estas elecciones también se eligen doscientos ocho senadores."},
+    {"tipo": "quiz", "n": 2, "pausa": 3.0, "voz": "Pregunta dos: ¿a qué hora cierran los colegios electorales?"},
+    {"tipo": "reveal", "n": 2, "extra": "Hora peninsular · abren a las 9", "voz": "¡A las ocho de la tarde, hora peninsular! Abren a las nueve de la mañana, y a partir de las ocho empieza el recuento."},
+    {"tipo": "quiz", "n": 3, "pausa": 3.0, "voz": "Pregunta tres, la difícil: ¿cómo se llama el sistema que reparte los escaños?"},
+    {"tipo": "reveal", "n": 3, "extra": "Reparte los escaños en cada provincia", "voz": "¡La ley D'Hondt! Lleva el nombre de un jurista belga del siglo diecinueve, y reparte los escaños de cada provincia según los votos de cada partido."},
+    {"tipo": "nota", "voz": "¿Cuántas acertaste? Comenta tu nota, y si puedes votar, ¡no te olvides! Sígueme para más."}
+  ]
+}
