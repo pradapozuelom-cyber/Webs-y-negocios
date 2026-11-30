@@ -1,0 +1,20 @@
+{
+  "id": "cuerpo_brilla",
+  "tema": "ciencia",
+  "voz": "es-ES-AlvaroNeural",
+  "velocidad": "+12%",
+  "segmentos": [
+    {"tipo": "gancho", "grande": "!", "titulo": "Tu cuerpo BRILLA en la oscuridad",
+     "voz": "Aunque no lo creas, tu cuerpo brilla en la oscuridad. Y no es una forma de hablar."},
+    {"grande": "1", "titulo": "Lo midieron en 2009", "titulo_color": "acento",
+     "voz": "Uno: en dos mil nueve, unos científicos japoneses metieron a varias personas en una sala totalmente a oscuras, con cámaras ultrasensibles. Y las cámaras captaron luz saliendo de sus cuerpos."},
+    {"grande": "2", "titulo": "1.000 veces más débil", "titulo_color": "acento",
+     "voz": "Dos: ¿por qué no lo vemos? Porque esa luz es unas mil veces más débil de lo que nuestros ojos son capaces de ver."},
+    {"grande": "3", "titulo": "La cara brilla más", "titulo_color": "acento",
+     "voz": "Tres: la parte que más brilla es la cara. Y el brillo cambia durante el día: es más débil por la mañana, y más fuerte a última hora de la tarde."},
+    {"grande": "4", "titulo": "Viene de tus células", "titulo_color": "acento",
+     "voz": "Cuatro: esa luz viene de las reacciones químicas de tus células al usar la energía. Es como una chispa diminuta de tu metabolismo."},
+    {"tipo": "cta", "grande": "+", "titulo": "¿Lo sabías?",
+     "voz": "¿Lo sabías? Cuéntamelo en comentarios, y sígueme para un por qué nuevo cada día."}
+  ]
+}
