@@ -238,16 +238,17 @@
     var RESERVAR = "";
     var NEGOCIO = "Crislomar Barber\u00eda";
     var MENSAJE = "quer\u00eda pedir cita en {negocio} para {serv}, {dia} {hora}. \u00bfTen\u00e9is hueco?";
+    var MENSAJE_CORTO = "quer\u00eda pedir cita en {negocio}.";
     var HORARIO = null;
 
     function wa(t) { return "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(t); }
-    if (WHATSAPP) document.querySelectorAll(".js-wa").forEach(function (a) { a.href = wa("Hola, " + MENSAJE.split(" para ")[0].replace("{negocio}", NEGOCIO) + "."); });
+    if (WHATSAPP) document.querySelectorAll(".js-wa").forEach(function (a) { a.href = wa("Hola, " + MENSAJE_CORTO.replace("{negocio}", NEGOCIO)); });
 
     document.querySelector(".js-form").addEventListener("submit", function (ev) {
       ev.preventDefault();
       var f = ev.target, nombre = f.nombre.value.trim();
       if (!WHATSAPP) { window.location.href = TELEFONO ? "tel:" + TELEFONO : RESERVAR; return; }
-      var t = MENSAJE.replace("{negocio}", NEGOCIO).replace(/\{(\w+)\}/g, function (_, k) { return f[k] ? f[k].value.toLowerCase() : ""; });
+      var t = MENSAJE.replace("{negocio}", NEGOCIO).replace(/\{(\w+)\}/g, function (_, k) { if (!f[k]) return ""; var v = f[k].value; return v.charAt(0).toLowerCase() + v.slice(1); });
       if (nombre) t = "soy " + nombre + ". " + t.charAt(0).toUpperCase() + t.slice(1);
       window.location.href = wa("Hola, " + t);
     });

@@ -23,6 +23,7 @@ FORM_BAR = {
                ("pers", "Personas", ["2", "3", "4", "5", "6", "Más de 6"])],
     "msg": "quería reservar mesa en {negocio} para {pers} personas, {dia} {hora}. ¿Tenéis sitio?",
     "boton_wa": "Reservar por WhatsApp", "boton_tel": "Llamar para reservar",
+    "corto": "quería reservar mesa en {negocio}.", "menu": "Reservar",
 }
 FORM_CITA_PELO = {
     "eyebrow": "Pide cita en 10 segundos", "titulo": "¿Cuándo te viene bien?",
@@ -31,6 +32,25 @@ FORM_CITA_PELO = {
                ("hora", "Hora", ["Por la mañana", "Por la tarde", "Me da igual"])],
     "msg": "quería pedir cita en {negocio} para {serv}, {dia} {hora}. ¿Tenéis hueco?",
     "boton_wa": "Pedir cita por WhatsApp", "boton_tel": "Llamar para pedir cita",
+    "corto": "quería pedir cita en {negocio}.", "menu": "Pedir cita",
+}
+FORM_PRESUPUESTO = {
+    "eyebrow": "Presupuesto sin compromiso", "titulo": "¿Qué necesitas?",
+    "campos": [("serv", "Trabajo", None),
+               ("urg", "¿Para cuándo?", ["Es urgente", "Esta semana", "Sin prisa"]),
+               ("zona", "Zona", ["En Sevilla capital", "En el área metropolitana"])],
+    "msg": "necesito {serv} ({urg}, {zona}). ¿Me podéis dar presupuesto?",
+    "boton_wa": "Pedir presupuesto", "boton_tel": "Llamar para pedir presupuesto",
+    "corto": "quería pedir presupuesto a {negocio}.", "menu": "Presupuesto",
+}
+FORM_FLORES = {
+    "eyebrow": "Encarga en 10 segundos", "titulo": "¿Qué te preparamos?",
+    "campos": [("tipo", "Encargo", None),
+               ("cuando", "¿Para cuándo?", ["Hoy", "Mañana", "Esta semana", "Otra fecha"]),
+               ("entrega", "Entrega", ["Paso a recogerlo", "Envío a domicilio"])],
+    "msg": "quería encargar {tipo} para {cuando} ({entrega}). ¿Me decís precio?",
+    "boton_wa": "Encargar por WhatsApp", "boton_tel": "Llamar para encargar",
+    "corto": "quería hacer un encargo en {negocio}.", "menu": "Encargar",
 }
 
 NEGOCIOS = [
@@ -187,6 +207,71 @@ NEGOCIOS = [
         ],
         "cta": ("¿Toca corte?", "Escríbenos y te buscamos hueco."),
     },
+    # ------------------------------------------------------------ SERVICIOS
+    {
+        "carpeta": "electroservi", "nombre": "ElectroServi", "corto": "ElectroServi", "inicial": "E",
+        "tipo": "Electricista en Sevilla", "direccion": "Servicio a domicilio", "cp": "Sevilla y alrededores",
+        "maps": "Sevilla", "sin_local": True,
+        "telefono": "604918819", "whatsapp": "34604918819",  # móvil: comprobar WhatsApp
+        "valoracion": "8,5/10 en Cronoshare · 43 trabajos", "sin_estrellas": True,
+        "color": "#123a6b", "color2": "#ffc400", "fondo": "#f3f6fa",
+        "titular": "Tu electricista de confianza en <em>Sevilla</em>",
+        "lead": "Más de 15 años arreglando, instalando y renovando instalaciones eléctricas. Te atendemos de lunes a domingo y te damos 1 año de garantía.",
+        "sello": ("⚡", "1 año de garantía"),
+        "seccion": ("Servicios", "Lo que hacemos", "Desde un enchufe que no va hasta la instalación completa de tu casa o tu local."),
+        "carta": [
+            ("🔌", "Averías", "Saltan los plomos, no hay luz, un enchufe que no funciona… Lo localizamos y lo arreglamos."),
+            ("💡", "Iluminación", "Cambio a LED, lámparas, focos y reformas de iluminación."),
+            ("🏠", "Domótica", "Automatiza luces, persianas y más desde el móvil."),
+            ("🧰", "Instalaciones", "Instalaciones nuevas, ampliaciones y renovación de cuadros eléctricos."),
+        ],
+        "resenas": [
+            ("Clientes satisfechos", "Una nota de 8,5 sobre 10 en Cronoshare."),
+            ("Experiencia", "Más de 15 años de oficio y 43 trabajos hechos solo a través de Cronoshare."),
+            ("Garantía", "Todos los trabajos con 1 año de garantía."),
+        ],
+        "resenas_titulo": "Trabajos que hablan por nosotros",
+        "horario": None,
+        "horario_texto": "Atención telefónica de lunes a domingo",
+        "form": FORM_PRESUPUESTO,
+        "servicios_form": ["arreglar una avería", "cambiar la iluminación", "una instalación nueva", "renovar el cuadro eléctrico", "domótica"],
+        "faq": [
+            ("¿Atendéis urgencias?", "Llámanos o escríbenos por WhatsApp y te decimos cuándo podemos ir."),
+            ("¿Dais garantía?", "Sí, todos los trabajos tienen 1 año de garantía."),
+            ("¿El presupuesto cuesta algo?", "No, te damos presupuesto sin compromiso."),
+            ("¿Qué zonas cubrís?", "Sevilla capital y alrededores."),
+        ],
+        "cta": ("¿Tienes un problema con la luz?", "Escríbenos y te damos presupuesto sin compromiso."),
+    },
+    # ------------------------------------------------------------ COMERCIOS
+    {
+        "carpeta": "floristeria-orquidea", "nombre": "Floristería Orquídea", "corto": "Orquídea", "inicial": "O",
+        "tipo": "Floristería", "direccion": "Av. 28 de Febrero 28", "cp": "41970 Santiponce, Sevilla",
+        "maps": "Floristería Orquídea, Avenida 28 de Febrero 28, Santiponce, Sevilla",
+        "telefono": "610862233", "whatsapp": "34610862233",  # móvil: comprobar WhatsApp
+        "valoracion": "Entrega a domicilio",
+        "color": "#6b3f8f", "color2": "#f4a6c0", "fondo": "#fbf7fb",
+        "titular": "Flores frescas para <em>cada momento</em>",
+        "lead": "Ramos, centros y arreglos hechos a mano en Santiponce. Encárgalo por WhatsApp y te lo llevamos a casa.",
+        "sello": ("🌸", "Te lo llevamos a casa"),
+        "seccion": ("Encargos", "Lo que preparamos", "Cuéntanos la ocasión y te lo preparamos a tu gusto."),
+        "carta": [
+            ("💐", "Ramos", "Para un cumpleaños, un aniversario o porque sí."),
+            ("🌷", "Centros de flores", "Para regalar o para decorar la casa."),
+            ("💍", "Bodas y comuniones", "Ramos de novia, decoración y detalles."),
+            ("🕊️", "Coronas y condolencias", "Con todo el respeto y a tiempo."),
+        ],
+        "resenas": None,
+        "horario": None,
+        "form": FORM_FLORES,
+        "servicios_form": ["un ramo", "un centro de flores", "flores para una boda", "una corona"],
+        "faq": [
+            ("¿Hacéis envíos?", "Sí, hacemos entregas a domicilio. Pregúntanos por WhatsApp."),
+            ("¿Puedo encargar para hoy?", "Escríbenos y te decimos si llegamos a tiempo."),
+            ("¿Dónde estáis?", "En la Avenida 28 de Febrero 28, Santiponce."),
+        ],
+        "cta": ("¿A quién le alegras el día?", "Encarga tus flores por WhatsApp en un minuto."),
+    },
 ]
 
 DIAS = [(1, "Lunes"), (2, "Martes"), (3, "Miércoles"), (4, "Jueves"), (5, "Viernes"), (6, "Sábado"), (0, "Domingo")]
@@ -212,6 +297,7 @@ def generar(n):
     rurl = n.get("reservar_url", "")
     url = BASE_URL + n["carpeta"] + "/"
     form = n["form"]
+    sin_local = n.get("sin_local", False)
 
     # Acción principal: WhatsApp > teléfono > reserva online
     if wa:
@@ -225,7 +311,7 @@ def generar(n):
 
     # Horario
     if n["horario"] is None:
-        horario_html = '<p class="estado">Horario: consúltanos</p><!-- PENDIENTE: confirmar horario -->'
+        horario_html = f'<p class="estado">{e(n.get("horario_texto", "Horario: consúltanos"))}</p><!-- PENDIENTE: confirmar horario -->'
     else:
         filas = []
         for d, nom in DIAS:
@@ -240,7 +326,7 @@ def generar(n):
                       for i, t, p in n["carta"])
 
     if n["resenas"]:
-        resenas = "\n".join(f'<article class="card revelar"><span class="estrellas" aria-hidden="true">★★★★★</span><h3>{e(t)}</h3><p>{e(p)}</p></article>'
+        resenas = "\n".join(f'<article class="card revelar">{"" if n.get("sin_estrellas") else '<span class="estrellas" aria-hidden="true">★★★★★</span>'}<h3>{e(t)}</h3><p>{e(p)}</p></article>'
                             for t, p in n["resenas"])
         sec_resenas = f"""
     <section id="opiniones">
@@ -278,7 +364,7 @@ def generar(n):
     tel_addr = f'<br><a href="tel:{tel}">{telb}</a>' if tel else ""
     tel_btn = f'<a class="btn btn-sec" href="tel:{tel}">📞 Llamar</a>' if tel else ""
     chip = n.get("valoracion", "Muy valorado en Google")
-    estrellas_chip = '<span class="estrellas" aria-hidden="true">★★★★★</span> ' if n["resenas"] else ""
+    estrellas_chip = '<span class="estrellas" aria-hidden="true">★★★★★</span> ' if n["resenas"] and not n.get("sin_estrellas") else ""
 
     return f"""<!doctype html>
 <html lang="es">
@@ -420,7 +506,7 @@ def generar(n):
     <div class="wrap nav">
       <a class="logo" href="#inicio"><span>{n['inicial']}</span>{e(n['corto'])}</a>
       <nav class="menu" aria-label="Secciones">
-        <a href="#servicios">{e(n['seccion'][0])}</a>{menu_op}<a href="#reservar">{'Reservar' if form is FORM_BAR else 'Pedir cita'}</a><a href="#horario">Horario</a>
+        <a href="#servicios">{e(n['seccion'][0])}</a>{menu_op}<a href="#reservar">{e(form['menu'])}</a><a href="#horario">Horario</a>
       </nav>
       {tel_header}
     </div>
@@ -437,7 +523,7 @@ def generar(n):
         <p class="lead">{e(n['lead'])}</p>
         <div class="botones">
           <a class="btn btn-{p_cls}{js_wa}" href="{p_href}">{p_txt}</a>
-          <a class="btn btn-sec" href="#horario">Cómo llegar</a>
+          {'<a class="btn btn-sec" href="#servicios">Ver servicios</a>' if sin_local else '<a class="btn btn-sec" href="#horario">Cómo llegar</a>'}
         </div>
         <div class="sello"><b aria-hidden="true">{n['sello'][0]}</b>{e(n['sello'][1])}</div>
       </div>
@@ -471,18 +557,18 @@ def generar(n):
 
     <section id="horario">
       <div class="wrap">
-        <p class="eyebrow">Horario y ubicación</p>
-        <h2>Dónde estamos</h2>
+        <p class="eyebrow">{'Zona de trabajo' if sin_local else 'Horario y ubicación'}</p>
+        <h2>{'Dónde trabajamos' if sin_local else 'Dónde estamos'}</h2>
         <div class="horario-mapa">
           <div class="card revelar">
             {horario_html}
             <address><strong>{e(n['nombre'])}</strong><br>{e(n['direccion'])}<br>{e(n['cp'])}{tel_addr}</address>
             <div class="acciones">
-              <a class="btn btn-pri" href="https://www.google.com/maps/dir/?api=1&destination={q}">📍 Cómo llegar</a>
+              {'' if sin_local else f'<a class="btn btn-pri" href="https://www.google.com/maps/dir/?api=1&destination={q}">📍 Cómo llegar</a>'}
               {tel_btn}
             </div>
           </div>
-          <div class="mapa revelar"><iframe title="Mapa de {e(n['nombre'])}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q={q}&z=16&output=embed"></iframe></div>
+          <div class="mapa revelar"><iframe title="Mapa de {e(n['nombre'])}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q={q}&z={12 if sin_local else 16}&output=embed"></iframe></div>
         </div>
       </div>
     </section>
@@ -516,16 +602,17 @@ def generar(n):
     var RESERVAR = {json.dumps(rurl)};
     var NEGOCIO = {json.dumps(n['nombre'])};
     var MENSAJE = {json.dumps(form['msg'])};
+    var MENSAJE_CORTO = {json.dumps(form['corto'])};
     var HORARIO = {json.dumps({str(k): v for k, v in n['horario'].items()}) if n['horario'] else 'null'};
 
     function wa(t) {{ return "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(t); }}
-    if (WHATSAPP) document.querySelectorAll(".js-wa").forEach(function (a) {{ a.href = wa("Hola, " + MENSAJE.split(" para ")[0].replace("{{negocio}}", NEGOCIO) + "."); }});
+    if (WHATSAPP) document.querySelectorAll(".js-wa").forEach(function (a) {{ a.href = wa("Hola, " + MENSAJE_CORTO.replace("{{negocio}}", NEGOCIO)); }});
 
     document.querySelector(".js-form").addEventListener("submit", function (ev) {{
       ev.preventDefault();
       var f = ev.target, nombre = f.nombre.value.trim();
       if (!WHATSAPP) {{ window.location.href = TELEFONO ? "tel:" + TELEFONO : RESERVAR; return; }}
-      var t = MENSAJE.replace("{{negocio}}", NEGOCIO).replace(/\\{{(\\w+)\\}}/g, function (_, k) {{ return f[k] ? f[k].value.toLowerCase() : ""; }});
+      var t = MENSAJE.replace("{{negocio}}", NEGOCIO).replace(/\\{{(\\w+)\\}}/g, function (_, k) {{ if (!f[k]) return ""; var v = f[k].value; return v.charAt(0).toLowerCase() + v.slice(1); }});
       if (nombre) t = "soy " + nombre + ". " + t.charAt(0).toUpperCase() + t.slice(1);
       window.location.href = wa("Hola, " + t);
     }});
