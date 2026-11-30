@@ -1,29 +1,50 @@
-"""Genera una web de muestra para un bar a partir de un diccionario de datos.
+"""Genera webs de muestra de una página para negocios locales.
 
-Uso:  python3 _plantillas/bar.py
+Uso:  python3 _plantillas/negocio.py
 Crea <carpeta>/index.html para cada negocio de NEGOCIOS.
+
+Campos opcionales:
+  telefono   ""  -> sin botones de llamar
+  whatsapp   ""  -> el botón fijo y el formulario llaman (o van a reservar_url)
+  reservar_url   -> enlace externo de reservas (p. ej. Treatwell) si no hay teléfono
+  valoracion     -> texto del chip de la portada (por defecto "Muy valorado en Google")
+  resenas  None  -> oculta la sección de opiniones
+  horario  None  -> oculta la tabla y pone "consúltanos"
 """
 import html, json, os, urllib.parse
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE_URL = "https://pradapozuelom-cyber.github.io/Webs-y-negocios/"
 
+FORM_BAR = {
+    "eyebrow": "Reserva en 10 segundos", "titulo": "¿Os guardamos mesa?",
+    "campos": [("dia", "Día", ["Hoy", "Mañana", "Este fin de semana", "Otro día"]),
+               ("hora", "Hora", ["Mediodía", "Por la tarde", "Por la noche"]),
+               ("pers", "Personas", ["2", "3", "4", "5", "6", "Más de 6"])],
+    "msg": "quería reservar mesa en {negocio} para {pers} personas, {dia} {hora}. ¿Tenéis sitio?",
+    "boton_wa": "Reservar por WhatsApp", "boton_tel": "Llamar para reservar",
+}
+FORM_CITA_PELO = {
+    "eyebrow": "Pide cita en 10 segundos", "titulo": "¿Cuándo te viene bien?",
+    "campos": [("serv", "Servicio", None),
+               ("dia", "Día", ["Hoy", "Mañana", "Esta semana", "La semana que viene"]),
+               ("hora", "Hora", ["Por la mañana", "Por la tarde", "Me da igual"])],
+    "msg": "quería pedir cita en {negocio} para {serv}, {dia} {hora}. ¿Tenéis hueco?",
+    "boton_wa": "Pedir cita por WhatsApp", "boton_tel": "Llamar para pedir cita",
+}
+
 NEGOCIOS = [
+    # ---------------------------------------------------------------- BARES
     {
-        "carpeta": "cerveceria-karakol",
-        "nombre": "Cervecería Karakol",
-        "corto": "Karakol",
-        "inicial": "K",
-        "tipo": "Cervecería y tapas",
-        "direccion": "C. Sinaí 23",
-        "cp": "41019 Sevilla",
+        "carpeta": "cerveceria-karakol", "nombre": "Cervecería Karakol", "corto": "Karakol", "inicial": "K",
+        "tipo": "Cervecería y tapas", "direccion": "C. Sinaí 23", "cp": "41019 Sevilla",
         "maps": "Cervecería Karakol, Calle Sinaí 23, 41019 Sevilla",
-        "telefono": "636644209",
-        "whatsapp": "34636644209",  # es un móvil: comprobar que tiene WhatsApp
+        "telefono": "636644209", "whatsapp": "34636644209",  # móvil: comprobar que tiene WhatsApp
         "color": "#b4262c", "color2": "#f2b632", "fondo": "#fbf6ee",
         "titular": "Caracoles, marisco y <em>vermut</em> como en ningún sitio",
         "lead": "Tapas de siempre, cerveza bien fría y la mejor temporada de caracoles del barrio. Ven con tiempo, que se llena.",
         "sello": ("🐌", "Temporada de caracoles"),
+        "seccion": ("La casa", "Lo que no te puedes perder", "Lo que más piden los que ya nos conocen."),
         "carta": [
             ("🐌", "Caracoles y cabrillas", "Nuestra especialidad en temporada. Hay días que hay que esperar mesa, y merece la pena."),
             ("🦐", "Marisco", "Gambas, langostinos y lo mejor del día para compartir."),
@@ -35,30 +56,26 @@ NEGOCIOS = [
             ("El marisco y el vermut", "Muchos lo recomiendan para tomar marisco y un buen vermut."),
             ("Los caracoles", "En temporada se llena: hay quien avisa de que conviene ir pronto o reservar."),
         ],
-        # día (0=domingo): lista de franjas [inicio, fin] en horas; [] = cerrado; None = consultar
         "horario": {1: [[11.5, 16.5], [19.5, 24]], 2: [[11.5, 16.5], [19.5, 24]], 3: [[11.5, 16.5], [19.5, 24]],
                     4: None, 5: None, 6: None, 0: None},
+        "form": FORM_BAR,
         "faq": [
             ("¿Cuándo hay caracoles?", "En temporada, normalmente de primavera a principios de verano. Pregúntanos por WhatsApp si ya los tenemos."),
             ("¿Se puede reservar?", "Escríbenos por WhatsApp con el día, la hora y cuántos sois y te confirmamos."),
             ("¿Tenéis terraza?", "Sí, tenemos terraza."),
         ],
+        "cta": ("¿Quedamos en Karakol?", "Trae a la familia o a los amigos. Te esperamos."),
     },
     {
-        "carpeta": "athenea-bar",
-        "nombre": "Athenea Bar",
-        "corto": "Athenea",
-        "inicial": "A",
-        "tipo": "Bar de tapas con terraza",
-        "direccion": "C. Estrella Canopus 25",
-        "cp": "Pino Montano, 41015 Sevilla",
+        "carpeta": "athenea-bar", "nombre": "Athenea Bar", "corto": "Athenea", "inicial": "A",
+        "tipo": "Bar de tapas con terraza", "direccion": "C. Estrella Canopus 25", "cp": "Pino Montano, 41015 Sevilla",
         "maps": "Athenea Bar, Calle Estrella Canopus 25, 41015 Sevilla",
-        "telefono": "955294777",
-        "whatsapp": "",  # teléfono fijo: sin WhatsApp
+        "telefono": "955294777", "whatsapp": "",  # fijo
         "color": "#1d5c63", "color2": "#e9a23b", "fondo": "#f6f3ec",
         "titular": "Tapas de barrio, <em>buen precio</em> y mejor trato",
         "lead": "El bar de Pino Montano donde se come bien, se paga lo justo y te atienden como en casa. Con terraza para las tardes de Sevilla.",
         "sello": ("☀️", "Terraza"),
+        "seccion": ("La casa", "Lo que no te puedes perder", "Lo que más piden los que ya nos conocen."),
         "carta": [
             ("🍤", "Tapas", "Tapas caseras para compartir, de las de toda la vida."),
             ("☕", "Desayunos", "Abrimos temprano: café, tostadas y a empezar el día."),
@@ -71,11 +88,104 @@ NEGOCIOS = [
             ("La comida", "La cocina y las tapas son de lo más valorado."),
         ],
         "horario": {1: [[8, 16]], 2: [], 3: [[8, 23]], 4: [[8, 23]], 5: [[8, 24]], 6: [[8, 24]], 0: [[9, 23]]},
+        "form": FORM_BAR,
         "faq": [
             ("¿Tenéis terraza?", "Sí, tenemos terraza."),
             ("¿Se puede reservar?", "Llámanos y te guardamos mesa."),
             ("¿Servís desayunos?", "Sí, abrimos por la mañana para desayunos."),
         ],
+        "cta": ("¿Quedamos en Athenea?", "Trae a la familia o a los amigos. Te esperamos."),
+    },
+    # ---------------------------------------------------------- PELUQUERÍAS
+    {
+        "carpeta": "cano-stilistas", "nombre": "Cano Stilistas", "corto": "Cano Stilistas", "inicial": "C",
+        "tipo": "Peluquería", "direccion": "C. Cisneo Alto 1", "cp": "Macarena, 41008 Sevilla",
+        "maps": "Cano Stilistas, Calle Cisneo Alto 1, 41008 Sevilla",
+        "telefono": "", "whatsapp": "",  # PENDIENTE: pedir el teléfono / WhatsApp
+        "reservar_url": "https://www.treatwell.es/establecimiento/cano-stilistas/",
+        "valoracion": "5,0 en Treatwell · más de 400 opiniones",
+        "color": "#7a2e4d", "color2": "#e8b4b8", "fondo": "#fbf5f4",
+        "titular": "Tu pelo, en las <em>mejores manos</em> de la Macarena",
+        "lead": "Corte, color y peinado con un trato que hace que vuelvas. Más de 400 clientas y clientes nos dan un 5 de 5.",
+        "sello": ("✂️", "5,0 de nota media"),
+        "seccion": ("Servicios", "Lo que hacemos", "Cuéntanos qué quieres y te asesoramos."),
+        "carta": [
+            ("✂️", "Corte", "Para ella y para él, adaptado a tu cara y a tu estilo."),
+            ("🎨", "Color y mechas", "Tintes, mechas e iluminación para un color que te favorezca."),
+            ("💇", "Lavar y peinar", "Para un día especial o para salir guapa de la peluquería."),
+            ("👰", "Peinados y recogidos", "Bodas, comuniones y eventos."),
+        ],
+        "resenas": [
+            ("Nota perfecta", "Una media de 5,0 sobre 5 con más de 400 opiniones en Treatwell."),
+            ("Clientes que repiten", "Tantas opiniones solo se consiguen con gente que vuelve una y otra vez."),
+            ("Trato cercano", "Una peluquería de barrio donde te conocen por tu nombre."),
+        ],
+        "resenas_titulo": "5,0 ★ en Treatwell",
+        "horario": {1: [[10, 19]], 2: [[10, 19]], 3: [[10, 19]], 4: [[10, 19]], 5: [[10, 19]], 6: [[9.5, 13.5]], 0: []},
+        "form": FORM_CITA_PELO,
+        "servicios_form": ["un corte", "color / mechas", "lavar y peinar", "un peinado para un evento"],
+        "faq": [
+            ("¿Cómo pido cita?", "Reserva online en un minuto o pásate por la peluquería."),
+            ("¿Qué horario tenéis?", "De lunes a viernes de 10:00 a 19:00 y los sábados de 9:30 a 13:30."),
+            ("¿Dónde estáis?", "En la calle Cisneo Alto 1, en la Macarena (41008 Sevilla)."),
+        ],
+        "cta": ("¿Te cambias de look?", "Pide tu cita y déjate asesorar."),
+    },
+    {
+        "carpeta": "tarik-barber-shop", "nombre": "Tarik Barber Shop", "corto": "Tarik Barber", "inicial": "T",
+        "tipo": "Barbería", "direccion": "C. Arzobispo Don Nuño 6", "cp": "41006 Sevilla",
+        "maps": "Tarik Barber Shop, Calle Arzobispo Don Nuño 6, 41006 Sevilla",
+        "telefono": "602112240", "whatsapp": "34602112240",  # móvil: comprobar WhatsApp
+        "valoracion": "Sin esperas: pide cita",
+        "color": "#111418", "color2": "#c9a227", "fondo": "#f4f2ee",
+        "titular": "Corte y barba <em>a navaja</em>, como debe ser",
+        "lead": "Degradados, perfilados y arreglo de barba con toalla caliente. Entra, siéntate y sal como nuevo.",
+        "sello": ("🔥", "Barba con toalla caliente"),
+        "seccion": ("Servicios", "Lo que hacemos", "Dinos qué quieres y te lo dejamos al detalle."),
+        "carta": [
+            ("✂️", "Corte de pelo", "Clásico o moderno, a tijera o a máquina."),
+            ("💈", "Degradado (fade)", "Degradados limpios y perfilados al milímetro."),
+            ("🧔", "Arreglo de barba", "Perfilado a navaja con toalla caliente."),
+            ("👦", "Corte infantil", "Para los más pequeños de la casa."),
+        ],
+        "resenas": None,  # PENDIENTE: añadir reseñas reales de Google
+        "horario": None,  # PENDIENTE: confirmar horario
+        "form": FORM_CITA_PELO,
+        "servicios_form": ["un corte", "corte y barba", "un degradado", "arreglo de barba"],
+        "faq": [
+            ("¿Hace falta cita?", "Te recomendamos pedirla por WhatsApp para no esperar."),
+            ("¿Dónde estáis?", "En la calle Arzobispo Don Nuño 6 (41006 Sevilla)."),
+            ("¿Cortáis a niños?", "Sí, pregúntanos por WhatsApp."),
+        ],
+        "cta": ("¿Toca corte?", "Escríbenos y te buscamos hueco."),
+    },
+    {
+        "carpeta": "crislomar-barberia", "nombre": "Crislomar Barbería", "corto": "Crislomar", "inicial": "C",
+        "tipo": "Barbería", "direccion": "Av. de Emilio Lemos 43", "cp": "Sevilla Este, 41020 Sevilla",
+        "maps": "Crislomar Barbería, Avenida de Emilio Lemos 43, 41020 Sevilla",
+        "telefono": "693618462", "whatsapp": "34693618462",  # móvil: comprobar WhatsApp
+        "valoracion": "Sin esperas: pide cita",
+        "color": "#0f3d3e", "color2": "#e07a3f", "fondo": "#f3f5f2",
+        "titular": "Tu barbería en <em>Sevilla Este</em>",
+        "lead": "Cortes modernos, degradados y barba perfecta, en la Avenida de Emilio Lemos. Pide cita por WhatsApp y no esperes.",
+        "sello": ("💈", "Emilio Lemos 43"),
+        "seccion": ("Servicios", "Lo que hacemos", "Dinos qué quieres y te lo dejamos al detalle."),
+        "carta": [
+            ("✂️", "Corte de pelo", "Clásico o moderno, a tijera o a máquina."),
+            ("💈", "Degradado (fade)", "Degradados limpios y perfilados al milímetro."),
+            ("🧔", "Arreglo de barba", "Perfilado a navaja y acabado con toalla caliente."),
+            ("👦", "Corte infantil", "Para los más pequeños de la casa."),
+        ],
+        "resenas": None,
+        "horario": None,
+        "form": FORM_CITA_PELO,
+        "servicios_form": ["un corte", "corte y barba", "un degradado", "arreglo de barba"],
+        "faq": [
+            ("¿Hace falta cita?", "Te recomendamos pedirla por WhatsApp para no esperar."),
+            ("¿Dónde estáis?", "En la Avenida de Emilio Lemos 43, Sevilla Este (41020)."),
+            ("¿Cortáis a niños?", "Sí, pregúntanos por WhatsApp."),
+        ],
+        "cta": ("¿Toca corte?", "Escríbenos y te buscamos hueco."),
     },
 ]
 
@@ -84,9 +194,9 @@ WA_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path 
 
 
 def hhmm(x):
-    h = int(x) % 24 if x < 24 else 0
-    m = round((x - int(x)) * 60)
-    return f"{h}:{m:02d}" if x < 24 else "0:00"
+    if x >= 24:
+        return "0:00"
+    return f"{int(x)}:{round((x - int(x)) * 60):02d}"
 
 
 def tel_bonito(t):
@@ -96,42 +206,79 @@ def tel_bonito(t):
 def generar(n):
     e = html.escape
     q = urllib.parse.quote(n["maps"])
-    tel = "+34" + n["telefono"]
-    telb = tel_bonito(n["telefono"])
+    tel = "+34" + n["telefono"] if n["telefono"] else ""
+    telb = tel_bonito(n["telefono"]) if tel else ""
     wa = n["whatsapp"]
+    rurl = n.get("reservar_url", "")
     url = BASE_URL + n["carpeta"] + "/"
+    form = n["form"]
 
-    filas = []
-    for d, nombre in DIAS:
-        fr = n["horario"].get(d)
-        if fr is None:
-            txt = "Consultar"
-        elif not fr:
-            txt = "Cerrado"
-        else:
-            txt = " y ".join(f"{hhmm(a)} – {hhmm(b)}" for a, b in fr)
-        filas.append(f'<tr data-dia="{d}"><td>{nombre}</td><td>{txt}</td></tr>')
-
-    carta = "\n".join(
-        f'<article class="card revelar"><div class="icono" aria-hidden="true">{i}</div><h3>{e(t)}</h3><p>{e(p)}</p></article>'
-        for i, t, p in n["carta"])
-    resenas = "\n".join(
-        f'<article class="card revelar"><span class="estrellas" aria-hidden="true">★★★★★</span><h3>{e(t)}</h3><p>{e(p)}</p></article>'
-        for t, p in n["resenas"])
-    faq = "\n".join(f'<details class="revelar"><summary>{e(a)}</summary><p>{e(b)}</p></details>' for a, b in n["faq"])
-
+    # Acción principal: WhatsApp > teléfono > reserva online
     if wa:
-        boton_fijo = f'<a class="fijo wa js-wa" href="https://wa.me/{wa}">{WA_SVG} Reservar por WhatsApp</a>'
-        boton_hero = f'<a class="btn btn-wa js-wa" href="https://wa.me/{wa}">{WA_SVG} Reservar mesa</a>'
-        boton_form = f'<button class="btn btn-wa" type="submit" style="width:100%">{WA_SVG} Enviar por WhatsApp</button>'
-        aviso_form = "Se abrirá WhatsApp con el mensaje ya escrito. Solo tienes que darle a enviar."
+        principal = ("https://wa.me/" + wa, WA_SVG + " " + e(form["boton_wa"]), "wa", True)
+    elif tel:
+        principal = ("tel:" + tel, "📞 " + e(form["boton_tel"]), "pri", False)
     else:
-        boton_fijo = f'<a class="fijo" href="tel:{tel}">📞 Llamar para reservar</a>'
-        boton_hero = f'<a class="btn btn-pri" href="tel:{tel}">📞 Llamar: {telb}</a>'
-        boton_form = f'<button class="btn btn-pri" type="submit" style="width:100%">📞 Llamar para reservar</button>'
-        aviso_form = "Te atendemos por teléfono y te guardamos mesa."
+        principal = (rurl, "📅 Reservar cita online", "pri", False)
+    p_href, p_txt, p_cls, p_js = principal
+    js_wa = " js-wa" if p_js else ""
 
-    horario_js = json.dumps({str(k): v for k, v in n["horario"].items()})
+    # Horario
+    if n["horario"] is None:
+        horario_html = '<p class="estado">Horario: consúltanos</p><!-- PENDIENTE: confirmar horario -->'
+    else:
+        filas = []
+        for d, nom in DIAS:
+            fr = n["horario"].get(d)
+            txt = "Consultar" if fr is None else ("Cerrado" if not fr else " y ".join(f"{hhmm(a)} – {hhmm(b)}" for a, b in fr))
+            filas.append(f'<tr data-dia="{d}"><td>{nom}</td><td>{txt}</td></tr>')
+        horario_html = ('<div class="estado js-estado" aria-live="polite">Horario</div>'
+                        '<!-- REVISAR: horario sacado de directorios, confirmar en Google Maps -->'
+                        f'<table class="tabla"><tbody>{"".join(filas)}</tbody></table>')
+
+    carta = "\n".join(f'<article class="card revelar"><div class="icono" aria-hidden="true">{i}</div><h3>{e(t)}</h3><p>{e(p)}</p></article>'
+                      for i, t, p in n["carta"])
+
+    if n["resenas"]:
+        resenas = "\n".join(f'<article class="card revelar"><span class="estrellas" aria-hidden="true">★★★★★</span><h3>{e(t)}</h3><p>{e(p)}</p></article>'
+                            for t, p in n["resenas"])
+        sec_resenas = f"""
+    <section id="opiniones">
+      <div class="wrap">
+        <p class="eyebrow">Opiniones</p>
+        <h2>{e(n.get('resenas_titulo', 'Lo que dicen los clientes'))}</h2>
+        <!-- PONER aquí la nota y nº de reseñas de Google, y 3 reseñas reales literales con nombre e inicial -->
+        <div class="grid tres">{resenas}</div>
+        <p style="margin-top:22px"><a class="btn btn-sec" href="https://www.google.com/maps/search/?api=1&query={q}">Leer las reseñas en Google</a></p>
+      </div>
+    </section>"""
+        menu_op = '<a href="#opiniones">Opiniones</a>'
+    else:
+        sec_resenas = "\n    <!-- PENDIENTE: sección de opiniones (añadir reseñas reales de Google) -->"
+        menu_op = ""
+
+    # Formulario
+    campos = []
+    for cid, label, opts in form["campos"]:
+        if opts is None:
+            opts = n.get("servicios_form", ["información"])
+        o = "".join(f"<option>{e(x)}</option>" for x in opts)
+        campos.append(f'<div><label for="{cid}">{e(label)}</label><select id="{cid}" name="{cid}">{o}</select></div>')
+    if wa:
+        boton_form = f'<button class="btn btn-wa" type="submit" style="width:100%">{WA_SVG} Enviar por WhatsApp</button>'
+        aviso = "Se abrirá WhatsApp con el mensaje ya escrito. Solo tienes que darle a enviar."
+    elif tel:
+        boton_form = f'<button class="btn btn-pri" type="submit" style="width:100%">📞 {e(form["boton_tel"])}</button>'
+        aviso = "Te atendemos por teléfono."
+    else:
+        boton_form = '<button class="btn btn-pri" type="submit" style="width:100%">📅 Reservar online</button>'
+        aviso = "Te llevamos a la página de reservas."
+
+    tel_header = f'<a class="tel" href="tel:{tel}">📞 Llamar</a>' if tel else (f'<a class="tel" href="{rurl}">📅 Reservar</a>' if rurl else "")
+    tel_addr = f'<br><a href="tel:{tel}">{telb}</a>' if tel else ""
+    tel_btn = f'<a class="btn btn-sec" href="tel:{tel}">📞 Llamar</a>' if tel else ""
+    chip = n.get("valoracion", "Muy valorado en Google")
+    estrellas_chip = '<span class="estrellas" aria-hidden="true">★★★★★</span> ' if n["resenas"] else ""
 
     return f"""<!doctype html>
 <html lang="es">
@@ -171,7 +318,7 @@ def generar(n):
     header {{ position: sticky; top: 0; z-index: 20; background: var(--pri); color: #fff; }}
     .nav {{ display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 12px; }}
     .logo {{ display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-family: "DM Serif Display", Georgia, serif; font-size: 22px; white-space: nowrap; }}
-    .logo span {{ width: 40px; height: 40px; border-radius: 50%; background: #fff; color: var(--pri); display: grid; place-items: center; font-size: 22px; }}
+    .logo span {{ width: 40px; height: 40px; border-radius: 50%; background: #fff; color: var(--pri); display: grid; place-items: center; font-size: 22px; flex: none; }}
     .menu {{ display: none; gap: 24px; }}
     .menu a {{ color: #fff; opacity: .85; text-decoration: none; font-weight: 700; }}
     .tel {{ background: #fff; color: var(--pri); text-decoration: none; font-weight: 800; padding: 8px 14px; border-radius: 999px; font-size: 15px; white-space: nowrap; }}
@@ -221,7 +368,7 @@ def generar(n):
     .tabla td:last-child {{ text-align: right; font-weight: 800; }}
     .tabla tr.hoy td {{ color: var(--pri); }}
     .tabla tr.hoy td:first-child::after {{ content: " · hoy"; font-weight: 700; }}
-    .estado {{ font-weight: 900; margin-bottom: 6px; }}
+    .estado {{ font-weight: 900; margin: 0 0 6px; }}
     .estado.abierto {{ color: #12833f; }} .estado.cerrado {{ color: #a23b3b; }}
     .mapa {{ border-radius: var(--radio); overflow: hidden; border: 1px solid var(--borde); min-height: 340px; background: #e7e1d6; }}
     .mapa iframe {{ width: 100%; height: 100%; min-height: 340px; border: 0; }}
@@ -273,9 +420,9 @@ def generar(n):
     <div class="wrap nav">
       <a class="logo" href="#inicio"><span>{n['inicial']}</span>{e(n['corto'])}</a>
       <nav class="menu" aria-label="Secciones">
-        <a href="#carta">La casa</a><a href="#opiniones">Opiniones</a><a href="#reservar">Reservar</a><a href="#horario">Horario</a>
+        <a href="#servicios">{e(n['seccion'][0])}</a>{menu_op}<a href="#reservar">{'Reservar' if form is FORM_BAR else 'Pedir cita'}</a><a href="#horario">Horario</a>
       </nav>
-      <a class="tel" href="tel:{tel}">📞 Llamar</a>
+      {tel_header}
     </div>
   </header>
 
@@ -283,54 +430,40 @@ def generar(n):
     <section class="hero" id="inicio">
       <div class="wrap">
         <div class="chips">
-          <span class="chip"><span class="estrellas" aria-hidden="true">★★★★★</span> Muy valorado en Google</span>
+          <span class="chip">{estrellas_chip}{e(chip)}</span>
           <span class="chip js-chip"><span class="punto"></span><span class="js-chip-texto">{e(n['tipo'])}</span></span>
         </div>
         <h1>{n['titular']}</h1>
         <p class="lead">{e(n['lead'])}</p>
         <div class="botones">
-          {boton_hero}
-          <a class="btn btn-sec" href="#horario">Ver horario</a>
+          <a class="btn btn-{p_cls}{js_wa}" href="{p_href}">{p_txt}</a>
+          <a class="btn btn-sec" href="#horario">Cómo llegar</a>
         </div>
         <div class="sello"><b aria-hidden="true">{n['sello'][0]}</b>{e(n['sello'][1])}</div>
       </div>
     </section>
 
-    <section class="blanco" id="carta">
+    <section class="blanco" id="servicios">
       <div class="wrap">
-        <p class="eyebrow">La casa</p>
-        <h2>Lo que no te puedes perder</h2>
-        <p class="intro">Lo que más piden los que ya nos conocen.</p>
-        <!-- REVISAR con el negocio: platos y especialidades -->
+        <p class="eyebrow">{e(n['seccion'][0])}</p>
+        <h2>{e(n['seccion'][1])}</h2>
+        <p class="intro">{e(n['seccion'][2])}</p>
+        <!-- REVISAR con el negocio: servicios / especialidades exactas -->
         <div class="grid cuatro">{carta}</div>
       </div>
     </section>
-
-    <section id="opiniones">
-      <div class="wrap">
-        <p class="eyebrow">Opiniones</p>
-        <h2>Lo que dicen los clientes</h2>
-        <!-- PONER aquí la nota y nº de reseñas de Google, y 3 reseñas reales literales con nombre e inicial -->
-        <div class="grid tres">{resenas}</div>
-        <p style="margin-top:22px"><a class="btn btn-sec" href="https://www.google.com/maps/search/?api=1&query={q}">Leer las reseñas en Google</a></p>
-      </div>
-    </section>
+{sec_resenas}
 
     <section class="blanco" id="reservar">
       <div class="wrap">
         <div class="card revelar">
-          <p class="eyebrow">Reserva en 10 segundos</p>
-          <h2>¿Os guardamos mesa?</h2>
+          <p class="eyebrow">{e(form['eyebrow'])}</p>
+          <h2>{e(form['titulo'])}</h2>
           <form class="form js-form" style="margin-top:18px">
-            <div><label for="dia">Día</label>
-              <select id="dia" name="dia"><option>Hoy</option><option>Mañana</option><option>Este fin de semana</option><option>Otro día</option></select></div>
-            <div><label for="hora">Hora</label>
-              <select id="hora" name="hora"><option>Mediodía</option><option>Por la tarde</option><option>Por la noche</option></select></div>
-            <div><label for="pers">Personas</label>
-              <select id="pers" name="pers"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>Más de 6</option></select></div>
+            {''.join(campos)}
             <div class="ancho"><label for="nombre">Tu nombre</label><input id="nombre" name="nombre" placeholder="Ej.: Carmen" autocomplete="given-name"></div>
             <div class="ancho">{boton_form}</div>
-            <p class="ancho aviso">{aviso_form}</p>
+            <p class="ancho aviso">{aviso}</p>
           </form>
         </div>
       </div>
@@ -342,13 +475,11 @@ def generar(n):
         <h2>Dónde estamos</h2>
         <div class="horario-mapa">
           <div class="card revelar">
-            <div class="estado js-estado" aria-live="polite">Horario</div>
-            <!-- REVISAR: horario sacado de directorios, confirmar en Google Maps -->
-            <table class="tabla"><tbody>{''.join(filas)}</tbody></table>
-            <address><strong>{e(n['nombre'])}</strong><br>{e(n['direccion'])}<br>{e(n['cp'])}<br><a href="tel:{tel}">{telb}</a></address>
+            {horario_html}
+            <address><strong>{e(n['nombre'])}</strong><br>{e(n['direccion'])}<br>{e(n['cp'])}{tel_addr}</address>
             <div class="acciones">
               <a class="btn btn-pri" href="https://www.google.com/maps/dir/?api=1&destination={q}">📍 Cómo llegar</a>
-              <a class="btn btn-sec" href="tel:{tel}">📞 Llamar</a>
+              {tel_btn}
             </div>
           </div>
           <div class="mapa revelar"><iframe title="Mapa de {e(n['nombre'])}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q={q}&z=16&output=embed"></iframe></div>
@@ -360,16 +491,16 @@ def generar(n):
       <div class="wrap">
         <p class="eyebrow">Dudas</p>
         <h2>Preguntas frecuentes</h2>
-        {faq}
+        {''.join(f'<details class="revelar"><summary>{e(a)}</summary><p>{e(b)}</p></details>' for a, b in n["faq"])}
       </div>
     </section>
 
     <section>
       <div class="wrap">
         <div class="cta revelar">
-          <h2>¿Quedamos en {e(n['corto'])}?</h2>
-          <p>Trae a la familia o a los amigos. Te esperamos.</p>
-          <a class="btn {'js-wa' if wa else ''}" href="{('https://wa.me/' + wa) if wa else 'tel:' + tel}">{'Reservar por WhatsApp' if wa else '📞 Llamar: ' + telb}</a>
+          <h2>{e(n['cta'][0])}</h2>
+          <p>{e(n['cta'][1])}</p>
+          <a class="btn{js_wa}" href="{p_href}">{p_txt}</a>
         </div>
       </div>
     </section>
@@ -377,39 +508,43 @@ def generar(n):
 
   <footer><div class="wrap">© <span class="js-year">2026</span> {e(n['nombre'])} · {e(n['direccion'])}, {e(n['cp'])}<br>Web de muestra · Diseño web: Manuel · 644 168 165</div></footer>
 
-  {boton_fijo}
+  <a class="fijo{' wa' if wa else ''}{js_wa}" href="{p_href}">{p_txt}</a>
 
   <script>
     var WHATSAPP = {json.dumps(wa)};
     var TELEFONO = {json.dumps(tel)};
+    var RESERVAR = {json.dumps(rurl)};
     var NEGOCIO = {json.dumps(n['nombre'])};
-    var HORARIO = {horario_js};  // día (0=domingo): [[inicio, fin], ...]; [] cerrado; null consultar
+    var MENSAJE = {json.dumps(form['msg'])};
+    var HORARIO = {json.dumps({str(k): v for k, v in n['horario'].items()}) if n['horario'] else 'null'};
 
     function wa(t) {{ return "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(t); }}
-    if (WHATSAPP) document.querySelectorAll(".js-wa").forEach(function (a) {{ a.href = wa("Hola, quería reservar mesa en " + NEGOCIO + "."); }});
+    if (WHATSAPP) document.querySelectorAll(".js-wa").forEach(function (a) {{ a.href = wa("Hola, " + MENSAJE.split(" para ")[0].replace("{{negocio}}", NEGOCIO) + "."); }});
 
     document.querySelector(".js-form").addEventListener("submit", function (ev) {{
       ev.preventDefault();
       var f = ev.target, nombre = f.nombre.value.trim();
-      if (!WHATSAPP) {{ window.location.href = "tel:" + TELEFONO; return; }}
-      var t = "Hola, " + (nombre ? "soy " + nombre + ". Quería" : "quería") + " reservar mesa en " + NEGOCIO +
-        " para " + f.pers.value + " personas, " + f.dia.value.toLowerCase() + " " + f.hora.value.toLowerCase() + ". ¿Tenéis sitio?";
-      window.location.href = wa(t);
+      if (!WHATSAPP) {{ window.location.href = TELEFONO ? "tel:" + TELEFONO : RESERVAR; return; }}
+      var t = MENSAJE.replace("{{negocio}}", NEGOCIO).replace(/\\{{(\\w+)\\}}/g, function (_, k) {{ return f[k] ? f[k].value.toLowerCase() : ""; }});
+      if (nombre) t = "soy " + nombre + ". " + t.charAt(0).toUpperCase() + t.slice(1);
+      window.location.href = wa("Hola, " + t);
     }});
 
     try {{
-      var p = new Intl.DateTimeFormat("en-GB", {{ timeZone: "Europe/Madrid", weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }}).formatToParts(new Date());
-      var g = function (t) {{ return (p.find(function (x) {{ return x.type === t; }}) || {{}}).value; }};
-      var dia = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(g("weekday"));
-      var hora = parseInt(g("hour"), 10) + parseInt(g("minute"), 10) / 60;
-      var fila = document.querySelector('tr[data-dia="' + dia + '"]'); if (fila) fila.classList.add("hoy");
-      var fr = HORARIO[dia], est = document.querySelector(".js-estado");
-      if (fr === null) {{ est.textContent = "Horario de hoy: consúltanos"; }}
-      else {{
-        var abierto = fr.some(function (r) {{ return hora >= r[0] && hora < r[1]; }});
-        est.textContent = abierto ? "● Abierto ahora" : "● Cerrado ahora";
-        est.classList.add(abierto ? "abierto" : "cerrado");
-        if (abierto) {{ document.querySelector(".js-chip").classList.add("abierto"); document.querySelector(".js-chip-texto").textContent = "Abierto ahora"; }}
+      if (HORARIO) {{
+        var p = new Intl.DateTimeFormat("en-GB", {{ timeZone: "Europe/Madrid", weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }}).formatToParts(new Date());
+        var g = function (t) {{ return (p.find(function (x) {{ return x.type === t; }}) || {{}}).value; }};
+        var dia = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(g("weekday"));
+        var hora = parseInt(g("hour"), 10) + parseInt(g("minute"), 10) / 60;
+        var fila = document.querySelector('tr[data-dia="' + dia + '"]'); if (fila) fila.classList.add("hoy");
+        var fr = HORARIO[dia], est = document.querySelector(".js-estado");
+        if (fr === null || fr === undefined) {{ est.textContent = "Horario de hoy: consúltanos"; }}
+        else {{
+          var abierto = fr.some(function (r) {{ return hora >= r[0] && hora < r[1]; }});
+          est.textContent = abierto ? "● Abierto ahora" : "● Cerrado ahora";
+          est.classList.add(abierto ? "abierto" : "cerrado");
+          if (abierto) {{ document.querySelector(".js-chip").classList.add("abierto"); document.querySelector(".js-chip-texto").textContent = "Abierto ahora"; }}
+        }}
       }}
     }} catch (e) {{}}
 
@@ -426,7 +561,11 @@ def generar(n):
 
 
 if __name__ == "__main__":
+    import sys
+    solo = sys.argv[1:]
     for n in NEGOCIOS:
+        if solo and n["carpeta"] not in solo:
+            continue
         d = os.path.join(RAIZ, n["carpeta"])
         os.makedirs(d, exist_ok=True)
         with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as fh:
