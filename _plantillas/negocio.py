@@ -43,6 +43,15 @@ FORM_PRESUPUESTO = {
     "boton_wa": "Pedir presupuesto", "boton_tel": "Llamar para pedir presupuesto",
     "corto": "quería pedir presupuesto a {negocio}.", "menu": "Presupuesto",
 }
+FORM_REPARACION = {
+    "eyebrow": "Presupuesto sin compromiso", "titulo": "¿Qué le pasa?",
+    "campos": [("serv", "Reparación", None),
+               ("marca", "Marca", ["iPhone", "Samsung", "Xiaomi", "Otra marca"]),
+               ("cuando", "¿Para cuándo?", ["Lo antes posible", "Esta semana", "Sin prisa"])],
+    "msg": "necesito {serv} ({marca}, {cuando}). ¿Me decís precio?",
+    "boton_wa": "Pedir presupuesto", "boton_tel": "Llamar para pedir presupuesto",
+    "corto": "quería pedir presupuesto para una reparación.", "menu": "Presupuesto",
+}
 FORM_FLORES = {
     "eyebrow": "Encarga en 10 segundos", "titulo": "¿Qué te preparamos?",
     "campos": [("tipo", "Encargo", None),
@@ -124,6 +133,7 @@ NEGOCIOS = [
         "telefono": "", "whatsapp": "",  # PENDIENTE: pedir el teléfono / WhatsApp
         "reservar_url": "https://www.treatwell.es/establecimiento/cano-stilistas/",
         "valoracion": "5,0 en Treatwell · más de 400 opiniones",
+        "cifras": [("", 5.0, 1, "", "nota en Treatwell"), ("+", 400, 0, "", "opiniones"), ("", 6, 0, " días", "abiertos a la semana"), ("", 4, 0, "", "servicios estrella")],
         "color": "#7a2e4d", "color2": "#e8b4b8", "fondo": "#fbf5f4",
         "titular": "Tu pelo, en las <em>mejores manos</em> de la Macarena",
         "lead": "Corte, color y peinado con un trato que hace que vuelvas. Más de 400 clientas y clientes nos dan un 5 de 5.",
@@ -214,6 +224,7 @@ NEGOCIOS = [
         "maps": "Sevilla", "sin_local": True,
         "telefono": "604918819", "whatsapp": "34604918819",  # móvil: comprobar WhatsApp
         "valoracion": "8,5/10 en Cronoshare · 43 trabajos", "sin_estrellas": True,
+        "cifras": [("+", 15, 0, "", "años de experiencia"), ("", 43, 0, "", "trabajos en Cronoshare"), ("", 8.5, 1, "/10", "nota de clientes"), ("", 1, 0, " año", "de garantía")],
         "color": "#123a6b", "color2": "#ffc400", "fondo": "#f3f6fa",
         "titular": "Tu electricista de confianza en <em>Sevilla</em>",
         "lead": "Más de 15 años arreglando, instalando y renovando instalaciones eléctricas. Te atendemos de lunes a domingo y te damos 1 año de garantía.",
@@ -271,6 +282,34 @@ NEGOCIOS = [
             ("¿Dónde estáis?", "En la Avenida 28 de Febrero 28, Santiponce."),
         ],
         "cta": ("¿A quién le alegras el día?", "Encarga tus flores por WhatsApp en un minuto."),
+    },
+    {
+        "carpeta": "serviphone", "nombre": "ServiPhone", "corto": "ServiPhone", "inicial": "S",
+        "tipo": "Reparación de móviles", "direccion": "Ctra. de Carmona 40", "cp": "41008 Sevilla",
+        "maps": "ServiPhone, Carretera de Carmona 40, 41008 Sevilla",
+        "telefono": "664515722", "whatsapp": "34664515722",  # móvil: comprobar WhatsApp
+        "valoracion": "Servicio técnico en Sevilla",
+        "color": "#0b2545", "color2": "#00e0c6", "fondo": "#f2f6f9",
+        "titular": "¿Pantalla rota? <em>Te lo arreglamos</em>",
+        "lead": "Reparamos móviles, tablets, ordenadores y consolas en la Carretera de Carmona. Pide presupuesto por WhatsApp con una foto y te decimos precio.",
+        "sello": ("📱", "Presupuesto por WhatsApp"),
+        "seccion": ("Servicios", "Qué arreglamos", "Cuéntanos qué le pasa y te damos presupuesto sin compromiso."),
+        "carta": [
+            ("📱", "Pantallas", "Cambio de pantalla y cristal para las principales marcas."),
+            ("🔋", "Baterías", "¿Tu móvil no aguanta el día? Te cambiamos la batería."),
+            ("💻", "Ordenadores y tablets", "Reparación, limpieza y puesta a punto."),
+            ("🎮", "Consolas", "Mandos, lectores, puertos de carga y más."),
+        ],
+        "resenas": None,
+        "horario": None,
+        "form": FORM_REPARACION,
+        "servicios_form": ["cambiar la pantalla", "cambiar la batería", "arreglar el puerto de carga", "reparar una tablet u ordenador", "reparar una consola"],
+        "faq": [
+            ("¿Cuánto cuesta?", "Depende del modelo. Escríbenos por WhatsApp con la marca y el modelo y te damos precio."),
+            ("¿Vendéis móviles?", "Sí, también vendemos móviles."),
+            ("¿Dónde estáis?", "En la Carretera de Carmona 40, 41008 Sevilla."),
+        ],
+        "cta": ("¿Qué le pasa a tu móvil?", "Mándanos un WhatsApp y te decimos precio sin compromiso."),
     },
 ]
 
@@ -334,7 +373,8 @@ def generar(n):
         <p class="eyebrow">Opiniones</p>
         <h2>{e(n.get('resenas_titulo', 'Lo que dicen los clientes'))}</h2>
         <!-- PONER aquí la nota y nº de reseñas de Google, y 3 reseñas reales literales con nombre e inicial -->
-        <div class="grid tres">{resenas}</div>
+        <p class="desliza">Desliza para ver más →</p>
+        <div class="carrusel">{resenas}</div>
         <p style="margin-top:22px"><a class="btn btn-sec" href="https://www.google.com/maps/search/?api=1&query={q}">Leer las reseñas en Google</a></p>
       </div>
     </section>"""
@@ -364,6 +404,14 @@ def generar(n):
     tel_addr = f'<br><a href="tel:{tel}">{telb}</a>' if tel else ""
     tel_btn = f'<a class="btn btn-sec" href="tel:{tel}">📞 Llamar</a>' if tel else ""
     chip = n.get("valoracion", "Muy valorado en Google")
+    items = "".join(f"<span>{e(t)}</span>" for _, t, _ in n["carta"]) * 3
+    marquee = f'<div class="marquee" aria-hidden="true"><div class="track">{items}{items}</div></div>'
+    if n.get("cifras"):
+        cs = "".join(f'<div class="cifra revelar"><strong data-num="{v}" data-dec="{d}" data-pre="{e(pre)}" data-suf="{e(suf)}">{e(pre)}{str(v).replace(".", ",")}{e(suf)}</strong><span>{e(lab)}</span></div>'
+                     for pre, v, d, suf, lab in n["cifras"])
+        cifras = f'<section style="padding:36px 0 8px"><div class="wrap"><div class="cifras">{cs}</div></div></section>'
+    else:
+        cifras = ""
     estrellas_chip = '<span class="estrellas" aria-hidden="true">★★★★★</span> ' if n["resenas"] and not n.get("sin_estrellas") else ""
 
     return f"""<!doctype html>
@@ -480,7 +528,57 @@ def generar(n):
     .js .revelar {{ opacity: 0; transform: translateY(22px); transition: opacity .6s, transform .6s; }}
     .js .revelar.visible {{ opacity: 1; transform: none; }}
 
+    /* ===== Estilo "impacto" ===== */
+    .hero {{ min-height: 88svh; display: flex; align-items: center; color: #fff; isolation: isolate;
+      background: linear-gradient(160deg, var(--pri) 0%, color-mix(in srgb, var(--pri) 55%, #000) 100%); }}
+    .hero .wrap {{ position: relative; z-index: 2; }}
+    .blob {{ position: absolute; border-radius: 50%; filter: blur(60px); opacity: .55; z-index: 1; animation: flotar 12s ease-in-out infinite; pointer-events: none; }}
+    .blob.b1 {{ width: 340px; height: 340px; background: var(--sec); right: -120px; top: -60px; }}
+    .blob.b2 {{ width: 280px; height: 280px; background: color-mix(in srgb, var(--sec) 50%, #fff); left: -140px; bottom: -80px; animation-delay: -6s; }}
+    @keyframes flotar {{ 50% {{ transform: translate(-30px, 40px) scale(1.12); }} }}
+    .hero h1 {{ color: #fff; font-size: clamp(44px, 12vw, 84px); line-height: 1; letter-spacing: -.01em; }}
+    .hero h1 em {{ color: var(--sec); }}
+    .hero .lead {{ color: rgba(255,255,255,.86); }}
+    .hero .chip {{ background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.25); color: #fff; box-shadow: none; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }}
+    .hero .chip.abierto {{ color: #8ff0b4; }}
+    .btn-ghost {{ background: transparent; color: #fff; border: 2px solid rgba(255,255,255,.55); }}
+    .hero .btn-pri {{ background: var(--sec); color: var(--texto); }}
+    .hero .sello {{ background: var(--sec); color: var(--texto); }}
+    .scroll-hint {{ display: block; margin-top: 34px; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; opacity: .7; animation: bajar 1.8s ease-in-out infinite; }}
+    @keyframes bajar {{ 50% {{ transform: translateY(6px); }} }}
+
+    .marquee {{ background: var(--sec); color: var(--texto); overflow: hidden; white-space: nowrap; padding: 14px 0; font-weight: 900; font-size: 18px; text-transform: uppercase; letter-spacing: .06em; }}
+    .marquee .track {{ display: inline-flex; gap: 38px; animation: cinta 26s linear infinite; padding-left: 38px; }}
+    .marquee span::after {{ content: "✦"; margin-left: 38px; opacity: .6; }}
+    @keyframes cinta {{ to {{ transform: translateX(-50%); }} }}
+
+    .cifras {{ display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }}
+    .cifra {{ background: var(--blanco); border: 1px solid var(--borde); border-radius: var(--radio); padding: 20px 14px; text-align: center; box-shadow: var(--sombra); }}
+    .cifra strong {{ display: block; font-family: "DM Serif Display", Georgia, serif; font-size: 40px; color: var(--pri); line-height: 1.1; }}
+    .cifra span {{ font-size: 14px; color: var(--suave); font-weight: 700; }}
+
+    .icono {{ width: 60px; height: 60px; border-radius: 18px; display: grid; place-items: center; font-size: 30px;
+      background: linear-gradient(135deg, var(--pri), color-mix(in srgb, var(--pri) 60%, var(--sec))); box-shadow: 0 8px 18px color-mix(in srgb, var(--pri) 35%, transparent); margin-bottom: 14px; }}
+    .card {{ transition: transform .25s ease, box-shadow .25s ease; }}
+    .card:hover {{ transform: translateY(-4px); box-shadow: 0 16px 36px rgba(0,0,0,.12); }}
+
+    .carrusel {{ display: grid; grid-auto-flow: column; grid-auto-columns: 84%; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 14px; -webkit-overflow-scrolling: touch; }}
+    .carrusel > * {{ scroll-snap-align: start; }}
+    .desliza {{ font-size: 14px; color: var(--suave); font-weight: 700; margin: 0 0 12px; }}
+
+    .cta {{ background: linear-gradient(135deg, var(--pri), color-mix(in srgb, var(--pri) 55%, #000)); position: relative; overflow: hidden; }}
+    .cta::after {{ content: ""; position: absolute; width: 260px; height: 260px; border-radius: 50%; background: var(--sec); opacity: .25; right: -80px; top: -90px; filter: blur(10px); }}
+    .cta > * {{ position: relative; z-index: 1; }}
+    .cta .btn {{ background: var(--sec); color: var(--texto); animation: latir 2.2s ease-in-out infinite; }}
+    @keyframes latir {{ 50% {{ transform: scale(1.05); }} }}
+    .fijo::after {{ content: ""; position: absolute; inset: -4px; border-radius: inherit; box-shadow: 0 0 0 0 currentColor; animation: brillo 2.4s ease-out infinite; color: inherit; opacity: .5; pointer-events: none; }}
+    .fijo.wa::after {{ color: #25d366; }}
+    @keyframes brillo {{ 0% {{ box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 70%, transparent); }} 100% {{ box-shadow: 0 0 0 16px transparent; }} }}
+
     @media (min-width: 720px) {{
+      .carrusel {{ grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); overflow: visible; }}
+      .desliza {{ display: none; }}
+      .cifras {{ grid-template-columns: repeat(4, 1fr); }}
       .menu {{ display: flex; }}
       .grid {{ grid-template-columns: repeat(2, 1fr); }}
       .grid.tres {{ grid-template-columns: repeat(3, 1fr); }}
@@ -514,6 +612,7 @@ def generar(n):
 
   <main>
     <section class="hero" id="inicio">
+      <div class="blob b1" aria-hidden="true"></div><div class="blob b2" aria-hidden="true"></div>
       <div class="wrap">
         <div class="chips">
           <span class="chip">{estrellas_chip}{e(chip)}</span>
@@ -523,11 +622,14 @@ def generar(n):
         <p class="lead">{e(n['lead'])}</p>
         <div class="botones">
           <a class="btn btn-{p_cls}{js_wa}" href="{p_href}">{p_txt}</a>
-          {'<a class="btn btn-sec" href="#servicios">Ver servicios</a>' if sin_local else '<a class="btn btn-sec" href="#horario">Cómo llegar</a>'}
+          {'<a class="btn btn-ghost" href="#servicios">Ver servicios</a>' if sin_local else '<a class="btn btn-ghost" href="#horario">Cómo llegar</a>'}
         </div>
         <div class="sello"><b aria-hidden="true">{n['sello'][0]}</b>{e(n['sello'][1])}</div>
+        <span class="scroll-hint" aria-hidden="true">↓ Desliza</span>
       </div>
     </section>
+    {marquee}
+    {cifras}
 
     <section class="blanco" id="servicios">
       <div class="wrap">
@@ -634,6 +736,22 @@ def generar(n):
         }}
       }}
     }} catch (e) {{}}
+
+    // Números que cuentan solos
+    function contar(el) {{
+      var fin = parseFloat(el.dataset.num), dec = parseInt(el.dataset.dec || "0", 10), t0 = null;
+      var pre = el.dataset.pre || "", suf = el.dataset.suf || "";
+      function paso(t) {{
+        if (!t0) t0 = t; var k = Math.min((t - t0) / 1200, 1), v = fin * (1 - Math.pow(1 - k, 3));
+        el.textContent = pre + v.toFixed(dec).replace(".", ",") + suf;
+        if (k < 1) requestAnimationFrame(paso);
+      }}
+      requestAnimationFrame(paso);
+    }}
+    if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {{
+      var io2 = new IntersectionObserver(function (en) {{ en.forEach(function (x) {{ if (x.isIntersecting) {{ contar(x.target); io2.unobserve(x.target); }} }}); }}, {{ threshold: .6 }});
+      document.querySelectorAll("[data-num]").forEach(function (el) {{ io2.observe(el); }});
+    }}
 
     var els = document.querySelectorAll(".revelar");
     if ("IntersectionObserver" in window) {{
