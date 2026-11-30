@@ -4,18 +4,30 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Pinoacademia · Academia de refuerzo en Sevilla</title>
-  <meta name="description" content="Pinoacademia: academia de refuerzo escolar y preparación de selectividad en Parque Miraflores, Sevilla. Atención personalizada y apoyo a alumnos con necesidades especiales.">
+  <meta name="description" content="Academia de refuerzo escolar y preparación de selectividad en Parque Miraflores, Sevilla. 4,9 ★ en Google con 143 reseñas.">
   <!-- Web de MUESTRA: no indexar en Google hasta que el negocio la apruebe -->
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#1f4e79">
+
+  <!-- Vista previa al compartir el enlace por WhatsApp.
+       La imagen funciona si publicas en Netlify con el nombre "pinoacademia-muestra".
+       Si usas otro nombre, cambia la URL de og:image. -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Pinoacademia · Academia de refuerzo en Sevilla">
+  <meta property="og:description" content="Refuerzo escolar, selectividad y apoyo a necesidades especiales. 4,9 ★ en Google.">
+  <meta property="og:image" content="https://pinoacademia-muestra.netlify.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%231f4e79'/><text x='50%' y='54%' text-anchor='middle' dominant-baseline='middle' font-family='Arial' font-weight='700' font-size='34' fill='%23ffc94a'>P</text></svg>">
   <style>
     :root {
       --azul: #1f4e79;
       --azul-osc: #163a5b;
+      --azul-claro: #e6eef6;
       --amarillo: #ffc94a;
       --crema: #fff8ec;
       --texto: #1d2733;
@@ -35,16 +47,14 @@
       background: var(--crema);
       line-height: 1.6;
       font-size: 17px;
+      overflow-x: hidden;
     }
-    img, iframe { max-width: 100%; display: block; }
+    img, iframe, svg { max-width: 100%; display: block; }
     a { color: var(--azul); }
     .wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 20px; }
 
     /* Aviso de muestra */
-    .demo {
-      background: var(--texto); color: #fff; font-size: 13px; text-align: center;
-      padding: 8px 16px;
-    }
+    .demo { background: var(--texto); color: #fff; font-size: 13px; text-align: center; padding: 8px 16px; }
     .demo a { color: var(--amarillo); }
 
     /* Cabecera */
@@ -55,87 +65,138 @@
       border-bottom: 1px solid var(--borde);
     }
     .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
-    .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; color: var(--azul); text-decoration: none; }
-    .logo span.p {
-      width: 38px; height: 38px; border-radius: 11px; background: var(--azul); color: var(--amarillo);
-      display: grid; place-items: center; font-size: 22px;
-    }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 20px; color: var(--azul); text-decoration: none; }
+    .logo span.p { width: 38px; height: 38px; border-radius: 11px; background: var(--azul); color: var(--amarillo); display: grid; place-items: center; font-size: 22px; }
     .menu { display: none; gap: 24px; }
-    .menu a { text-decoration: none; color: var(--texto); font-weight: 600; }
+    .menu a { text-decoration: none; color: var(--texto); font-weight: 700; }
     .menu a:hover { color: var(--azul); }
-    .tel { font-weight: 700; text-decoration: none; white-space: nowrap; }
+    .tel {
+      font-weight: 800; text-decoration: none; white-space: nowrap; background: var(--azul); color: #fff;
+      padding: 8px 14px; border-radius: 999px; font-size: 15px;
+    }
 
     /* Portada */
-    .hero { padding: 48px 0 56px; position: relative; overflow: hidden; }
+    .hero { padding: 40px 0 48px; position: relative; }
     .hero::before {
-      content: ""; position: absolute; right: -120px; top: -80px; width: 360px; height: 360px;
+      content: ""; position: absolute; right: -140px; top: -100px; width: 380px; height: 380px;
       border-radius: 50%; background: var(--amarillo); opacity: .35; z-index: -1;
     }
-    .rating {
+    .hero-grid { display: grid; gap: 28px; align-items: center; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
       display: inline-flex; align-items: center; gap: 8px; background: var(--blanco);
-      border: 1px solid var(--borde); border-radius: 999px; padding: 6px 14px; font-weight: 700; font-size: 15px;
+      border: 1px solid var(--borde); border-radius: 999px; padding: 6px 14px; font-weight: 800; font-size: 14px;
       box-shadow: var(--sombra);
     }
     .estrellas { color: #f5a623; letter-spacing: 1px; }
-    h1 { font-size: clamp(32px, 8vw, 54px); line-height: 1.1; margin: 18px 0 14px; color: var(--azul-osc); font-weight: 800; }
+    .punto { width: 9px; height: 9px; border-radius: 50%; background: #aab4bf; }
+    .chip.abierto .punto { background: #1fbf5c; box-shadow: 0 0 0 4px rgba(31, 191, 92, .2); animation: latido 1.6s infinite; }
+    .chip.abierto { color: #12833f; }
+    @keyframes latido { 50% { box-shadow: 0 0 0 7px rgba(31, 191, 92, 0); } }
+    h1 { font-size: clamp(34px, 8.5vw, 56px); line-height: 1.08; margin: 18px 0 14px; color: var(--azul-osc); font-weight: 900; letter-spacing: -.01em; }
     h1 em { font-style: normal; background: linear-gradient(transparent 62%, var(--amarillo) 62%); }
-    .lead { font-size: 19px; color: var(--suave); max-width: 620px; margin: 0 0 28px; }
+    .lead { font-size: 19px; color: var(--suave); max-width: 560px; margin: 0 0 26px; }
     .botones { display: flex; flex-wrap: wrap; gap: 12px; }
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 10px;
       padding: 14px 22px; border-radius: 14px; font-weight: 800; text-decoration: none; font-size: 17px;
-      transition: transform .15s ease, box-shadow .15s ease;
+      transition: transform .15s ease, box-shadow .15s ease; border: 0; cursor: pointer; font-family: inherit;
     }
     .btn:hover { transform: translateY(-2px); }
     .btn-wa { background: var(--verde-wa); color: #fff; box-shadow: 0 8px 20px rgba(37, 211, 102, .35); }
     .btn-sec { background: var(--blanco); color: var(--azul); border: 2px solid var(--azul); }
-    .datos-rapidos { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 28px; color: var(--suave); font-size: 15px; font-weight: 600; }
+    .btn-azul { background: var(--azul); color: #fff; }
+    .btn svg { width: 22px; height: 22px; flex: none; }
+
+    .ilustracion { position: relative; max-width: 420px; margin: 0 auto; width: 100%; }
+    .burbuja {
+      position: absolute; background: var(--blanco); border-radius: 16px; padding: 10px 14px; box-shadow: var(--sombra);
+      font-weight: 800; font-size: 14px; display: flex; align-items: center; gap: 8px; animation: flotar 4s ease-in-out infinite;
+    }
+    .burbuja.b1 { left: 0; top: 8%; }
+    .burbuja.b2 { right: 0; bottom: 10%; animation-delay: -2s; }
+    @keyframes flotar { 50% { transform: translateY(-8px); } }
+
+    /* Cifras */
+    .cifras { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 8px; }
+    .cifra { background: var(--blanco); border: 1px solid var(--borde); border-radius: var(--radio); padding: 18px 14px; text-align: center; }
+    .cifra strong { display: block; font-size: 30px; font-weight: 900; color: var(--azul); line-height: 1.1; }
+    .cifra span { font-size: 14px; color: var(--suave); font-weight: 700; }
 
     /* Secciones */
     section { padding: 56px 0; }
-    .eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: 13px; font-weight: 800; color: #c48a00; margin: 0 0 6px; }
-    h2 { font-size: clamp(26px, 6vw, 36px); line-height: 1.2; margin: 0 0 12px; color: var(--azul-osc); }
+    .eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: 13px; font-weight: 900; color: #c48a00; margin: 0 0 6px; }
+    h2 { font-size: clamp(27px, 6vw, 38px); line-height: 1.2; margin: 0 0 12px; color: var(--azul-osc); font-weight: 900; }
     .intro { color: var(--suave); max-width: 640px; margin: 0 0 32px; }
     .blanco { background: var(--blanco); }
 
     .grid { display: grid; gap: 16px; grid-template-columns: 1fr; }
-    .card {
-      background: var(--blanco); border: 1px solid var(--borde); border-radius: var(--radio);
-      padding: 24px; box-shadow: var(--sombra);
-    }
+    .card { background: var(--blanco); border: 1px solid var(--borde); border-radius: var(--radio); padding: 24px; box-shadow: var(--sombra); }
     .blanco .card { background: var(--crema); box-shadow: none; }
-    .icono {
-      width: 52px; height: 52px; border-radius: 14px; background: #e6eef6; display: grid; place-items: center;
-      font-size: 26px; margin-bottom: 14px;
-    }
+    .icono { width: 54px; height: 54px; border-radius: 14px; background: var(--azul-claro); display: grid; place-items: center; font-size: 27px; margin-bottom: 14px; }
     .card h3 { margin: 0 0 6px; font-size: 20px; color: var(--azul-osc); }
     .card p { margin: 0; color: var(--suave); }
 
+    /* Pasos */
+    .pasos { counter-reset: paso; }
+    .paso { position: relative; padding-left: 70px; }
+    .paso::before {
+      counter-increment: paso; content: counter(paso);
+      position: absolute; left: 20px; top: 22px; width: 38px; height: 38px; border-radius: 50%;
+      background: var(--amarillo); color: var(--azul-osc); font-weight: 900; display: grid; place-items: center; font-size: 18px;
+    }
+
     /* Reseñas */
-    .resena { position: relative; }
     .resena .estrellas { font-size: 18px; margin-bottom: 8px; display: block; }
-    .resena p { color: var(--texto); font-size: 17px; }
-    .google-link { margin-top: 24px; display: inline-block; font-weight: 700; }
+    .nota-google {
+      display: flex; align-items: center; gap: 16px; background: var(--blanco); border: 1px solid var(--borde);
+      border-radius: var(--radio); padding: 18px 20px; margin-bottom: 20px; box-shadow: var(--sombra);
+    }
+    .nota-google .num { font-size: 46px; font-weight: 900; color: var(--azul-osc); line-height: 1; }
+    .nota-google .estrellas { font-size: 22px; }
+    .nota-google small { color: var(--suave); font-weight: 700; }
+
+    /* Formulario WhatsApp */
+    .form-wa { display: grid; gap: 14px; }
+    .form-wa label { font-weight: 800; font-size: 15px; display: block; margin-bottom: 6px; }
+    .form-wa input, .form-wa select {
+      width: 100%; font: inherit; padding: 13px 14px; border-radius: 12px; border: 2px solid var(--borde); background: var(--blanco); color: var(--texto);
+    }
+    .form-wa input:focus, .form-wa select:focus { outline: none; border-color: var(--azul); }
+    .opciones { display: flex; flex-wrap: wrap; gap: 8px; }
+    .opciones input { position: absolute; opacity: 0; pointer-events: none; }
+    .opciones span {
+      display: inline-block; padding: 9px 14px; border-radius: 999px; border: 2px solid var(--borde); font-weight: 700; cursor: pointer; background: var(--blanco);
+    }
+    .opciones input:checked + span { background: var(--azul); color: #fff; border-color: var(--azul); }
+    .opciones input:focus-visible + span { outline: 3px solid var(--amarillo); }
 
     /* Horario + mapa */
     .horario-mapa { display: grid; gap: 20px; grid-template-columns: 1fr; }
     .tabla { width: 100%; border-collapse: collapse; font-size: 17px; }
-    .tabla td { padding: 12px 0; border-bottom: 1px solid var(--borde); }
-    .tabla td:last-child { text-align: right; font-weight: 700; }
+    .tabla td { padding: 11px 0; border-bottom: 1px solid var(--borde); }
+    .tabla td:last-child { text-align: right; font-weight: 800; }
     .tabla tr.hoy td { color: var(--azul); }
-    .tabla tr.hoy td:first-child::after { content: " · hoy"; font-weight: 600; color: #c48a00; }
-    .estado { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; margin-bottom: 10px; }
-    .estado::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: #aab4bf; }
+    .tabla tr.hoy td:first-child::after { content: " · hoy"; font-weight: 700; color: #c48a00; }
+    .estado { display: inline-flex; align-items: center; gap: 8px; font-weight: 900; margin-bottom: 8px; }
     .estado.abierto { color: #12833f; }
-    .estado.abierto::before { background: #1fbf5c; box-shadow: 0 0 0 4px rgba(31, 191, 92, .2); }
     .estado.cerrado { color: #a23b3b; }
-    .estado.cerrado::before { background: #d9534f; }
-    .mapa { border-radius: var(--radio); overflow: hidden; border: 1px solid var(--borde); min-height: 320px; background: #e9e5dc; }
-    .mapa iframe { width: 100%; height: 100%; min-height: 320px; border: 0; }
+    .mapa { border-radius: var(--radio); overflow: hidden; border: 1px solid var(--borde); min-height: 340px; background: #e9e5dc; }
+    .mapa iframe { width: 100%; height: 100%; min-height: 340px; border: 0; }
     address { font-style: normal; margin-top: 14px; }
+    .acciones-mapa { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+
+    /* FAQ */
+    details { background: var(--blanco); border: 1px solid var(--borde); border-radius: 14px; padding: 0 18px; margin-bottom: 10px; }
+    summary { cursor: pointer; font-weight: 800; padding: 16px 28px 16px 0; list-style: none; position: relative; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; position: absolute; right: 0; top: 12px; font-size: 24px; color: var(--azul); transition: transform .2s; }
+    details[open] summary::after { transform: rotate(45deg); }
+    details p { margin: 0 0 16px; color: var(--suave); }
 
     /* CTA final */
-    .cta { background: var(--azul); color: #fff; border-radius: 26px; padding: 36px 24px; text-align: center; }
+    .cta { background: var(--azul); color: #fff; border-radius: 26px; padding: 40px 24px; text-align: center; position: relative; overflow: hidden; }
+    .cta::after { content: ""; position: absolute; width: 220px; height: 220px; border-radius: 50%; background: var(--amarillo); opacity: .18; right: -70px; top: -70px; }
     .cta h2 { color: #fff; }
     .cta p { color: #d4e2ef; margin: 0 auto 24px; max-width: 520px; }
 
@@ -145,18 +206,33 @@
     .wa-fijo {
       position: fixed; z-index: 50; left: 16px; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom));
       display: flex; align-items: center; justify-content: center; gap: 10px;
-      background: var(--verde-wa); color: #fff; text-decoration: none; font-weight: 800; font-size: 17px;
+      background: var(--verde-wa); color: #fff; text-decoration: none; font-weight: 900; font-size: 17px;
       padding: 15px 20px; border-radius: 999px; box-shadow: 0 10px 28px rgba(0, 0, 0, .25);
+      animation: entrar .5s ease .6s both;
     }
-    .wa-fijo svg, .btn-wa svg { width: 24px; height: 24px; flex: none; }
+    .wa-fijo svg { width: 24px; height: 24px; flex: none; }
+    .wa-fijo::before {
+      content: ""; position: absolute; inset: 0; border-radius: inherit; border: 2px solid var(--verde-wa);
+      animation: onda 2.4s ease-out infinite;
+    }
+    @keyframes onda { from { transform: scale(1); opacity: .7; } to { transform: scale(1.12, 1.35); opacity: 0; } }
+    @keyframes entrar { from { transform: translateY(120%); opacity: 0; } }
+
+    /* Aparición al hacer scroll (solo con JS) */
+    .js .revelar { opacity: 0; transform: translateY(22px); transition: opacity .6s ease, transform .6s ease; }
+    .js .revelar.visible { opacity: 1; transform: none; }
 
     @media (min-width: 720px) {
       .menu { display: flex; }
       .grid { grid-template-columns: repeat(2, 1fr); }
       .grid.tres { grid-template-columns: repeat(3, 1fr); }
+      .cifras { grid-template-columns: repeat(4, 1fr); }
       .horario-mapa { grid-template-columns: 1fr 1.3fr; align-items: stretch; }
-      .hero { padding: 80px 0 88px; }
-      .hero::before { width: 520px; height: 520px; right: -140px; }
+      .hero { padding: 72px 0 72px; }
+      .hero-grid { grid-template-columns: 1.15fr 1fr; }
+      .hero::before { width: 540px; height: 540px; right: -160px; }
+      .form-wa { grid-template-columns: 1fr 1fr; }
+      .form-wa .ancho { grid-column: 1 / -1; }
       .wa-fijo { left: auto; right: 24px; bottom: 24px; padding: 15px 24px; }
       footer { padding-bottom: 40px; }
     }
@@ -165,9 +241,11 @@
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .btn { transition: none; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .js .revelar { opacity: 1; transform: none; }
     }
   </style>
+  <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
 
@@ -180,29 +258,70 @@
         <a href="#servicios">Clases</a>
         <a href="#opiniones">Opiniones</a>
         <a href="#horario">Horario</a>
-        <a href="#donde">Dónde estamos</a>
+        <a href="#preguntas">Preguntas</a>
       </nav>
-      <a class="tel" href="tel:+34646157802">📞 646 15 78 02</a>
+      <a class="tel" href="tel:+34646157802">📞 Llamar</a>
     </div>
   </header>
 
   <main>
     <!-- PORTADA -->
     <section class="hero" id="inicio">
-      <div class="wrap">
-        <span class="rating"><span class="estrellas" aria-hidden="true">★★★★★</span> 4,9 en Google · 143 reseñas</span>
-        <h1>Refuerzo escolar con <em>atención personalizada</em> en Sevilla</h1>
-        <p class="lead">En Pinoacademia cada alumno avanza a su ritmo. Te ayudamos a mejorar las notas, ganar confianza y llegar preparado a la selectividad.</p>
-        <div class="botones">
-          <a class="btn btn-wa js-wa" href="#">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91A9.86 9.86 0 0 0 12.04 2Zm5.8 14.03c-.24.68-1.42 1.3-1.95 1.35-.5.05-.97.23-3.27-.68-2.77-1.09-4.52-3.92-4.66-4.1-.13-.18-1.11-1.48-1.11-2.82 0-1.34.7-2 .95-2.27.25-.27.54-.34.72-.34l.52.01c.17 0 .39-.06.61.47.24.56.79 1.92.86 2.06.07.14.11.3.02.48-.09.18-.14.3-.27.46l-.41.48c-.14.13-.28.28-.12.55.16.27.71 1.17 1.52 1.89 1.05.93 1.93 1.22 2.2 1.36.27.13.43.11.59-.07.16-.18.68-.8.86-1.07.18-.27.36-.23.61-.14.25.09 1.59.75 1.86.89.27.13.45.2.52.32.07.11.07.66-.17 1.33Z"/></svg>
-            Pedir información
-          </a>
-          <a class="btn btn-sec" href="#horario">Ver horario</a>
+      <div class="wrap hero-grid">
+        <div>
+          <div class="chips">
+            <span class="chip"><span class="estrellas" aria-hidden="true">★★★★★</span> 4,9 en Google</span>
+            <span class="chip js-chip-estado"><span class="punto"></span><span class="js-chip-texto">Lunes a jueves por la tarde</span></span>
+          </div>
+          <h1>Que tu hijo vuelva a disfrutar <em>aprendiendo</em></h1>
+          <p class="lead">Refuerzo escolar con atención personalizada en Parque Miraflores. Mejores notas, más confianza y la selectividad bien preparada.</p>
+          <div class="botones">
+            <a class="btn btn-wa js-wa" href="https://wa.me/34646157802">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91A9.86 9.86 0 0 0 12.04 2Zm5.8 14.03c-.24.68-1.42 1.3-1.95 1.35-.5.05-.97.23-3.27-.68-2.77-1.09-4.52-3.92-4.66-4.1-.13-.18-1.11-1.48-1.11-2.82 0-1.34.7-2 .95-2.27.25-.27.54-.34.72-.34l.52.01c.17 0 .39-.06.61.47.24.56.79 1.92.86 2.06.07.14.11.3.02.48-.09.18-.14.3-.27.46l-.41.48c-.14.13-.28.28-.12.55.16.27.71 1.17 1.52 1.89 1.05.93 1.93 1.22 2.2 1.36.27.13.43.11.59-.07.16-.18.68-.8.86-1.07.18-.27.36-.23.61-.14.25.09 1.59.75 1.86.89.27.13.45.2.52.32.07.11.07.66-.17 1.33Z"/></svg>
+              Pedir información
+            </a>
+            <a class="btn btn-sec" href="#contacto">Contar qué necesita</a>
+          </div>
         </div>
-        <div class="datos-rapidos">
-          <span>📍 Parque Miraflores, 41008</span>
-          <span>🕓 Lunes a jueves, 16:30–20:30</span>
+
+        <div class="ilustracion" aria-hidden="true">
+          <svg viewBox="0 0 400 340" role="img">
+            <circle cx="200" cy="180" r="140" fill="#e6eef6"/>
+            <!-- libros -->
+            <rect x="95" y="230" width="210" height="34" rx="6" fill="#1f4e79"/>
+            <rect x="110" y="196" width="180" height="34" rx="6" fill="#ffc94a"/>
+            <rect x="125" y="162" width="150" height="34" rx="6" fill="#3d7bb5"/>
+            <rect x="105" y="238" width="190" height="4" fill="#fff" opacity=".5"/>
+            <rect x="120" y="204" width="160" height="4" fill="#fff" opacity=".6"/>
+            <rect x="135" y="170" width="130" height="4" fill="#fff" opacity=".5"/>
+            <!-- birrete -->
+            <polygon points="200,82 290,118 200,154 110,118" fill="#163a5b"/>
+            <path d="M150 134 v26 c0 14 100 14 100 0 v-26 l-50 20 z" fill="#1f4e79"/>
+            <line x1="275" y1="124" x2="275" y2="168" stroke="#ffc94a" stroke-width="4"/>
+            <circle cx="275" cy="172" r="7" fill="#ffc94a"/>
+            <!-- lápiz -->
+            <g transform="rotate(-35 320 120)">
+              <rect x="300" y="60" width="18" height="90" rx="3" fill="#ffc94a"/>
+              <polygon points="300,150 318,150 309,170" fill="#f3d7a7"/>
+              <polygon points="305,160 313,160 309,170" fill="#1d2733"/>
+              <rect x="300" y="52" width="18" height="12" rx="3" fill="#e8737a"/>
+            </g>
+            <!-- estrellas -->
+            <text x="70" y="100" font-size="30" fill="#f5a623">★</text>
+            <text x="320" y="250" font-size="22" fill="#f5a623">★</text>
+            <text x="60" y="270" font-size="18" fill="#f5a623">★</text>
+          </svg>
+          <div class="burbuja b1">🎓 Selectividad</div>
+          <div class="burbuja b2"><span class="estrellas">★★★★★</span> 143 reseñas</div>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <div class="cifras revelar">
+          <div class="cifra"><strong>4,9 ★</strong><span>Nota en Google</span></div>
+          <div class="cifra"><strong>143</strong><span>Reseñas de familias</span></div>
+          <div class="cifra"><strong>1 a 1</strong><span>Seguimiento de cada alumno</span></div>
+          <div class="cifra"><strong>PAU</strong><span>Preparación de selectividad</span></div>
         </div>
       </div>
     </section>
@@ -212,67 +331,127 @@
       <div class="wrap">
         <p class="eyebrow">Qué hacemos</p>
         <h2>Clases pensadas para cada alumno</h2>
-        <p class="intro">Grupos reducidos y seguimiento cercano, en contacto con las familias.</p>
-        <!-- REVISAR con Carolina: niveles y asignaturas exactas -->
+        <p class="intro">Seguimiento cercano y en contacto con las familias, para que se note en las notas y en la actitud.</p>
+        <!-- REVISAR con la directora: niveles y asignaturas exactas -->
         <div class="grid cuatro">
-          <article class="card">
+          <article class="card revelar">
             <div class="icono" aria-hidden="true">📚</div>
             <h3>Refuerzo escolar</h3>
-            <p>Apoyo en las asignaturas que más cuestan, técnicas de estudio y organización de deberes.</p>
+            <p>Apoyo en las asignaturas que más cuestan, técnicas de estudio y organización de deberes y exámenes.</p>
           </article>
-          <article class="card">
+          <article class="card revelar">
             <div class="icono" aria-hidden="true">🎓</div>
-            <h3>Preparación de selectividad</h3>
-            <p>Repaso por materias, práctica con exámenes y plan de estudio para llegar con seguridad a la PAU.</p>
+            <h3>Selectividad</h3>
+            <p>Repaso por materias, práctica con exámenes reales y un plan para llegar a la PAU con seguridad.</p>
           </article>
-          <article class="card">
+          <article class="card revelar">
             <div class="icono" aria-hidden="true">🤝</div>
             <h3>Necesidades especiales</h3>
             <p>Acompañamiento adaptado a alumnos con necesidades específicas de apoyo educativo, con paciencia y cariño.</p>
           </article>
-          <article class="card">
+          <article class="card revelar">
             <div class="icono" aria-hidden="true">👩‍🏫</div>
             <h3>Atención personalizada</h3>
-            <p>Carolina y su equipo conocen a cada alumno y adaptan el ritmo y el método a lo que necesita.</p>
+            <p>Conocemos a cada alumno y adaptamos el ritmo y el método a lo que de verdad necesita.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CÓMO EMPEZAR -->
+    <section>
+      <div class="wrap">
+        <p class="eyebrow">Empezar es fácil</p>
+        <h2>En tres pasos</h2>
+        <p class="intro">Sin compromiso: primero nos conocemos y vemos juntos qué necesita.</p>
+        <div class="grid tres pasos">
+          <article class="card paso revelar">
+            <h3>Escríbenos</h3>
+            <p>Cuéntanos por WhatsApp el curso y las asignaturas. Te respondemos enseguida.</p>
+          </article>
+          <article class="card paso revelar">
+            <h3>Ven a conocernos</h3>
+            <p>Hablamos contigo y con el alumno para entender cómo va y qué le cuesta.</p>
+          </article>
+          <article class="card paso revelar">
+            <h3>Plan a su medida</h3>
+            <p>Empezamos con un plan adaptado y te mantenemos informado de cómo avanza.</p>
           </article>
         </div>
       </div>
     </section>
 
     <!-- OPINIONES -->
-    <section id="opiniones">
+    <section class="blanco" id="opiniones">
       <div class="wrap">
         <p class="eyebrow">Opiniones</p>
-        <h2>4,9 ★ con 143 reseñas en Google</h2>
-        <p class="intro">Esto es lo que más repiten las familias en sus valoraciones.</p>
+        <h2>Lo que dicen las familias</h2>
+        <div class="nota-google revelar">
+          <div class="num">4,9</div>
+          <div>
+            <div class="estrellas" aria-label="5 estrellas">★★★★★</div>
+            <small>143 reseñas en Google</small>
+          </div>
+        </div>
         <!--
           SUSTITUIR por 3 reseñas reales copiadas de Google Maps
           (texto literal + nombre de pila e inicial, p. ej. "Ana R.").
-          Formato sugerido:
-          <article class="card resena">
-            <span class="estrellas">★★★★★</span>
-            <p>«Texto literal de la reseña»</p>
-            <strong>Nombre I.</strong>
-          </article>
         -->
         <div class="grid tres">
-          <article class="card resena">
+          <article class="card resena revelar">
             <span class="estrellas" aria-hidden="true">★★★★★</span>
             <h3>Trato cercano y personalizado</h3>
-            <p>Las familias destacan que cada alumno recibe una atención individual y un seguimiento constante.</p>
+            <p>Las familias destacan que cada alumno recibe atención individual y un seguimiento constante.</p>
           </article>
-          <article class="card resena">
+          <article class="card resena revelar">
             <span class="estrellas" aria-hidden="true">★★★★★</span>
             <h3>Selectividad bien preparada</h3>
             <p>Muchos padres valoran cómo sus hijos llegaron a la selectividad organizados y con confianza.</p>
           </article>
-          <article class="card resena">
+          <article class="card resena revelar">
             <span class="estrellas" aria-hidden="true">★★★★★</span>
             <h3>Apoyo a necesidades especiales</h3>
             <p>Se menciona a menudo la sensibilidad y la paciencia con alumnos que necesitan un apoyo diferente.</p>
           </article>
         </div>
-        <a class="google-link" href="https://www.google.com/maps/search/?api=1&query=Pinoacademia+Grupo+Parque+Miraflores+5+41008+Sevilla" target="_blank" rel="noopener">Leer todas las reseñas en Google →</a>
+        <p><a class="btn btn-sec" style="margin-top:24px" href="https://www.google.com/maps/search/?api=1&query=Pinoacademia%2C%20Grupo%20Parque%20Miraflores%205%2C%2041008%20Sevilla">Leer las reseñas en Google</a></p>
+      </div>
+    </section>
+
+    <!-- FORMULARIO WHATSAPP -->
+    <section id="contacto">
+      <div class="wrap">
+        <div class="card revelar">
+          <p class="eyebrow">Pide información en 10 segundos</p>
+          <h2>Cuéntanos qué necesita</h2>
+          <p class="intro" style="margin-bottom:20px">Rellena esto y se abrirá WhatsApp con el mensaje ya escrito. Solo tienes que darle a enviar.</p>
+          <form class="form-wa js-form">
+            <div class="ancho">
+              <label>Curso</label>
+              <div class="opciones" role="radiogroup" aria-label="Curso">
+                <label><input type="radio" name="curso" value="Primaria" checked><span>Primaria</span></label>
+                <label><input type="radio" name="curso" value="ESO"><span>ESO</span></label>
+                <label><input type="radio" name="curso" value="Bachillerato"><span>Bachillerato</span></label>
+                <label><input type="radio" name="curso" value="Selectividad"><span>Selectividad</span></label>
+                <label><input type="radio" name="curso" value="Otro"><span>Otro</span></label>
+              </div>
+            </div>
+            <div>
+              <label for="asig">Asignaturas</label>
+              <input id="asig" name="asig" placeholder="Ej.: Matemáticas e Inglés">
+            </div>
+            <div>
+              <label for="nombre">Tu nombre</label>
+              <input id="nombre" name="nombre" placeholder="Ej.: María" autocomplete="given-name">
+            </div>
+            <div class="ancho">
+              <button class="btn btn-wa" type="submit" style="width:100%">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91A9.86 9.86 0 0 0 12.04 2Zm5.8 14.03c-.24.68-1.42 1.3-1.95 1.35-.5.05-.97.23-3.27-.68-2.77-1.09-4.52-3.92-4.66-4.1-.13-.18-1.11-1.48-1.11-2.82 0-1.34.7-2 .95-2.27.25-.27.54-.34.72-.34l.52.01c.17 0 .39-.06.61.47.24.56.79 1.92.86 2.06.07.14.11.3.02.48-.09.18-.14.3-.27.46l-.41.48c-.14.13-.28.28-.12.55.16.27.71 1.17 1.52 1.89 1.05.93 1.93 1.22 2.2 1.36.27.13.43.11.59-.07.16-.18.68-.8.86-1.07.18-.27.36-.23.61-.14.25.09 1.59.75 1.86.89.27.13.45.2.52.32.07.11.07.66-.17 1.33Z"/></svg>
+                Enviar por WhatsApp
+              </button>
+            </div>
+          </form>
+        </div>
       </div>
     </section>
 
@@ -280,9 +459,9 @@
     <section class="blanco" id="horario">
       <div class="wrap">
         <p class="eyebrow">Horario y ubicación</p>
-        <h2 id="donde">Cuándo y dónde encontrarnos</h2>
+        <h2>Cuándo y dónde encontrarnos</h2>
         <div class="horario-mapa">
-          <div class="card">
+          <div class="card revelar">
             <div class="estado js-estado" aria-live="polite">Horario de tardes</div>
             <!-- REVISAR: confirmar viernes y fin de semana -->
             <table class="tabla">
@@ -302,23 +481,55 @@
               41008 Sevilla<br>
               <a href="tel:+34646157802">646 15 78 02</a>
             </address>
-            <p style="margin:16px 0 0"><a class="btn btn-sec" href="https://www.google.com/maps/dir/?api=1&destination=Grupo+Parque+Miraflores+5+41008+Sevilla" target="_blank" rel="noopener">Cómo llegar</a></p>
+            <div class="acciones-mapa">
+              <a class="btn btn-azul js-llegar" href="https://www.google.com/maps/dir/?api=1&destination=Pinoacademia%2C%20Grupo%20Parque%20Miraflores%205%2C%2041008%20Sevilla">📍 Cómo llegar</a>
+              <a class="btn btn-sec" href="tel:+34646157802">📞 Llamar</a>
+            </div>
           </div>
-          <div class="mapa">
+          <div class="mapa revelar">
             <iframe title="Mapa de Pinoacademia" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-              src="https://www.google.com/maps?q=Grupo+Parque+Miraflores+5,+41008+Sevilla&z=16&output=embed"></iframe>
+              src="https://maps.google.com/maps?q=Pinoacademia%2C%20Grupo%20Parque%20Miraflores%205%2C%2041008%20Sevilla&z=16&output=embed"></iframe>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- PREGUNTAS FRECUENTES -->
+    <section id="preguntas">
+      <div class="wrap">
+        <p class="eyebrow">Dudas</p>
+        <h2>Preguntas frecuentes</h2>
+        <p class="intro">Si tienes otra pregunta, escríbenos por WhatsApp y te respondemos.</p>
+        <details class="revelar">
+          <summary>¿Preparáis la selectividad?</summary>
+          <p>Sí. Trabajamos las materias de la PAU con práctica de exámenes y un plan de estudio para llegar con seguridad.</p>
+        </details>
+        <details class="revelar">
+          <summary>¿Atendéis a alumnos con necesidades especiales?</summary>
+          <p>Sí. Adaptamos el ritmo y el método a cada alumno, con paciencia y en contacto con la familia.</p>
+        </details>
+        <details class="revelar">
+          <summary>¿Qué horario tenéis?</summary>
+          <p>De lunes a jueves, de 16:30 a 20:30.</p>
+        </details>
+        <details class="revelar">
+          <summary>¿Dónde estáis?</summary>
+          <p>En Grupo Parque Miraflores 5, portal 2, 41008 Sevilla.</p>
+        </details>
+        <details class="revelar">
+          <summary>¿Cuánto cuesta?</summary>
+          <p>Depende del curso y de las horas. Escríbenos por WhatsApp y te informamos sin compromiso.</p>
+        </details>
       </div>
     </section>
 
     <!-- CTA -->
     <section>
       <div class="wrap">
-        <div class="cta">
+        <div class="cta revelar">
           <h2>¿Hablamos sobre tu hijo o hija?</h2>
-          <p>Cuéntanos curso, asignaturas y qué necesita. Te respondemos por WhatsApp y te explicamos cómo trabajamos.</p>
-          <a class="btn btn-wa js-wa" href="#">Escribir por WhatsApp</a>
+          <p>Cuéntanos qué necesita y te explicamos cómo podemos ayudarle. Sin compromiso.</p>
+          <a class="btn btn-wa js-wa" href="https://wa.me/34646157802">Escribir por WhatsApp</a>
         </div>
       </div>
     </section>
@@ -331,7 +542,7 @@
     </div>
   </footer>
 
-  <a class="wa-fijo js-wa" href="#" aria-label="Pedir información por WhatsApp">
+  <a class="wa-fijo js-wa" href="https://wa.me/34646157802" aria-label="Pedir información por WhatsApp">
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91A9.86 9.86 0 0 0 12.04 2Zm5.8 14.03c-.24.68-1.42 1.3-1.95 1.35-.5.05-.97.23-3.27-.68-2.77-1.09-4.52-3.92-4.66-4.1-.13-.18-1.11-1.48-1.11-2.82 0-1.34.7-2 .95-2.27.25-.27.54-.34.72-.34l.52.01c.17 0 .39-.06.61.47.24.56.79 1.92.86 2.06.07.14.11.3.02.48-.09.18-.14.3-.27.46l-.41.48c-.14.13-.28.28-.12.55.16.27.71 1.17 1.52 1.89 1.05.93 1.93 1.22 2.2 1.36.27.13.43.11.59-.07.16-.18.68-.8.86-1.07.18-.27.36-.23.61-.14.25.09 1.59.75 1.86.89.27.13.45.2.52.32.07.11.07.66-.17 1.33Z"/></svg>
     Pedir información por WhatsApp
   </a>
@@ -339,15 +550,31 @@
   <script>
     // ---- Configuración (cambiar aquí para cada negocio) ----
     var WHATSAPP = "34646157802";
+    var NEGOCIO = "Pinoacademia";
     var MENSAJE = "Hola, me gustaría recibir información sobre las clases de Pinoacademia.";
     var HORARIO = { 1: [16.5, 20.5], 2: [16.5, 20.5], 3: [16.5, 20.5], 4: [16.5, 20.5] }; // día: [apertura, cierre]
 
-    var url = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(MENSAJE);
-    document.querySelectorAll(".js-wa").forEach(function (a) {
-      a.href = url; a.target = "_blank"; a.rel = "noopener";
+    function abrirWhatsApp(texto) {
+      return "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(texto);
+    }
+
+    document.querySelectorAll(".js-wa").forEach(function (a) { a.href = abrirWhatsApp(MENSAJE); });
+
+    // Formulario -> WhatsApp con mensaje ya escrito
+    document.querySelector(".js-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var f = e.target;
+      var curso = (f.querySelector('input[name="curso"]:checked') || {}).value || "";
+      var asig = f.asig.value.trim();
+      var nombre = f.nombre.value.trim();
+      var texto = "Hola, " + (nombre ? "soy " + nombre + ". " : "") +
+        "Me gustaría información sobre las clases de " + NEGOCIO + " para " +
+        (curso === "Otro" ? "mi hijo/a" : curso) +
+        (asig ? " (" + asig + ")" : "") + ". ¡Gracias!";
+      window.location.href = abrirWhatsApp(texto);
     });
 
-    // Hora actual en Sevilla para "Abierto ahora / Cerrado"
+    // Horario: "Abierto ahora / Cerrado" con la hora de Sevilla
     try {
       var partes = new Intl.DateTimeFormat("en-GB", {
         timeZone: "Europe/Madrid", weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23"
@@ -358,13 +585,28 @@
       var fila = document.querySelector('tr[data-dia="' + dia + '"]');
       if (fila) fila.classList.add("hoy");
       var franja = HORARIO[dia];
+      var abierto = franja && hora >= franja[0] && hora < franja[1];
       var estado = document.querySelector(".js-estado");
-      if (franja && hora >= franja[0] && hora < franja[1]) {
-        estado.textContent = "Abierto ahora"; estado.classList.add("abierto");
-      } else {
-        estado.textContent = "Cerrado ahora · escríbenos por WhatsApp"; estado.classList.add("cerrado");
+      estado.textContent = abierto ? "● Abierto ahora" : "● Cerrado ahora · escríbenos por WhatsApp";
+      estado.classList.add(abierto ? "abierto" : "cerrado");
+      if (abierto) {
+        document.querySelector(".js-chip-estado").classList.add("abierto");
+        document.querySelector(".js-chip-texto").textContent = "Abierto ahora";
       }
     } catch (e) {}
+
+    // Animación al hacer scroll
+    var els = document.querySelectorAll(".revelar");
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entradas) {
+        entradas.forEach(function (en) {
+          if (en.isIntersecting) { en.target.classList.add("visible"); io.unobserve(en.target); }
+        });
+      }, { threshold: 0.12 });
+      els.forEach(function (el) { io.observe(el); });
+    } else {
+      els.forEach(function (el) { el.classList.add("visible"); });
+    }
 
     document.querySelector(".js-year").textContent = new Date().getFullYear();
   </script>
