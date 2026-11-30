@@ -76,12 +76,13 @@
     }
 
     /* Portada */
-    .hero { padding: 40px 0 48px; position: relative; }
+    .hero { padding: 40px 0 48px; position: relative; overflow: hidden; }
     .hero::before {
       content: ""; position: absolute; right: -140px; top: -100px; width: 380px; height: 380px;
-      border-radius: 50%; background: var(--amarillo); opacity: .35; z-index: -1;
+      border-radius: 50%; background: var(--amarillo); opacity: .35; z-index: 0; pointer-events: none;
     }
     .hero-grid { display: grid; gap: 28px; align-items: center; }
+    .hero > .wrap { position: relative; z-index: 1; }
     .chips { display: flex; flex-wrap: wrap; gap: 8px; }
     .chip {
       display: inline-flex; align-items: center; gap: 8px; background: var(--blanco);
@@ -164,7 +165,8 @@
     }
     .form-wa input:focus, .form-wa select:focus { outline: none; border-color: var(--azul); }
     .opciones { display: flex; flex-wrap: wrap; gap: 8px; }
-    .opciones input { position: absolute; opacity: 0; pointer-events: none; }
+    .opciones label { position: relative; display: inline-block; margin: 0; }
+    .opciones input { position: absolute; left: 0; top: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; margin: 0; }
     .opciones span {
       display: inline-block; padding: 9px 14px; border-radius: 999px; border: 2px solid var(--borde); font-weight: 700; cursor: pointer; background: var(--blanco);
     }
@@ -568,7 +570,7 @@
       var asig = f.asig.value.trim();
       var nombre = f.nombre.value.trim();
       var texto = "Hola, " + (nombre ? "soy " + nombre + ". " : "") +
-        "Me gustaría información sobre las clases de " + NEGOCIO + " para " +
+        (nombre ? "Me" : "me") + " gustaría información sobre las clases de " + NEGOCIO + " para " +
         (curso === "Otro" ? "mi hijo/a" : curso) +
         (asig ? " (" + asig + ")" : "") + ". ¡Gracias!";
       window.location.href = abrirWhatsApp(texto);
