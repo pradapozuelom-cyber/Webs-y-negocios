@@ -1,0 +1,20 @@
+{
+  "id": "timeline_sueno",
+  "etiqueta": ["CIENCIA", [0, 200, 170]],
+  "escenas": [
+    {"tipo": "gancho", "lineas": ["ESTO LE PASA A TU", "CUERPO", "SI NO DUERMES"], "destacada": 1, "sub": "el día 11 es increíble",
+     "voz": "Esto es lo que le pasa a tu cuerpo si dejas de dormir. Mira hasta el final, porque lo del día once es increíble."},
+    {"tipo": "fase", "horas": 18, "bateria": 0.7, "oscuridad": 0.1, "titulo": "Despistes", "puntos": ["Te cuesta concentrarte", "Reaccionas más lento"],
+     "voz": "A las dieciocho horas sin dormir, ya te cuesta concentrarte, y reaccionas más lento de lo normal."},
+    {"tipo": "fase", "horas": 24, "bateria": 0.45, "oscuridad": 0.3, "titulo": "Como si hubieras bebido", "puntos": ["Igual que con alcohol en sangre", "Peor memoria y peor humor"],
+     "voz": "A las veinticuatro horas, según un estudio famoso, tu cerebro funciona tan mal como si hubieras bebido alcohol. Y empeoran la memoria y el humor."},
+    {"tipo": "fase", "horas": 36, "bateria": 0.25, "oscuridad": 0.5, "titulo": "Microsueños", "puntos": ["Te duermes unos segundos sin darte cuenta", "Peligrosísimo si conduces"],
+     "voz": "A las treinta y seis horas llegan los microsueños: tu cerebro se apaga unos segundos sin que te des cuenta. Si estás conduciendo, es peligrosísimo."},
+    {"tipo": "fase", "horas": 72, "bateria": 0.08, "oscuridad": 0.85, "glitch": 1, "etiqueta_contador": "DÍAS", "titulo": "Alucinaciones", "puntos": ["Ves y oyes cosas que no existen", "Te cuesta hasta hablar"],
+     "voz": "Al tercer día puedes empezar a tener alucinaciones: ver y oír cosas que no están ahí. Y te cuesta incluso hablar con normalidad."},
+    {"tipo": "record", "oscuridad": 1,
+     "voz": "¿Y el récord? Lo tiene Randy Gardner, un chico de diecisiete años que en mil novecientos sesenta y cuatro aguantó once días sin dormir. Hoy el libro Guinness ya no acepta este récord, por lo peligroso que es."},
+    {"tipo": "cta", "lineas": ["¿CUÁNTO HAS", "AGUANTADO TÚ?"], "consejo": "Duerme de 7 a 9 horas",
+     "voz": "¿Cuánto es lo máximo que has aguantado tú sin dormir? Cuéntamelo en comentarios. Y ya sabes: duerme de siete a nueve horas. Sígueme para más."}
+  ]
+}
