@@ -1,0 +1,20 @@
+{
+  "id": "gta6_npc",
+  "tema": "gta",
+  "voz": "es-ES-AlvaroNeural",
+  "velocidad": "+13%",
+  "segmentos": [
+    {"tipo": "gancho", "grande": "!", "titulo": "Este NPC sabe que está en un videojuego",
+     "voz": "En GTA 6 hay un personaje que parece saber que vive dentro de un videojuego. Y la comunidad lo vigila cada día."},
+    {"grande": "1", "titulo": "Vive en Belville", "titulo_color": "acento",
+     "voz": "Uno: según los jugadores, vive en Belville, al norte de Vice City, y ha llenado su casa de pistas y notas."},
+    {"grande": "2", "titulo": "Su teoría", "titulo_color": "acento",
+     "voz": "Dos: su teoría es que en todo el mapa solo hay dos personas libres de verdad. Y los fans creen que habla de Jason y Lucía, los protagonistas."},
+    {"grande": "3", "titulo": "Lo visitan a diario", "titulo_color": "acento",
+     "voz": "Tres: desde que se descubrió, la comunidad va a su casa cada día para ver si dice o cambia algo nuevo."},
+    {"grande": "?", "titulo": "¿Hay más secretos?", "titulo_color": "acento",
+     "voz": "¿Es un simple guiño de Rockstar, o una pista de algo más grande? Nadie lo sabe todavía."},
+    {"tipo": "cta", "grande": "+", "titulo": "¿Tú qué crees?",
+     "voz": "¿Tú qué crees que esconde? Cuéntamelo en comentarios, y sígueme para más de GTA 6."}
+  ]
+}
