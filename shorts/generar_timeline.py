@@ -70,8 +70,16 @@ def esc_gancho(frame, p, e, ctx):
     d = ImageDraw.Draw(frame, "RGBA")
     parpadeo = 1 - max(0, math.sin(ctx["t"] * 3)) ** 30
     cierre = 1 - 0.85 * eo(cl((p - 0.4) / 0.5))
-    for s in (-1, 1):
-        ojo(d, W / 2 + s * 200, 560, parpadeo * cierre)
+    if e.get("gota"):
+        k = 1 - 0.7 * eo(cl((p - 0.3) / 0.6))
+        r = 150 * k
+        cx, cy = W / 2, 600
+        d.polygon([(cx, cy - r * 1.9), (cx - r * 0.9, cy - r * 0.2), (cx + r * 0.9, cy - r * 0.2)], fill=(80, 180, 255))
+        d.ellipse([cx - r, cy - r * 0.9, cx + r, cy + r * 1.1], fill=(80, 180, 255))
+        d.ellipse([cx - r * 0.5, cy - r * 0.5, cx - r * 0.15, cy - r * 0.05], fill=(220, 240, 255))
+    else:
+        for s in (-1, 1):
+            ojo(d, W / 2 + s * 200, 560, parpadeo * cierre)
     for i, ln in enumerate(e["lineas"]):
         k = eb(cl((p - i * 0.07) / 0.18))
         grande = i == e.get("destacada", 1)
@@ -94,8 +102,8 @@ def esc_fase(frame, p, e, ctx):
     k = eo(cl(p / 0.35))
     h = prev + (cur - prev) * k
     etiqueta = e.get("etiqueta_contador")
-    num = f"{h / 24:.0f}" if etiqueta == "DÍAS" else f"{h:.0f}"
-    texto(d, (W / 2, 300), etiqueta or "HORAS SIN DORMIR", 52, (255, 255, 255, 200), fuente=XBOLD, stroke=4)
+    num = f"{h / 24:.0f}" if (etiqueta and "DÍAS" in etiqueta) else f"{h:.0f}"
+    texto(d, (W / 2, 300), etiqueta or e.get("_def_contador", "HORAS SIN DORMIR"), 52, (255, 255, 255, 200), fuente=XBOLD, stroke=4)
     pulso = 1 + 0.04 * math.sin(ctx["t"] * 6) * osc
     texto(d, (W / 2, 470), num, int(260 * pulso), AMARILLO if osc < 0.6 else ROJO, stroke=14)
     nivel_prev, nivel = e["_prev_bat"], e["bateria"]
@@ -124,16 +132,18 @@ def esc_fase(frame, p, e, ctx):
 def esc_record(frame, p, e, ctx):
     frame.alpha_composite(degradado((30, 5, 15), (80, 10, 30)))
     d = ImageDraw.Draw(frame, "RGBA")
+    r = e.get("rec", {"num": 264, "unidad": "HORAS", "sub": "11 días sin dormir", "quien": "Randy Gardner · 17 años · 1964",
+                      "nota": "Guinness ya no acepta este récord", "nota2": "por lo peligroso que es"})
     texto(d, (W / 2, 320), "EL RÉCORD", 90, BLANCO, stroke=8)
     k = eo(cl(p / 0.4))
-    texto(d, (W / 2, 540), f"{int(264 * k)} HORAS", 140, ROJO, stroke=12)
-    texto(d, (W / 2, 690), "11 días sin dormir", 70, BLANCO, fuente=XBOLD, stroke=6)
+    texto(d, (W / 2, 540), f"{int(r['num'] * k)} {r['unidad']}", 140, ROJO, stroke=12)
+    texto(d, (W / 2, 690), r["sub"], 70, BLANCO, fuente=XBOLD, stroke=6)
     if p > 0.35:
         kk = eb(cl((p - 0.35) / 0.2))
-        pildora(d, W / 2, 860, "Randy Gardner · 17 años · 1964", int(50 * max(kk, .05)), BLANCO, (30, 5, 15))
+        pildora(d, W / 2, 860, r["quien"], int(50 * max(kk, .05)), BLANCO, (30, 5, 15))
     if p > 0.6:
-        pildora(d, W / 2, 1000, "Guinness ya no acepta este récord", 46, AMARILLO, (30, 5, 15))
-        texto(d, (W / 2, 1120), "por lo peligroso que es", 46, BLANCO, fuente=XBOLD, stroke=5)
+        pildora(d, W / 2, 1000, r["nota"], 46, AMARILLO, (30, 5, 15))
+        texto(d, (W / 2, 1120), r["nota2"], 46, BLANCO, fuente=XBOLD, stroke=5)
 
 
 def esc_cta(frame, p, e, ctx):

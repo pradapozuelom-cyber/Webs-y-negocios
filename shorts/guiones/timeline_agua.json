@@ -1,0 +1,19 @@
+{
+  "id": "timeline_agua",
+  "etiqueta": ["CIENCIA", [0, 200, 170]],
+  "escenas": [
+    {"tipo": "gancho", "gota": true, "lineas": ["ESTO LE PASA A TU", "CUERPO", "SIN BEBER AGUA"], "destacada": 1, "sub": "el récord es una locura",
+     "voz": "Esto es lo que le pasa a tu cuerpo si dejas de beber agua. Y quédate al final, porque el récord es una locura."},
+    {"tipo": "fase", "horas": 24, "bateria": 0.6, "oscuridad": 0.15, "etiqueta_contador": "HORAS SIN AGUA", "titulo": "Sed y dolor de cabeza", "puntos": ["Boca seca y orina oscura", "Cansancio y dolor de cabeza"],
+     "voz": "Al primer día, tienes la boca seca, la orina se vuelve oscura, y aparecen el cansancio y el dolor de cabeza."},
+    {"tipo": "fase", "horas": 48, "bateria": 0.3, "oscuridad": 0.45, "etiqueta_contador": "HORAS SIN AGUA", "titulo": "Modo ahorro", "puntos": ["Mareos al levantarte", "Tus riñones casi dejan de orinar"],
+     "voz": "Al segundo día, tu cuerpo entra en modo ahorro: te mareas al levantarte, y los riñones casi dejan de producir orina para no perder agua."},
+    {"tipo": "fase", "horas": 72, "bateria": 0.08, "oscuridad": 0.85, "glitch": 0.6, "etiqueta_contador": "DÍAS SIN AGUA", "titulo": "Peligro grave", "puntos": ["Confusión y corazón acelerado", "Hacia los 3 días: riesgo de muerte"],
+     "voz": "Hacia el tercer día llega el peligro grave: confusión, el corazón acelerado, y riesgo real para tu vida. Por eso se dice que una persona aguanta unos tres días sin agua, aunque depende mucho del calor."},
+    {"tipo": "record", "oscuridad": 1,
+     "rec": {"num": 18, "unidad": "DÍAS", "sub": "sin comer ni beber", "quien": "Andreas Mihavecz · Austria · 1979", "nota": "Lo olvidaron en una celda", "nota2": "según el Libro Guinness"},
+     "voz": "¿Y el récord? Según el Libro Guinness, en mil novecientos setenta y nueve un joven austriaco, Andreas Mihavecz, se quedó dieciocho días encerrado en una celda porque la policía se olvidó de él. Sobrevivió, según contó, lamiendo la humedad de las paredes."},
+    {"tipo": "cta", "lineas": ["¿CUÁNTA AGUA", "BEBES AL DÍA?"], "consejo": "Unos 2 litros, más si hace calor",
+     "voz": "¿Y tú, cuánta agua bebes al día? Cuéntamelo en comentarios. Y recuerda: unos dos litros, y más si hace calor. Sígueme para más."}
+  ]
+}
