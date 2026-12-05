@@ -31,7 +31,7 @@ NEGRO = (15, 15, 20)
 OCRE = (175, 70, 35)
 
 ESCENAS = [
-    {"tipo": "despertar", "voz": "Este es Palito. Una mañana se despierta, mira el móvil… y pone: sin cobertura. Año: cincuenta mil antes de Cristo."},
+    {"tipo": "despertar", "voz": "Palito se despierta, mira el móvil… y pone esto: año cincuenta mil antes de Cristo. Sin cobertura, y sin wifi. ¿Y ahora qué?"},
     {"tipo": "dinos", "voz": "Y no, aquí no hay dinosaurios: se extinguieron sesenta y seis millones de años antes. Lo que sí hay… son mamuts."},
     {"tipo": "fuego", "voz": "Llega la noche, y hace un frío que pela. ¿Cómo hacían fuego sin mechero? Golpeando una piedra, la pirita, contra otra, el sílex. Saltan chispas sobre hierba seca… y fuego."},
     {"tipo": "caza", "voz": "Para comer, cazar un mamut tú solo era un suicidio. Por eso cazaban en grupo, con lanzas, y lo aprovechaban todo: carne, piel y huesos."},
@@ -254,8 +254,11 @@ def mamut(d, x, y, s, t, mira=-1, ph=0.0, rugido=0.0, mono=None, cara="normal"):
         pts.append((px, py))
     d.line(pts, fill=piel, width=int(46 * s), joint="curve")
     if mono is None:
-        d.arc([hx + 10 * s * mira - 90 * s, hy + 10 * s, hx + 10 * s * mira + 90 * s, hy + 150 * s],
-              (200 if mira < 0 else -20), (300 if mira < 0 else 80), fill=(245, 240, 220), width=int(16 * s))
+        col = (245, 240, 220)
+        tusk = [(hx + (20 + 60 * f) * s * mira, hy + (40 + 110 * math.sin(f * 2.2)) * s) for f in [k / 8 for k in range(9)]]
+        tusk += [(hx + (80 + 50 * f) * s * mira, hy + (40 + 110 * math.sin(2.2) - 90 * f) * s) for f in [k / 6 for k in range(1, 7)]]
+        d.line(tusk, fill=(60, 50, 40), width=int(24 * s), joint="curve")
+        d.line(tusk, fill=col, width=int(16 * s), joint="curve")
         ex = hx + 35 * s * mira
         d.ellipse([ex - 11 * s, hy - 35 * s, ex + 11 * s, hy - 13 * s], fill=NEGRO)
         if cara == "susto":
@@ -370,22 +373,14 @@ def esc_despertar(frame, p, e, ctx):
     t = ctx["t"]
     frame.alpha_composite(FONDOS["dia"])
     d = ImageDraw.Draw(frame, "RGBA")
-    if p < 0.3:
-        ang = -90 * (1 - eo(cl((p - 0.18) / 0.12)))
-        stick_rotado(frame, 180, SUELO - 20, ang, cara="feliz" if p > 0.2 else "listo", t=t, sombrero="pelo")
-        if p < 0.2:
-            for i in range(3):
-                f = (t * 0.7 + i / 3) % 1
-                texto(d, (520 + f * 120, 1300 - f * 220 - i * 10), "Z", int(40 + 40 * f), BLANCO, stroke=5)
-    else:
-        arriba = eo(cl((p - 0.3) / 0.08))
-        pose = dict(lean=0, piernas=[(8, 0), (-8, 0)], brazos=[(18 + 110 * arriba, 18 + 150 * arriba), (-18, -18)])
-        cara = "susto" if p > 0.62 else "feliz"
-        pts = stick(d, 230, SUELO, 1.0, pose, cara=cara, t=t, sombrero="pelo")
-        movil(d, pts["mano0"][0], pts["mano0"][1] - 20, 1.0)
-        tarjeta_movil(frame, eb(cl((p - 0.38) / 0.12)), p > 0.62)
-    if p < 0.3:
-        pildora(d, W / 2, 360, "ESTE ES PALITO", int(64 * max(eb(cl(p / 0.12)), .05)), AMARILLO, NEGRO)
+    pose = dict(lean=0, piernas=[(8, 0), (-8, 0)], brazos=[(128, 168), (-18, -18)])
+    cara = "susto" if p > 0.12 else "listo"
+    pts = stick(d, 230, SUELO, 1.0, pose, cara=cara, t=t, sombrero="pelo")
+    movil(d, pts["mano0"][0], pts["mano0"][1] - 20, 1.0)
+    tarjeta_movil(frame, eb(cl(p / 0.06)), True)
+    if p > 0.55:
+        k = eb(cl((p - 0.55) / 0.1))
+        texto(d, (720, 1330), "¿Y AHORA QUÉ?", int(70 * max(k, .05)), AMARILLO, stroke=9)
 
 
 def esc_dinos(frame, p, e, ctx):
@@ -635,8 +630,7 @@ def main():
     pasos = np.sin(2 * np.pi * 55 * tt) * np.exp(-tt * 15) * 0.9
     for s in segs[1:]:
         poner(gs.whoosh(), s["ini"] - 0.15, 0.6)
-    poner(gs.pop(), at("despertar", 0.38), 1.0)
-    poner(sello_snd, at("despertar", 0.62), 1.2)
+    poner(sello_snd, at("despertar", 0.12), 1.2)
     poner(sello_snd, at("dinos", 0.1), 1.2)
     for i in range(5):
         poner(pasos, at("dinos", 0.58 + i * 0.07), 1.0)
@@ -673,7 +667,7 @@ def main():
         ctx["t"] = tt_
         frame = Image.new("RGBA", (W, H), (0, 0, 0, 255))
         ESC[s["tipo"]](frame, p, s, ctx)
-        shake = (s["tipo"] == "caza" and 0.18 < p < 0.3) or (s["tipo"] == "despertar" and 0.62 < p < 0.66)
+        shake = (s["tipo"] == "caza" and 0.18 < p < 0.3) or (s["tipo"] == "despertar" and 0.12 < p < 0.16)
         if shake:
             dx = int(math.sin(tt_ * 90) * 18)
             frame = frame.transform(frame.size, Image.AFFINE, (1, 0, dx, 0, 1, 0))
