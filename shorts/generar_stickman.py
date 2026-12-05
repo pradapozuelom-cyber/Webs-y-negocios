@@ -30,14 +30,6 @@ KM = 1.3
 NEGRO = (15, 15, 20)
 OCRE = (175, 70, 35)
 
-ESCENAS = [
-    {"tipo": "despertar", "voz": "Palito se despierta, mira el móvil… y pone esto: año cincuenta mil antes de Cristo. Sin cobertura, y sin wifi. ¿Y ahora qué?"},
-    {"tipo": "dinos", "voz": "Y no, aquí no hay dinosaurios: se extinguieron sesenta y seis millones de años antes. Lo que sí hay… son mamuts."},
-    {"tipo": "fuego", "voz": "Llega la noche, y hace un frío que pela. ¿Cómo hacían fuego sin mechero? Golpeando una piedra, la pirita, contra otra, el sílex. Saltan chispas sobre hierba seca… y fuego."},
-    {"tipo": "caza", "voz": "Para comer, cazar un mamut tú solo era un suicidio. Por eso cazaban en grupo, con lanzas, y lo aprovechaban todo: carne, piel y huesos."},
-    {"tipo": "cueva", "voz": "Por las noches se refugiaban en cuevas, y pintaban animales en las paredes. Algunas de esas pinturas tienen más de cuarenta mil años, y varias están en España."},
-    {"tipo": "final", "voz": "Así que Palito también dejó su dibujo. Cincuenta mil años después, unos arqueólogos lo encontraron… y siguen sin entenderlo. ¿Quieres la parte dos? Comenta parte dos, y sígueme."},
-]
 
 
 # ------------------------------------------------------------------ fondos (precalculados)
@@ -365,135 +357,6 @@ def sello(frame, txt, k, y=420, col=(220, 30, 40), size=96):
     frame.alpha_composite(img, (int(W / 2 - img.width / 2), int(y - img.height / 2)))
 
 
-# ------------------------------------------------------------------ escenas
-FONDOS = {}
-
-
-def esc_despertar(frame, p, e, ctx):
-    t = ctx["t"]
-    frame.alpha_composite(FONDOS["dia"])
-    d = ImageDraw.Draw(frame, "RGBA")
-    pose = dict(lean=0, piernas=[(8, 0), (-8, 0)], brazos=[(128, 168), (-18, -18)])
-    cara = "susto" if p > 0.12 else "listo"
-    pts = stick(d, 230, SUELO, 1.0, pose, cara=cara, t=t, sombrero="pelo")
-    movil(d, pts["mano0"][0], pts["mano0"][1] - 20, 1.0)
-    tarjeta_movil(frame, eb(cl(p / 0.06)), True)
-    if p > 0.55:
-        k = eb(cl((p - 0.55) / 0.1))
-        texto(d, (720, 1330), "¿Y AHORA QUÉ?", int(70 * max(k, .05)), AMARILLO, stroke=9)
-
-
-def esc_dinos(frame, p, e, ctx):
-    t = ctx["t"]
-    frame.alpha_composite(FONDOS["dia"])
-    d = ImageDraw.Draw(frame, "RGBA")
-    if p < 0.55:
-        dino(d, 640, 1080 + math.sin(t * 3) * 3, 0.55)
-        kx = eb(cl((p - 0.1) / 0.1))
-        if kx > 0:
-            w = 120 * kx
-            for sgn in (-1, 1):
-                d.line([(700 - w, 1000 - w * sgn), (700 + w, 1000 + w * sgn)], fill=(220, 20, 30), width=26)
-        sello(frame, "NO HAY DINOSAURIOS", cl((p - 0.1) / 0.12), y=400, size=72)
-        if p > 0.25:
-            k = eb(cl((p - 0.25) / 0.12))
-            pildora(d, W / 2, 560, "se extinguieron 66 millones de años antes", int(36 * max(k, .05)), NEGRO, AMARILLO)
-        pose = dict(lean=5, piernas=[(8, 0), (-8, 0)], brazos=[(120, 125), (-18, -18)])
-        stick(d, 220, SUELO, 1.0, pose, cara="feliz" if p < 0.12 else "listo", t=t, sombrero="pelo")
-    else:
-        k = eo(cl((p - 0.55) / 0.35))
-        mx = W + 400 - 560 * k
-        walking = k < 0.99
-        stick(d, 200, SUELO, 1.0, dict(lean=-8, piernas=[(8, 0), (-8, 0)], brazos=[(150, 170), (140, 160)]),
-              cara="susto", t=t, sombrero="pelo")
-        mamut(d, mx, SUELO + 10, 1.0, t, mira=-1, ph=t * 6 if walking else 0)
-        if p > 0.72:
-            texto(d, (W / 2, 420), "¡MAMUTS!", int(150 * max(eb(cl((p - 0.72) / 0.12)), .05)), AMARILLO, stroke=12)
-
-
-def esc_fuego(frame, p, e, ctx):
-    t = ctx["t"]
-    frame.alpha_composite(FONDOS["noche"])
-    fk = eo(cl((p - 0.74) / 0.12))
-    if fk > 0:
-        frame.alpha_composite(Image.new("RGBA", (W, H), (255, 120, 30, int(45 * fk))))
-        brillo(frame, 760, 1500, fk)
-    d = ImageDraw.Draw(frame, "RGBA")
-    for i in range(14):
-        x = 760 + (i % 7) * 25 - 70
-        d.line([(x, 1545), (x + (i % 3 - 1) * 20, 1510)], fill=(220, 190, 90), width=5)
-    fuego(d, 760, 1545, fk, t)
-    if p < 0.35:
-        jx = math.sin(t * 60) * 6
-        stick(d, 330 + jx, SUELO, 1.0, dict(lean=6, piernas=[(6, 10), (-6, 10)], brazos=[(40, -80), (35, -85)]),
-              cara="frio", t=t, sombrero="pelo")
-        for i in range(2):
-            f = (t * 0.8 + i / 2) % 1
-            d.ellipse([450 + f * 60, 1000 - f * 80, 490 + f * 90, 1030 - f * 80], fill=(255, 255, 255, int(150 * (1 - f))))
-        if p > 0.15:
-            k = eb(cl((p - 0.15) / 0.12))
-            texto(d, (W / 2, 400), "¿FUEGO SIN", int(100 * max(k, .05)), BLANCO, stroke=9)
-            texto(d, (W / 2, 510), "MECHERO?", int(120 * max(k, .05)), AMARILLO, stroke=10)
-    else:
-        golpe = math.sin(t * 14)
-        pose = dict(lean=12, piernas=[(30, 70), (-10, 40)], brazos=[(70, 100 + 25 * golpe), (60, 80 - 25 * golpe)])
-        cara = "feliz" if fk > 0.3 else "listo"
-        pts = stick(d, 330, SUELO, 1.0, pose, cara=cara, t=t, sombrero="pelo")
-        a, b = pts["mano0"], pts["mano1"]
-        d.polygon([(a[0] - 22, a[1] - 10), (a[0] + 6, a[1] - 26), (a[0] + 26, a[1] + 4), (a[0] - 4, a[1] + 22)], fill=(225, 185, 60), outline=NEGRO)
-        d.polygon([(b[0] - 24, b[1]), (b[0], b[1] - 24), (b[0] + 22, b[1] + 6), (b[0] - 6, b[1] + 22)], fill=(150, 150, 160), outline=NEGRO)
-        if p < 0.8 and abs(golpe) > 0.85:
-            rnd = random.Random(int(t * 30))
-            mx, my = (a[0] + b[0]) / 2, (a[1] + b[1]) / 2
-            for _ in range(14):
-                ang = rnd.uniform(-0.2, 1.7)
-                l = rnd.uniform(40, 160)
-                d.line([(mx, my), (mx + math.cos(ang) * l, my + math.sin(ang) * l)], fill=(255, 230, 90), width=4)
-        if 0.35 < p < 0.74:
-            k = eb(cl((p - 0.38) / 0.1))
-            pildora(d, 300, 400, "PIRITA", int(56 * max(k, .05)), (225, 185, 60), NEGRO)
-            k2 = eb(cl((p - 0.5) / 0.1))
-            if k2 > 0:
-                texto(d, (W / 2, 400), "+", int(80 * k2) + 1, BLANCO, stroke=6)
-                pildora(d, 780, 400, "SÍLEX", int(56 * max(k2, .05)), (170, 170, 180), NEGRO)
-        if fk > 0:
-            texto(d, (W / 2, 450), "¡FUEGO!", int(150 * max(eb(cl((p - 0.8) / 0.1)), .05)), (255, 150, 40), stroke=12)
-
-
-def esc_caza(frame, p, e, ctx):
-    t = ctx["t"]
-    frame.alpha_composite(FONDOS["dia"])
-    d = ImageDraw.Draw(frame, "RGBA")
-    rug = eo(cl((p - 0.18) / 0.06)) * (1 - cl((p - 0.38) / 0.06))
-    grupo = p > 0.45
-    mamut(d, 800, SUELO + 10, 1.0, t, mira=-1, rugido=rug, cara="susto" if grupo else "normal")
-    if p < 0.3:
-        x = 100 + 160 * eo(cl(p / 0.2))
-        pts = stick(d, x, SUELO, 1.0, pose_andar(t * 8) if p < 0.2 else dict(lean=0, piernas=[(15, 0), (-15, 0)], brazos=[(80, 90), (-18, -18)]),
-                    cara="listo" if p < 0.2 else "susto", t=t, sombrero="pelo")
-        lanza(d, pts["mano0"], -0.15)
-        if rug > 0.5:
-            texto(d, (W / 2, 420), "¡SUICIDIO!", 130, (230, 40, 40), stroke=11)
-    elif p < 0.45:
-        k = cl((p - 0.3) / 0.15)
-        stick(d, 260 - 560 * k, SUELO, 1.0, pose_andar(t * 16, correr=True), cara="susto", t=t, mira=-1, sombrero="pelo")
-    else:
-        k = eo(cl((p - 0.45) / 0.2))
-        filas = [(0.0, 0.75, SUELO - 70), (0.2, 0.95, SUELO + 10)]
-        for fi, (desf, s, yb) in enumerate(filas):
-            for j in range(2):
-                x = -300 + (110 + j * 190 + fi * 90) * k + 300 * k
-                pts = stick(d, x, yb, s, pose_andar(t * 8 + j + fi) if k < 0.99 else dict(lean=10, piernas=[(25, 0), (-15, 0)], brazos=[(70, 60), (-10, -10)]),
-                            cara="listo", t=t, sem=j + fi * 3, sombrero="pelo" if (j + fi) % 2 == 0 else None)
-                lanza(d, pts["mano0"], -0.35 + 0.05 * math.sin(t * 5 + j))
-        cartel_k = eb(cl((p - 0.45) / 0.12))
-        texto(d, (W / 2, 400), "EN GRUPO", int(130 * max(cartel_k, .05)), AMARILLO, stroke=11)
-        for i, (txt, col) in enumerate([("CARNE", (220, 70, 70)), ("PIEL", (170, 120, 70)), ("HUESOS", (235, 235, 225))]):
-            ki = eb(cl((p - 0.75 - i * 0.06) / 0.08))
-            if ki > 0:
-                pildora(d, 210 + i * 330, 560, txt, int(52 * max(ki, .05)), col, NEGRO)
-
-
 def pinturas(d, p_mamut, p_manos, extra=1.0):
     if p_mamut > 0:
         col = (*OCRE, int(230 * p_mamut))
@@ -507,78 +370,440 @@ def pinturas(d, p_mamut, p_manos, extra=1.0):
             d.ellipse([150 + i * 28, 1110, 168 + i * 28, 1128], fill=(*OCRE, int(200 * extra)))
 
 
-def esc_cueva(frame, p, e, ctx):
-    t = ctx["t"]
-    frame.alpha_composite(FONDOS["cueva"])
-    d = ImageDraw.Draw(frame, "RGBA")
-    pinturas(d, eo(cl((p - 0.15) / 0.25)), cl((p - 0.05) / 0.3), cl((p - 0.35) / 0.1))
-    fl = 0.85 + 0.15 * math.sin(t * 11)
-    brillo(frame, 880, 1500, fl)
-    d = ImageDraw.Draw(frame, "RGBA")
-    fuego(d, 880, 1545, 0.9, t)
-    pint = math.sin(t * 7)
-    pts = stick(d, 330, SUELO, 1.0, dict(lean=-4, piernas=[(8, 0), (-8, 0)], brazos=[(150 + 10 * pint, 165 + 15 * pint), (-18, -18)]),
-                cara="feliz", t=t, sombrero="pelo")
-    if p > 0.5:
-        sello(frame, "+40.000 AÑOS", cl((p - 0.5) / 0.12), y=400, col=OCRE, size=100)
-    if p > 0.78:
-        k = eb(cl((p - 0.78) / 0.1))
-        pildora(d, W / 2, 1290, "¡y varias están en ESPAÑA!", int(54 * max(k, .05)), (200, 20, 40), AMARILLO)
+
+# ------------------------------------------------------------------ escenas
+FONDOS = {}
+
+ESCENAS = [
+    {"tipo": "gancho", "voz": "Palito se despierta hace cincuenta mil años. Misión: sobrevivir una noche. Si falla… no vuelve a casa."},
+    {"tipo": "frio", "voz": "Pero el sol se esconde, y la temperatura cae en picado. Sin fuego, Palito no llega a mañana."},
+    {"tipo": "fuego", "voz": "Coge dos piedras, pirita y sílex, y las golpea. Nada. Otra vez. Nada. Última oportunidad… ¡Fuego!"},
+    {"tipo": "hambre", "voz": "Pero ahora le ruge la tripa. Y la única comida que hay cerca… pesa seis toneladas."},
+    {"tipo": "ataque", "voz": "Palito le tira una lanza… y rebota. Mala idea. Los de verdad cazaban en grupo. ¡Corre, Palito!"},
+    {"tipo": "persecucion", "voz": "Un mamut corre más rápido que una persona. Lo tiene encima… ¡Una cueva! ¡Salta!"},
+    {"tipo": "cueva", "voz": "Dentro, el mamut no cabe. ¡Salvado! Enciende una antorcha, y en la pared aparecen pinturas, como las de las cuevas de España. Pero de repente… algo respira en la oscuridad. ¿Parte dos? Sígueme."},
+]
 
 
-def esc_final(frame, p, e, ctx):
-    t = ctx["t"]
-    frame.alpha_composite(FONDOS["cueva"])
-    d = ImageDraw.Draw(frame, "RGBA")
-    if p < 0.3:
-        pinturas(d, 1, 1, 1)
-        k = cl(p / 0.25)
-        img = Image.new("RGBA", (300, 300), (0, 0, 0, 0))
-        movil(ImageDraw.Draw(img, "RGBA"), 150, 150, 1.0, pintado=True)
-        img = img.crop((0, 0, 300, max(1, int(300 * k))))
-        frame.alpha_composite(img, (740, 600))
-        brillo(frame, 880, 1500, 0.9)
-        d = ImageDraw.Draw(frame, "RGBA")
-        fuego(d, 880, 1545, 0.9, t)
-        pint = math.sin(t * 9)
-        stick(d, 560, SUELO, 1.0, dict(lean=-4, piernas=[(8, 0), (-8, 0)], brazos=[(155 + 12 * pint, 170 + 15 * pint), (-18, -18)]),
-              cara="listo", t=t, sombrero="pelo")
+def _norm(w):
+    import unicodedata
+    w = "".join(c for c in unicodedata.normalize("NFD", w.lower()) if unicodedata.category(c) != "Mn")
+    return "".join(c for c in w if c.isalnum())
+
+
+def tpal(e, palabra, n=0, defecto=0.5):
+    """Fracción p (0-1) de la escena en la que empieza la n-ésima aparición de `palabra`."""
+    obj = _norm(palabra)
+    hits = [a for a, b, w in e["pal"] if _norm(w) == obj]
+    if len(hits) <= n:
+        return defecto
+    return (hits[n] - e["ini"]) / (e["fin"] - e["ini"])
+
+
+_VIG = {}
+
+
+def vineta(col, k):
+    if k <= 0:
+        return None
+    if col not in _VIG:
+        yy, xx = np.mgrid[0:H, 0:W]
+        dd = np.sqrt(((xx - W / 2) / (W / 2)) ** 2 + ((yy - H / 2) / (H / 2)) ** 2)
+        a = (np.clip((dd - 0.75) / 0.6, 0, 1) ** 1.6 * 200).astype(np.uint8)
+        img = Image.new("RGBA", (W, H), (*col, 0))
+        img.putalpha(Image.fromarray(a, "L"))
+        _VIG[col] = img
+    v = _VIG[col]
+    if k < 0.99:
+        v = v.copy()
+        v.putalpha(v.getchannel("A").point(lambda x: int(x * k)))
+    return v
+
+
+def nieve(d, t, k, n=70):
+    if k <= 0:
         return
-    frame.alpha_composite(Image.new("RGBA", (W, H), (0, 0, 0, 150)))
-    d = ImageDraw.Draw(frame, "RGBA")
-    pinturas(d, 0.6, 0.6, 0.6)
-    movil(d, 890, 750, 1.0, pintado=True)
-    beam = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    ImageDraw.Draw(beam).polygon([(420, 1000), (760, 580), (1030, 700)], fill=(255, 250, 200, 70))
-    frame.alpha_composite(beam)
-    d = ImageDraw.Draw(frame, "RGBA")
-    pts = stick(d, 240, SUELO, 1.0, dict(lean=-6, piernas=[(8, 0), (-8, 0)], brazos=[(130, 130), (60, -60)]),
-                cara="confuso", t=t, sombrero="explorador", gafas=True)
-    m = pts["mano0"]
-    d.rounded_rectangle([m[0] - 15, m[1] - 30, m[0] + 15, m[1] + 30], 6, fill=(60, 60, 70), outline=NEGRO, width=3)
-    for i in range(3):
-        f = (t * 0.8 + i / 3) % 1
-        texto(d, (120 + i * 80, 860 - f * 120), "?", int(60 + 30 * f), AMARILLO, stroke=6)
-    if p < 0.4:
-        flash = 1 - cl((p - 0.3) / 0.1)
-        frame.alpha_composite(Image.new("RGBA", (W, H), (255, 255, 255, int(255 * flash))))
-    d = ImageDraw.Draw(frame, "RGBA")
-    k = eb(cl((p - 0.32) / 0.1))
-    texto(d, (W / 2, 330), "50.000 AÑOS", int(100 * max(k, .05)), AMARILLO, stroke=9)
-    texto(d, (W / 2, 440), "DESPUÉS…", int(90 * max(k, .05)), BLANCO, stroke=8)
-    if p > 0.62:
-        k2 = eb(cl((p - 0.62) / 0.12))
+    rnd = random.Random(11)
+    for i in range(int(n * k)):
+        x0, vel, r = rnd.uniform(0, W), rnd.uniform(120, 260), rnd.choice([3, 4, 5, 6])
+        y = (rnd.uniform(0, H) + t * vel) % H
+        x = x0 + math.sin(t * 1.5 + i) * 25
+        d.ellipse([x - r, y - r, x + r, y + r], fill=(255, 255, 255, 220))
+
+
+def hud(ui, calor, comida, k, t):
+    if k <= 0:
+        return
+    d = ImageDraw.Draw(ui, "RGBA")
+    y0 = 215
+    for i, (nombre, v, col) in enumerate([("CALOR", calor, (255, 120, 40)), ("COMIDA", comida, (110, 210, 80))]):
+        y = y0 + i * 62
+        x0 = 60 - (1 - k) * 600
+        d.rounded_rectangle([x0, y, x0 + 470, y + 48], 24, fill=(10, 10, 20, 200), outline=BLANCO, width=3)
+        d.text((x0 + 20, y + 24), nombre, font=F(BLACK, 28), fill=BLANCO, anchor="lm")
+        bx = x0 + 165
+        d.rounded_rectangle([bx, y + 12, bx + 285, y + 36], 12, fill=(60, 60, 70))
+        c = col
+        if v < 0.3 and math.sin(t * 14) > 0:
+            c = (255, 40, 40)
+        if v > 0.02:
+            d.rounded_rectangle([bx, y + 12, bx + 285 * v, y + 36], 12, fill=c)
+
+
+def camara(img, z, fx, fy, sx=0.0, sy=0.0):
+    if z <= 1.001 and not sx and not sy:
+        return img
+    z = max(z, 1.04 if (sx or sy) else z)
+    w, h = W / z, H / z
+    x0 = min(max(fx - w / 2 + sx, 0), W - w)
+    y0 = min(max(fy - h / 2 + sy, 0), H - h)
+    return img.resize((W, H), Image.BILINEAR, box=(x0, y0, x0 + w, y0 + h))
+
+
+def lineas_vel(d, t, k, dirx=1):
+    rnd = random.Random(int(t * 12))
+    for _ in range(int(18 * k)):
+        y = rnd.uniform(250, 1600)
+        x = rnd.uniform(-200, W)
+        l = rnd.uniform(150, 400)
+        d.line([(x, y), (x + l * dirx, y)], fill=(255, 255, 255, 120), width=rnd.choice([3, 4, 6]))
+
+
+def chispas(d, x, y, n, sem, alcance=150):
+    rnd = random.Random(sem)
+    for _ in range(n):
+        ang = rnd.uniform(-math.pi, 0.4)
+        l = rnd.uniform(30, alcance)
+        d.line([(x, y), (x + math.cos(ang) * l, y + math.sin(ang) * l)], fill=(255, 230, 90), width=4)
+
+
+def piedras(d, a, b):
+    d.polygon([(a[0] - 22, a[1] - 10), (a[0] + 6, a[1] - 26), (a[0] + 26, a[1] + 4), (a[0] - 4, a[1] + 22)], fill=(225, 185, 60), outline=NEGRO)
+    d.polygon([(b[0] - 24, b[1]), (b[0], b[1] - 24), (b[0] + 22, b[1] + 6), (b[0] - 6, b[1] + 22)], fill=(150, 150, 160), outline=NEGRO)
+
+
+def esc_gancho(fr, ui, p, e, ctx):
+    t = ctx["t"]
+    fr.alpha_composite(FONDOS["dia"])
+    d = ImageDraw.Draw(fr, "RGBA")
+    pose = dict(lean=0, piernas=[(8, 0), (-8, 0)], brazos=[(128, 168), (-18, -18)])
+    pts = stick(d, 260, SUELO, 1.0, pose, cara="susto" if p > 0.06 else "listo", t=t, sombrero="pelo")
+    movil(d, pts["mano0"][0], pts["mano0"][1] - 20, 1.0)
+    m = tpal(e, "mision", defecto=0.42)
+    kc = eb(cl(p / 0.05)) * (1 - eo(cl((p - m + 0.04) / 0.06)))
+    tarjeta_movil(ui, kc, True)
+    du = ImageDraw.Draw(ui, "RGBA")
+    if p > m:
+        k = eb(cl((p - m) / 0.1))
+        texto(du, (W / 2, 470), "MISIÓN:", int(80 * max(k, .05)), BLANCO, stroke=8)
+        sello(ui, "SOBREVIVIR 1 NOCHE", cl((p - m - 0.05) / 0.1), y=600, size=80)
+    hk = eo(cl((p - m - 0.12) / 0.1))
+    ctx["hud"] = (1.0, 0.7, hk)
+    v = tpal(e, "falla", defecto=0.75)
+    if p > v:
+        ctx["vig"] = ((200, 0, 20), 0.6 + 0.3 * math.sin(t * 8))
+        k = eb(cl((p - v) / 0.1))
+        texto(du, (W / 2, 1300), "¿Y SI FALLA…?", int(80 * max(k, .05)), (255, 70, 70), stroke=8)
+    ctx["cam"] = (1 + 0.35 * eo(cl((p - m) / 0.4)), pts["cabeza"][0] + 150, pts["cabeza"][1] + 420)
+
+
+def esc_frio(fr, ui, p, e, ctx):
+    t = ctx["t"]
+    k = eo(cl(p / 0.45))
+    fr.alpha_composite(Image.blend(FONDOS["dia"], FONDOS["noche"], k))
+    d = ImageDraw.Draw(fr, "RGBA")
+    temb = k * 7
+    stick(d, 330 + math.sin(t * 60) * temb, SUELO, 1.0, dict(lean=6, piernas=[(6, 10), (-6, 10)], brazos=[(40, -80), (35, -85)]),
+          cara="frio" if k > 0.4 else "susto", t=t, sombrero="pelo")
+    if k > 0.4:
+        for i in range(2):
+            f = (t * 0.8 + i / 2) % 1
+            d.ellipse([460 + f * 60, 1000 - f * 80, 500 + f * 90, 1030 - f * 80], fill=(255, 255, 255, int(150 * (1 - f))))
+    nieve(d, t, cl((p - 0.2) / 0.3))
+    du = ImageDraw.Draw(ui, "RGBA")
+    temp = 12 - 22 * eo(cl((p - 0.1) / 0.6))
+    col = (255, 200, 80) if temp > 0 else (120, 200, 255)
+    texto(du, (W / 2, 470), f"{temp:.0f} °C".replace("-", "−"), int(150 if temp < 0 else 120), col, stroke=12)
+    calor = 1 - 0.85 * eo(cl((p - 0.15) / 0.6))
+    ctx["hud"] = (calor, 0.7, 1)
+    if calor < 0.35:
+        ctx["vig"] = ((40, 120, 255), 0.7)
+    ctx["cam"] = (1 + 0.4 * eo(cl((p - 0.35) / 0.65)), 380, 1150)
+
+
+def esc_fuego(fr, ui, p, e, ctx):
+    t = ctx["t"]
+    fr.alpha_composite(FONDOS["noche"])
+    golpes = [tpal(e, "golpea", defecto=0.25) + 0.04, tpal(e, "otra", defecto=0.45) + 0.02, tpal(e, "ultima", defecto=0.7) + 0.08]
+    nadas = [tpal(e, "nada", 0, 0.32), tpal(e, "nada", 1, 0.55)]
+    pf = tpal(e, "fuego", defecto=0.88)
+    fk = eo(cl((p - pf) / 0.08))
+    if fk > 0:
+        fr.alpha_composite(Image.new("RGBA", (W, H), (255, 120, 30, int(50 * fk))))
+        brillo(fr, 640, 1500, fk)
+    d = ImageDraw.Draw(fr, "RGBA")
+    for i in range(14):
+        x = 640 + (i % 7) * 25 - 70
+        d.line([(x, 1545), (x + (i % 3 - 1) * 20, 1510)], fill=(220, 190, 90), width=5)
+    fuego(d, 640, 1545, fk, t)
+    nieve(d, t, 1 - fk * 0.7, 50)
+    eventos = golpes + [pf]
+    dist = min(abs(p - g) for g in eventos)
+    sep = min(1, dist * 14)
+    pose = dict(lean=14, piernas=[(30, 70), (-10, 40)], brazos=[(70, 75 + 50 * sep), (60, 105 - 50 * sep)])
+    pts = stick(d, 330, SUELO, 1.0, pose, cara="feliz" if fk > 0.3 else ("susto" if p > golpes[2] - 0.08 else "listo"), t=t, sombrero="pelo")
+    a, b = pts["mano0"], pts["mano1"]
+    piedras(d, a, b)
+    mx, my = (a[0] + b[0]) / 2, (a[1] + b[1]) / 2
+    for g in golpes:
+        if 0 <= p - g < 0.04:
+            chispas(d, mx, my, 6, int(g * 1000))
+    if 0 <= p - pf < 0.08:
+        chispas(d, mx, my, 30, 7, 300)
+    du = ImageDraw.Draw(ui, "RGBA")
+    if p < golpes[0]:
+        pildora(du, 300, 470, "PIRITA", 56, (225, 185, 60), NEGRO)
+        texto(du, (W / 2, 470), "+", 80, BLANCO, stroke=6)
+        pildora(du, 780, 470, "SÍLEX", 56, (170, 170, 180), NEGRO)
+    for n in nadas:
+        if 0 <= p - n < 0.1:
+            k = eb(cl((p - n) / 0.04))
+            texto(du, (W / 2 + math.sin(t * 50) * 8, 520), "NADA", int(150 * max(k, .05)), (255, 60, 60), stroke=12)
+    u = tpal(e, "ultima", defecto=0.68)
+    if u <= p < pf:
+        ctx["vig"] = ((0, 0, 0), 0.9)
+        texto(du, (W / 2, 520), "ÚLTIMA OPORTUNIDAD", 76, AMARILLO, stroke=8)
+    if fk > 0:
+        texto(du, (W / 2, 520), "¡FUEGO!", int(170 * max(eb(cl((p - pf) / 0.06)), .05)), (255, 150, 40), stroke=13)
+        if p - pf < 0.05:
+            ui.alpha_composite(Image.new("RGBA", (W, H), (255, 255, 255, int(200 * (1 - (p - pf) / 0.05)))))
+    calor = 0.15 + 0.85 * fk
+    ctx["hud"] = (calor, 0.7, 1)
+    if p < pf:
+        z = 1.6 + (0.4 * cl((p - u) / (pf - u)) if p > u else 0)
+        ctx["cam"] = (z, mx, my + 80)
+    else:
+        z = 1.6 - 0.6 * eo(cl((p - pf) / 0.1))
+        ctx["cam"] = (z, mx, my + 80)
+
+
+def esc_hambre(fr, ui, p, e, ctx):
+    t = ctx["t"]
+    fr.alpha_composite(FONDOS["noche"])
+    fr.alpha_composite(Image.new("RGBA", (W, H), (255, 120, 30, 40)))
+    brillo(fr, 470, 1500, 0.9)
+    d = ImageDraw.Draw(fr, "RGBA")
+    fuego(d, 470, 1545, 0.8, t)
+    pc = tpal(e, "comida", defecto=0.45)
+    pt = tpal(e, "toneladas", defecto=0.85)
+    mamut(d, 860, SUELO + 10, 1.0, t, mira=-1, ph=0)
+    rug = 0.1 < p < 0.4
+    jx = math.sin(t * 40) * 5 if rug else 0
+    stick(d, 220 + jx, SUELO, 1.0, dict(lean=12, piernas=[(8, 0), (-8, 0)], brazos=[(40, -40), (30, -50)]),
+          cara="listo" if p > pt else ("susto" if rug else "frio"), t=t, sombrero="pelo")
+    du = ImageDraw.Draw(ui, "RGBA")
+    if rug:
+        texto(du, (260 + math.sin(t * 30) * 10, 900), "GRRRR", 80, AMARILLO, stroke=7)
+    comida = 0.7 - 0.6 * eo(cl((p - 0.05) / 0.35))
+    ctx["hud"] = (1.0, comida, 1)
+    if p > pt - 0.02:
+        sello(ui, "6 TONELADAS", cl((p - pt + 0.02) / 0.08), y=520, size=100)
+    if p < pc:
+        ctx["cam"] = (1.7, 260, 1150)
+    else:
+        z = 1.7 - 0.7 * eo(cl((p - pc) / 0.2))
+        ctx["cam"] = (z, 260 + 300 * eo(cl((p - pc) / 0.2)), 1150)
+
+
+def esc_ataque(fr, ui, p, e, ctx):
+    t = ctx["t"]
+    fr.alpha_composite(FONDOS["noche"])
+    d = ImageDraw.Draw(fr, "RGBA")
+    ptira = tpal(e, "lanza", defecto=0.15)
+    preb = tpal(e, "rebota", defecto=0.3)
+    pmal = tpal(e, "mala", defecto=0.4)
+    pgr = tpal(e, "grupo", defecto=0.65)
+    pco = tpal(e, "corre", defecto=0.85)
+    rug = eo(cl((p - pmal) / 0.06))
+    mamut(d, 800, SUELO + 10, 1.0, t, mira=-1, rugido=rug, cara="normal")
+    if p < pco:
+        lanzado = p > ptira
+        brazo = (-60, -40) if not lanzado else (100, 95)
+        cara = "listo" if p < preb else "susto"
+        pts = stick(d, 230, SUELO, 1.0, dict(lean=8, piernas=[(20, 0), (-15, 0)], brazos=[brazo, (30, 20)]), cara=cara, t=t, sombrero="pelo")
+        if not lanzado:
+            lanza(d, pts["mano0"], -0.3)
+        else:
+            k = cl((p - ptira) / max(0.02, preb - ptira))
+            x0, y0 = pts["mano0"]
+            x1, y1 = 600, 1050
+            if k < 1:
+                x = x0 + (x1 - x0) * k
+                y = y0 + (y1 - y0) * k - math.sin(k * math.pi) * 150
+                lanza(d, (x, y), -0.2 + 0.4 * k, l=200)
+            else:
+                kb = cl((p - preb) / 0.12)
+                x = x1 - 250 * kb
+                y = y1 - math.sin(kb * math.pi) * 200 + 400 * kb * kb
+                lanza(d, (x, min(y, SUELO - 10)), math.pi + 0.3 + kb * 6, l=200)
+    else:
+        k = cl((p - pco) / 0.12)
+        stick(d, 230 - 450 * k, SUELO, 1.0, pose_andar(t * 16, correr=True), cara="susto", t=t, mira=-1, sombrero="pelo")
+    du = ImageDraw.Draw(ui, "RGBA")
+    if preb <= p < preb + 0.1:
+        texto(du, (600, 900), "¡CLINC!", 90, BLANCO, stroke=8)
+    if pmal <= p < pgr:
+        texto(du, (W / 2, 520), "MALA IDEA", int(130 * max(eb(cl((p - pmal) / 0.06)), .05)), (255, 60, 60), stroke=11)
+    if pgr <= p < pco:
+        k = eb(cl((p - pgr) / 0.08))
+        pildora(du, W / 2, 500, "los de verdad cazaban EN GRUPO", int(48 * max(k, .05)), AMARILLO, NEGRO)
+    if p >= pco:
+        texto(du, (W / 2, 520), "¡CORRE!", int(190 * max(eb(cl((p - pco) / 0.06)), .05)), (255, 60, 60), stroke=14)
+        ctx["vig"] = ((200, 0, 20), 0.8)
+    ctx["hud"] = (1.0, 0.1, 1)
+    if pmal <= p < pgr:
+        ctx["cam"] = (1.6, 620, 1100, math.sin(t * 70) * 14, math.cos(t * 60) * 10)
+    else:
+        ctx["cam"] = (1.0, W / 2, H / 2)
+
+
+def esc_persecucion(fr, ui, p, e, ctx):
+    t = ctx["t"]
+    off = int((t * 1600) % W)
+    fr.alpha_composite(FONDOS["noche"], (off, 0))
+    fr.alpha_composite(FONDOS["noche"], (off - W, 0))
+    d = ImageDraw.Draw(fr, "RGBA")
+    lineas_vel(d, t, 1.0)
+    pcv = tpal(e, "cueva", defecto=0.65)
+    psa = tpal(e, "salta", defecto=0.85)
+    gana = eo(cl(p / pcv))
+    mx = 1050 - 260 * gana
+    if p > pcv - 0.1:
+        k = eo(cl((p - pcv + 0.1) / 0.15))
+        cxv = -500 + 620 * k
+        d.ellipse([cxv - 300, 900, cxv + 300, 1700], fill=(70, 55, 50))
+        d.ellipse([cxv - 170, 1100, cxv + 170, 1620], fill=(5, 5, 8))
+    ks = cl((p - psa) / 0.12)
+    if ks < 1:
+        px = 430 - 330 * ks
+        py = SUELO - math.sin(ks * math.pi) * 300
+        stick(d, px, py, 1.0, pose_andar(t * 18, correr=True), cara="susto", t=t, mira=-1, sombrero="pelo")
+        rnd = random.Random(int(t * 15))
+        for _ in range(5):
+            x = px + rnd.uniform(30, 160)
+            r = rnd.uniform(15, 40)
+            d.ellipse([x - r, SUELO - r, x + r, SUELO + r * 0.4], fill=(160, 140, 120, 120))
+    mamut(d, mx, SUELO + 10, 1.0, t, mira=-1, ph=t * 14, rugido=0.6)
+    du = ImageDraw.Draw(ui, "RGBA")
+    dist = max(1, round(10 - 9 * gana))
+    pildora(du, W / 2, 500, f"DISTANCIA: {dist} m", 64, (200, 20, 30), BLANCO)
+    if p > pcv:
+        texto(du, (W / 2, 650), "¡UNA CUEVA!", int(110 * max(eb(cl((p - pcv) / 0.08)), .05)), AMARILLO, stroke=10)
+    ctx["hud"] = (1.0, 0.1, 1)
+    ctx["vig"] = ((200, 0, 20), 0.55 + 0.4 * abs(math.sin(t * 7)))
+    ctx["cam"] = (1.08, W / 2, 1150, math.sin(t * 50) * 10, math.cos(t * 43) * 10)
+
+
+def esc_cueva(fr, ui, p, e, ctx):
+    t = ctx["t"]
+    fr.alpha_composite(FONDOS["cueva"])
+    d = ImageDraw.Draw(fr, "RGBA")
+    pan = tpal(e, "antorcha", defecto=0.25)
+    ppi = tpal(e, "pinturas", defecto=0.38)
+    pre = tpal(e, "repente", defecto=0.65)
+    ppa = tpal(e, "parte", defecto=0.88)
+    pinturas(d, eo(cl((p - ppi) / 0.12)), cl((p - ppi) / 0.15), cl((p - ppi - 0.1) / 0.05))
+    d.rounded_rectangle([860, 980, 1140, 1560], 140, fill=(25, 35, 80))
+    tr = []
+    for k in range(9):
+        f = k / 8
+        tr.append((1000 - f * 200, 1180 + math.sin(t * 9 + f * 4) * 80 * f))
+    d.line(tr, fill=(125, 78, 50), width=46, joint="curve")
+    d.ellipse([930, 1060, 1100, 1220], fill=(125, 78, 50))
+    d.ellipse([960, 1110, 985, 1135], fill=NEGRO)
+    asustado = p >= pre
+    alumbra = p >= pan
+    pose = dict(lean=20, piernas=[(15, 0), (-15, 0)], brazos=[(40, 10), (30, 0)]) if not alumbra else \
+        dict(lean=0, piernas=[(8, 0), (-8, 0)], brazos=[(120, 150), (-18, -18)])
+    pts = stick(d, 560, SUELO, 1.0, pose, cara="susto" if asustado else "feliz", t=t, sombrero="pelo", mira=-1 if asustado else 1)
+    if alumbra:
+        h = pts["mano0"]
+        d.line([h, (h[0], h[1] - 90)], fill=(100, 60, 30), width=14)
+        fuego(d, h[0], h[1] - 85, 0.45 + 0.05 * math.sin(t * 20), t)
+    oscuro = 165 if not alumbra else (110 if not asustado else 150 + int(40 * abs(math.sin(t * 13))))
+    fr.alpha_composite(Image.new("RGBA", (W, H), (0, 0, 0, oscuro)))
+    if alumbra:
+        h = pts["mano0"]
+        brillo(fr, h[0], h[1] - 120, 0.6 if not asustado else 0.4 + 0.2 * abs(math.sin(t * 13)))
+    if asustado:
+        d2 = ImageDraw.Draw(fr, "RGBA")
+        ke = eo(cl((p - pre - 0.03) / 0.1))
+        parp = 1 - max(0, math.sin(t * 1.7)) ** 30
+        for ex in (190, 300):
+            d2.ellipse([ex - 38, 930 - 22 * parp * ke, ex + 38, 930 + 22 * parp * ke], fill=(255, 220, 40, int(255 * ke)))
+            d2.ellipse([ex - 8, 930 - 18 * parp * ke, ex + 8, 930 + 18 * parp * ke], fill=(20, 10, 0, int(255 * ke)))
+    du = ImageDraw.Draw(ui, "RGBA")
+    if p < pan:
+        texto(du, (W / 2, 520), "¡SALVADO!", int(150 * max(eb(cl(p / 0.08)), .05)), (110, 230, 120), stroke=12)
+    elif p < pre and p > ppi:
+        pildora(du, W / 2, 500, "como las de las cuevas de ESPAÑA", int(46 * max(eb(cl((p - ppi) / 0.08)), .05)), (200, 20, 40), AMARILLO)
+    if asustado:
+        ctx["vig"] = ((0, 0, 0), 1.0)
+        texto(du, (W / 2, 520), "¿QUÉ HAY EN", 90, BLANCO, stroke=9)
+        texto(du, (W / 2, 630), "LA CUEVA?", 120, (255, 200, 40), stroke=11)
+    if p > ppa:
+        k2 = eb(cl((p - ppa) / 0.1))
         img = Image.new("RGBA", (W, 240), (0, 0, 0, 0))
         di = ImageDraw.Draw(img)
         di.rounded_rectangle([150, 20, W - 150, 220], 50, fill=(230, 30, 50, 240), outline=BLANCO, width=6)
-        di.text((W / 2, 85), "¿QUIERES LA PARTE 2?", font=F(BLACK, 54), fill=BLANCO, anchor="mm")
-        di.text((W / 2, 160), "comenta «PARTE 2»", font=F(XBOLD, 46), fill=AMARILLO, anchor="mm")
+        di.text((W / 2, 85), "PARTE 2 MUY PRONTO", font=F(BLACK, 54), fill=BLANCO, anchor="mm")
+        di.text((W / 2, 160), "sígueme para no perdértela", font=F(XBOLD, 42), fill=AMARILLO, anchor="mm")
         img = img.rotate(-3 * k2, resample=3).resize((W, max(1, int(240 * max(k2, .05)))))
-        frame.alpha_composite(img, (0, 1240))
+        ui.alpha_composite(img, (0, 1300))
+    ctx["hud"] = (1.0, 0.1, 1 - cl((p - pre) / 0.1))
+    if asustado:
+        ctx["cam"] = (1 + 0.7 * eo(cl((p - pre) / 0.3)), 250, 1000)
+    else:
+        ctx["cam"] = (1.0, W / 2, H / 2)
 
 
-ESC = {"despertar": esc_despertar, "dinos": esc_dinos, "fuego": esc_fuego, "caza": esc_caza,
-       "cueva": esc_cueva, "final": esc_final}
+ESC = {"gancho": esc_gancho, "frio": esc_frio, "fuego": esc_fuego, "hambre": esc_hambre,
+       "ataque": esc_ataque, "persecucion": esc_persecucion, "cueva": esc_cueva}
+
+INTENSIDAD = {"gancho": 0.55, "frio": 0.4, "fuego": 0.6, "hambre": 0.5, "ataque": 0.8, "persecucion": 1.0, "cueva": 0.25}
+
+
+def musica_tension(segs, n):
+    tt = np.arange(n) / SR
+    inten = np.zeros(n)
+    for s in segs:
+        inten[int(s["ini"] * SR):int(s["fin"] * SR)] = INTENSIDAD[s["tipo"]]
+    k = int(0.3 * SR)
+    inten = np.convolve(inten, np.ones(k) / k, mode="same")
+    drone = (np.sin(2 * np.pi * 55 * tt) + 0.5 * np.sin(2 * np.pi * 82.4 * tt) + 0.3 * np.sin(2 * np.pi * 110 * tt * (1 + 0.002 * np.sin(tt)))) * 0.06
+    out = drone * (0.6 + 0.6 * inten)
+    kl = int(0.25 * SR)
+    kt = np.arange(kl) / SR
+    kick = np.sin(2 * np.pi * (45 + 110 * np.exp(-kt * 30)) * kt) * np.exp(-kt * 10) * 0.55
+    hat = np.random.default_rng(2).standard_normal(int(0.05 * SR)) * np.exp(-np.arange(int(0.05 * SR)) / SR * 80) * 0.12
+    beat = 60 / 110
+    b = 0.0
+    while b < n / SR - 0.3:
+        i0 = int(b * SR)
+        it = inten[i0]
+        if it > 0.3:
+            seg_ = kick[: n - i0]
+            out[i0:i0 + len(seg_)] += seg_ * it
+        if it > 0.55:
+            j = int((b + beat / 2) * SR)
+            if j < n - len(hat):
+                out[j:j + len(hat)] += hat * it
+        if it > 0.9:
+            j = int((b + beat / 4) * SR)
+            seg_ = kick[: n - j]
+            out[j:j + len(seg_)] += seg_ * 0.6
+        b += beat
+    return out
 
 
 def main():
@@ -588,17 +813,18 @@ def main():
     FONDOS["cueva"] = cueva_fondo()
     segs, pcms, t = [], [], 0.0
     for e in ESCENAS:
-        mp3, pal = asyncio.run(gs._tts(e["voz"], "es-ES-AlvaroNeural", "+10%", "+0Hz"))
+        mp3, pal = asyncio.run(gs._tts(e["voz"], "es-ES-AlvaroNeural", "+12%", "+0Hz"))
         pcm = gs.mp3_a_pcm(mp3)
         nz = np.nonzero(np.abs(pcm) > 0.01)[0]
         pcm = pcm[: nz[-1] + int(0.05 * SR)] if len(nz) else pcm
-        dur = len(pcm) / SR + 0.35
+        dur = len(pcm) / SR + 0.25
         segs.append({**e, "ini": t, "fin": t + dur, "pal": [(t + a, t + b, w) for a, b, w in pal]})
         pcms.append(np.concatenate([pcm, np.zeros(int(dur * SR) - len(pcm), np.float32)]))
         t += dur
         print(f"  {e['tipo']}: {dur:.1f}s")
-    total = t + 0.4
-    voz = np.concatenate(pcms + [np.zeros(int(0.4 * SR), np.float32)])
+    cola = 1.2
+    total = t + cola
+    voz = np.concatenate(pcms + [np.zeros(int(cola * SR), np.float32)])
     voz = voz / (np.abs(voz).max() + 1e-6) * 0.95
     sfx = np.zeros_like(voz)
 
@@ -609,44 +835,67 @@ def main():
 
     S = {s["tipo"]: s for s in segs}
 
-    def at(tipo, frac):
+    def at(tipo, palabra=None, frac=0.0, n=0):
         s = S[tipo]
-        return s["ini"] + frac * (s["fin"] - s["ini"])
+        f = tpal(s, palabra, n, frac) if palabra else frac
+        return s["ini"] + f * (s["fin"] - s["ini"])
 
     rng = np.random.default_rng(4)
-    n = int(0.3 * SR)
-    tt = np.arange(n) / SR
-    golpe = rng.standard_normal(n) * np.exp(-tt * 40) * 0.6
-    n2 = int(1.2 * SR)
-    t2 = np.arange(n2) / SR
-    rugido = (np.sin(2 * np.pi * (90 + 30 * np.sin(2 * np.pi * 7 * t2)) * t2) * 0.5 + rng.standard_normal(n2) * 0.15) * np.minimum(1, t2 * 8) * np.exp(-t2 * 1.5)
-    n3 = int(2.0 * SR)
-    fuego_snd = rng.standard_normal(n3) * 0.08 * np.minimum(1, np.arange(n3) / SR * 2)
-    for i in range(0, n3, int(0.07 * SR)):
+    tt = np.arange(int(0.3 * SR)) / SR
+    golpe = rng.standard_normal(len(tt)) * np.exp(-tt * 40) * 0.6
+    boom = np.sin(2 * np.pi * (40 + 60 * np.exp(-tt * 10)) * tt) * np.exp(-tt * 6) * 1.0 + rng.standard_normal(len(tt)) * np.exp(-tt * 20) * 0.3
+    clinc = np.sin(2 * np.pi * 2300 * tt) * np.exp(-tt * 14) * 0.35 + np.sin(2 * np.pi * 3400 * tt) * np.exp(-tt * 20) * 0.2
+    t2 = np.arange(int(1.3 * SR)) / SR
+    rugido = (np.sin(2 * np.pi * (90 + 30 * np.sin(2 * np.pi * 7 * t2)) * t2) * 0.5 + rng.standard_normal(len(t2)) * 0.15) * np.minimum(1, t2 * 8) * np.exp(-t2 * 1.4)
+    tripa = np.sin(2 * np.pi * (70 + 40 * np.sin(2 * np.pi * 9 * t2)) * t2) * np.exp(-t2 * 2) * 0.45
+    t3 = np.arange(int(2.5 * SR)) / SR
+    viento = np.convolve(rng.standard_normal(len(t3)), np.ones(40) / 40, mode="same") * 0.9 * np.sin(np.pi * t3 / t3[-1])
+    crepita = rng.standard_normal(len(t3)) * 0.05 * np.minimum(1, t3 * 2)
+    for i in range(0, len(t3) - 300, int(0.06 * SR)):
         if rng.random() < 0.5:
-            fuego_snd[i:i + 200] += rng.standard_normal(200) * 0.4 * np.exp(-np.arange(200) / 40)
-    sello_snd = np.sin(2 * np.pi * 110 * tt) * np.exp(-tt * 18) * 0.9
-    flash = np.sin(2 * np.pi * (300 + 1500 * t2) * t2) * np.exp(-t2 * 3) * 0.2
-    pasos = np.sin(2 * np.pi * 55 * tt) * np.exp(-tt * 15) * 0.9
+            crepita[i:i + 200] += rng.standard_normal(200) * 0.35 * np.exp(-np.arange(200) / 40)
+    th = np.arange(int(0.12 * SR)) / SR
+    latido1 = np.sin(2 * np.pi * 55 * th) * np.exp(-th * 25) * 0.9
+    respira = np.convolve(rng.standard_normal(len(t3)), np.ones(120) / 120, mode="same") * 2.2 * (0.5 + 0.5 * np.sin(2 * np.pi * 0.8 * t3))
+    gru = (np.sin(2 * np.pi * (60 + 10 * np.sin(2 * np.pi * 13 * t2)) * t2) + rng.standard_normal(len(t2)) * 0.2) * np.minimum(1, t2 * 3) * 0.5
+
+    def latidos(ini, fin, periodo=0.6, g=1.0):
+        x = ini
+        while x < fin:
+            poner(latido1, x, g)
+            poner(latido1, x + 0.16, g * 0.7)
+            x += periodo
+
     for s in segs[1:]:
         poner(gs.whoosh(), s["ini"] - 0.15, 0.6)
-    poner(sello_snd, at("despertar", 0.12), 1.2)
-    poner(sello_snd, at("dinos", 0.1), 1.2)
-    for i in range(5):
-        poner(pasos, at("dinos", 0.58 + i * 0.07), 1.0)
-    fd = S["fuego"]["fin"] - S["fuego"]["ini"]
-    tg = S["fuego"]["ini"] + 0.35 * fd
-    while tg < S["fuego"]["ini"] + 0.78 * fd:
-        poner(golpe, tg, 0.9)
-        tg += math.pi / 14
-    poner(fuego_snd, at("fuego", 0.76), 1.0)
-    poner(rugido, at("caza", 0.18), 1.3)
-    poner(sello_snd, at("cueva", 0.5), 1.0)
-    poner(flash, at("final", 0.3), 1.0)
-    for i in range(3):
-        poner(gs.pop(), at("caza", 0.75 + i * 0.06), 0.8)
-    mus = gs.musica(len(voz) / SR + 0.1)[: len(voz)] * 0.8
-    mezcla = np.clip(voz + sfx + mus, -1, 1)
+    poner(boom, at("gancho", frac=0.0), 0.9)
+    poner(boom, at("gancho", "mision"), 0.8)
+    poner(viento, at("frio", frac=0.15), 0.8)
+    poner(viento, at("frio", frac=0.15) + 2.2, 0.6)
+    fs = S["fuego"]
+    for w_, n_, extra in [("golpea", 0, 0.04), ("otra", 0, 0.02), ("ultima", 0, 0.08)]:
+        poner(golpe, at("fuego", w_, n=n_) + extra * (fs["fin"] - fs["ini"]), 1.0)
+    latidos(at("fuego", "ultima"), at("fuego", "fuego"), 0.45, 1.0)
+    poner(boom, at("fuego", "fuego"), 1.0)
+    poner(crepita, at("fuego", "fuego"), 1.0)
+    poner(tripa, at("hambre", frac=0.1), 1.2)
+    poner(boom, at("hambre", "toneladas"), 1.1)
+    poner(gs.whoosh(), at("ataque", "lanza"), 0.9)
+    poner(clinc, at("ataque", "rebota"), 1.0)
+    poner(rugido, at("ataque", "mala"), 1.4)
+    pe = S["persecucion"]
+    x = pe["ini"]
+    while x < pe["fin"]:
+        poner(golpe * 0.5 + boom * 0.4, x, 0.9)
+        x += 0.32
+    latidos(pe["ini"], pe["fin"], 0.38, 0.9)
+    poner(gs.whoosh(), at("persecucion", "salta"), 1.0)
+    poner(boom, at("persecucion", "salta") + 0.35, 0.8)
+    latidos(at("cueva", "repente"), total, 0.7, 1.1)
+    poner(respira, at("cueva", "respira"), 0.9)
+    poner(gru, at("cueva", "oscuridad") + 0.3, 1.0)
+    mus = musica_tension(segs, len(voz))
+    mezcla = np.clip(voz + sfx * 0.9 + mus, -1, 1)
     wav = SALIDA / "stickman_prehistoria.wav"
     with wave.open(str(wav), "wb") as wf:
         wf.setnchannels(1)
@@ -659,18 +908,26 @@ def main():
                            "-r", str(FPS), "-i", "pipe:0", "-i", str(wav), "-c:v", "libx264", "-preset", "medium",
                            "-crf", "19", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-shortest",
                            "-movflags", "+faststart", str(mp4)], stdin=subprocess.PIPE)
-    ctx = {}
     for fi in range(int(total * FPS)):
         tt_ = fi / FPS
         s = next((x for x in segs if x["ini"] <= tt_ < x["fin"]), segs[-1])
         p = min(1.0, (tt_ - s["ini"]) / (s["fin"] - s["ini"]))
-        ctx["t"] = tt_
+        ctx = {"t": tt_, "cam": (1.0, W / 2, H / 2), "hud": None, "vig": None}
         frame = Image.new("RGBA", (W, H), (0, 0, 0, 255))
-        ESC[s["tipo"]](frame, p, s, ctx)
-        shake = (s["tipo"] == "caza" and 0.18 < p < 0.3) or (s["tipo"] == "despertar" and 0.12 < p < 0.16)
-        if shake:
-            dx = int(math.sin(tt_ * 90) * 18)
-            frame = frame.transform(frame.size, Image.AFFINE, (1, 0, dx, 0, 1, 0))
+        ui = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        ESC[s["tipo"]](frame, ui, p, s, ctx)
+        cam = ctx["cam"]
+        frame = camara(frame, *cam)
+        # transición: pequeño zoom-punch al entrar en cada escena
+        if tt_ - s["ini"] < 0.12 and s is not segs[0]:
+            frame = camara(frame, 1 + 0.08 * (1 - (tt_ - s["ini"]) / 0.12), W / 2, H / 2)
+        if ctx["vig"]:
+            v = vineta(*ctx["vig"][:1], ctx["vig"][1])
+            if v is not None:
+                frame.alpha_composite(v)
+        frame.alpha_composite(ui)
+        if ctx["hud"]:
+            hud(frame, *ctx["hud"], tt_)
         cabecera(frame, tt_ / total)
         subtitulo(frame, s["pal"], tt_)
         ff.stdin.write(frame.convert("RGB").tobytes())
