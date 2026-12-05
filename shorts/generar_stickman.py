@@ -375,13 +375,14 @@ def pinturas(d, p_mamut, p_manos, extra=1.0):
 FONDOS = {}
 
 ESCENAS = [
-    {"tipo": "gancho", "voz": "Palito se despierta hace cincuenta mil años. Misión: sobrevivir una noche. Si falla… no vuelve a casa."},
+    {"tipo": "teaser", "voz": "Palito está a un metro de que lo aplaste un mamut. ¿Cómo ha llegado hasta aquí?"},
+    {"tipo": "gancho", "voz": "Hace tres horas, se despertó cincuenta mil años en el pasado. Misión: sobrevivir una noche. Si falla… no vuelve a casa."},
     {"tipo": "frio", "voz": "Pero el sol se esconde, y la temperatura cae en picado. Sin fuego, Palito no llega a mañana."},
     {"tipo": "fuego", "voz": "Coge dos piedras, pirita y sílex, y las golpea. Nada. Otra vez. Nada. Última oportunidad… ¡Fuego!"},
     {"tipo": "hambre", "voz": "Pero ahora le ruge la tripa. Y la única comida que hay cerca… pesa seis toneladas."},
-    {"tipo": "ataque", "voz": "Palito le tira una lanza… y rebota. Mala idea. Los de verdad cazaban en grupo. ¡Corre, Palito!"},
-    {"tipo": "persecucion", "voz": "Un mamut corre más rápido que una persona. Lo tiene encima… ¡Una cueva! ¡Salta!"},
-    {"tipo": "cueva", "voz": "Dentro, el mamut no cabe. ¡Salvado! Enciende una antorcha, y en la pared aparecen pinturas, como las de las cuevas de España. Pero de repente… algo respira en la oscuridad. ¿Parte dos? Sígueme."},
+    {"tipo": "ataque", "voz": "Le tira una lanza… y rebota. Mala idea. ¡Corre, Palito!"},
+    {"tipo": "persecucion", "voz": "¡Lo tiene encima! ¡Una cueva! ¡Salta!"},
+    {"tipo": "cueva", "voz": "El mamut no cabe. ¡Salvado! Enciende una antorcha, y en la pared hay pinturas, como las de las cuevas de España. Pero de repente… algo respira en la oscuridad. Parte dos, muy pronto."},
 ]
 
 
@@ -493,6 +494,16 @@ def esc_gancho(fr, ui, p, e, ctx):
     kc = eb(cl(p / 0.05)) * (1 - eo(cl((p - m + 0.04) / 0.06)))
     tarjeta_movil(ui, kc, True)
     du = ImageDraw.Draw(ui, "RGBA")
+    if p < 0.2:
+        kr = 1 - cl((p - 0.12) / 0.08)
+        du.polygon([(330, 1300), (390, 1260), (390, 1340)], fill=(255, 255, 255, int(255 * kr)))
+        du.polygon([(390, 1300), (450, 1260), (450, 1340)], fill=(255, 255, 255, int(255 * kr)))
+        texto(du, (700, 1300), "HACE 3 HORAS", 70, (255, 255, 255, int(255 * kr)), stroke=7)
+        if p < 0.06:
+            rnd = random.Random(int(ctx["t"] * 30))
+            for _ in range(14):
+                y = rnd.uniform(0, H)
+                du.rectangle([0, y, W, y + rnd.uniform(4, 30)], fill=(255, 255, 255, rnd.randint(30, 110)))
     if p > m:
         k = eb(cl((p - m) / 0.1))
         texto(du, (W / 2, 470), "MISIÓN:", int(80 * max(k, .05)), BLANCO, stroke=8)
@@ -767,10 +778,21 @@ def esc_cueva(fr, ui, p, e, ctx):
         ctx["cam"] = (1.0, W / 2, H / 2)
 
 
-ESC = {"gancho": esc_gancho, "frio": esc_frio, "fuego": esc_fuego, "hambre": esc_hambre,
+def esc_teaser(fr, ui, p, e, ctx):
+    esc_persecucion(fr, ui, 0.25 + 0.28 * p, e, ctx)
+    du = ImageDraw.Draw(ui, "RGBA")
+    pc = tpal(e, "como", defecto=0.55)
+    if p > pc:
+        k = eb(cl((p - pc) / 0.1))
+        texto(du, (W / 2, 680), "¿CÓMO HA", int(100 * max(k, .05)), BLANCO, stroke=9)
+        texto(du, (W / 2, 800), "LLEGADO AQUÍ?", int(110 * max(k, .05)), AMARILLO, stroke=10)
+    ctx["hud"] = None
+
+
+ESC = {"teaser": esc_teaser, "gancho": esc_gancho, "frio": esc_frio, "fuego": esc_fuego, "hambre": esc_hambre,
        "ataque": esc_ataque, "persecucion": esc_persecucion, "cueva": esc_cueva}
 
-INTENSIDAD = {"gancho": 0.55, "frio": 0.4, "fuego": 0.6, "hambre": 0.5, "ataque": 0.8, "persecucion": 1.0, "cueva": 0.25}
+INTENSIDAD = {"teaser": 1.0, "gancho": 0.55, "frio": 0.4, "fuego": 0.6, "hambre": 0.5, "ataque": 0.8, "persecucion": 1.0, "cueva": 0.25}
 
 
 def musica_tension(segs, n):
@@ -868,7 +890,17 @@ def main():
 
     for s in segs[1:]:
         poner(gs.whoosh(), s["ini"] - 0.15, 0.6)
-    poner(boom, at("gancho", frac=0.0), 0.9)
+    poner(rugido, 0.0, 1.0)
+    tx = S["teaser"]
+    x = 0.0
+    while x < tx["fin"]:
+        poner(golpe * 0.5 + boom * 0.4, x, 0.9)
+        x += 0.32
+    latidos(0.0, tx["fin"], 0.38, 0.9)
+    tr = np.arange(int(0.7 * SR)) / SR
+    rebobina = np.sin(2 * np.pi * (1800 - 1500 * tr / tr[-1]) * tr) * 0.12 + rng.standard_normal(len(tr)) * 0.06
+    poner(rebobina, at("gancho", frac=0.0), 1.0)
+    poner(boom, at("gancho", frac=0.0) + 0.6, 0.9)
     poner(boom, at("gancho", "mision"), 0.8)
     poner(viento, at("frio", frac=0.15), 0.8)
     poner(viento, at("frio", frac=0.15) + 2.2, 0.6)
