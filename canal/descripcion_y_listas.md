@@ -4,7 +4,7 @@
 ¿Podrías sobrevivir en la prehistoria? ¿Y en el Titanic? ¿Y en Pompeya?
 Palito viaja por la historia y la naturaleza para sobrevivir… y de paso aprendes cosas reales que no te contaron en el cole. 🧠⚡
 
-🎬 Nuevo Short cada día a las 14:00
+🎬 Historias animadas de historia, ciencia y supervivencia
 🔔 Suscríbete para no perderte la siguiente parte
 
 ## Listas de reproducción
