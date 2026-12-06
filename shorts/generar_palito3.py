@@ -26,7 +26,7 @@ from generar_stickman import (W, H, FPS, SR, SALIDA, SUELO, NEGRO, brillo, camar
 from generar_palito2 import VOZ_N, VOZ_P, oso, bocadillo, entrada, luz, antorcha, burbuja_palito  # noqa: E402
 
 ESCENAS = [
-    {"tipo": "recap", "lineas": [("N", "Parte tres. Palito está atrapado entre un oso y un mamut. Y su idea loca es… humo.")]},
+    {"tipo": "recap", "lineas": [("N", "Palito está atrapado entre un oso de seiscientos kilos y un mamut de seis toneladas. Y su idea para salir vivo es… humo.")]},
     {"tipo": "humo", "lineas": [("N", "Echa hierba húmeda a la antorcha. La hierba mojada arde mal, y suelta muchísimo humo."),
                                 ("P", "¡Toma, osito!")]},
     {"tipo": "estampida", "lineas": [("N", "El oso, medio ahogado, sale corriendo hacia la única salida… justo donde espera el mamut.")]},
@@ -119,7 +119,7 @@ def esc_recap(fr, ui, p, e, ctx):
                 cara="listo" if idea else "susto", t=t, sombrero="pelo", mira=-1)
     top = antorcha(d, pts["mano0"], t)
     luz(fr, top[0], top[1] - 40, 0.7, 80)
-    sello(ui, "PARTE 3", cl(p / 0.12), y=430, col=(230, 30, 50), size=110)
+    texto(ImageDraw.Draw(ui, "RGBA"), (W / 2, 430), "ATRAPADO", 140, (255, 70, 70), stroke=12)
     if idea:
         texto(ImageDraw.Draw(ui, "RGBA"), (W / 2, 600), "¿HUMO?", int(140 * max(eb(cl((p - ph) / 0.1)), .05)), AMARILLO, stroke=12)
     ctx["vig"] = ((200, 0, 20), 0.5)

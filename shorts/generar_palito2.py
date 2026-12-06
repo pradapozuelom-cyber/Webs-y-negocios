@@ -31,7 +31,7 @@ MARRON = (105, 68, 40)
 MARRON_C = (150, 105, 65)
 
 ESCENAS = [
-    {"tipo": "recap", "lineas": [("N", "En la parte uno, Palito se escondió de un mamut en una cueva. Pero algo respiraba en la oscuridad…")]},
+    {"tipo": "recap", "lineas": [("N", "Algo respira en la oscuridad de esta cueva… y Palito está a punto de descubrir qué es.")]},
     {"tipo": "oso", "lineas": [("N", "Era un oso de las cavernas. De pie medía unos tres metros… y pesaba hasta seiscientos kilos."),
                                ("P", "Vale… osito bonito… tranquilo…")]},
     {"tipo": "plantas", "lineas": [("N", "La buena noticia: según los científicos, comía sobre todo plantas."),
@@ -167,7 +167,7 @@ def esc_recap(fr, ui, p, e, ctx):
     for ex in (190, 300):
         d2.ellipse([ex - 38, 930 - 22 * parp, ex + 38, 930 + 22 * parp], fill=(255, 220, 40))
         d2.ellipse([ex - 8, 930 - 18 * parp, ex + 8, 930 + 18 * parp], fill=(20, 10, 0))
-    sello(ui, "PARTE 2", cl(p / 0.12), y=430, col=(230, 30, 50), size=110)
+    texto(ImageDraw.Draw(ui, "RGBA"), (W / 2, 430), "ALGO RESPIRA…", 110, (255, 220, 40), stroke=11)
     ctx["vig"] = ((0, 0, 0), 1.0)
     ctx["hud"] = (1.0, 0.1, 1)
     ctx["cam"] = (1.2 + 0.4 * eo(p), 330, 1000)
@@ -388,7 +388,7 @@ def main():
     for s in segs[1:]:
         poner(gs.whoosh(), s["ini"] - 0.15, 0.6)
     poner(boom, 0.05, 0.9)
-    poner(respira, at("recap", "oscuridad"), 1.0)
+    poner(respira, 0.0, 1.2)
     poner(rugido, at("oso", "oso"), 0.8)
     poner(rugido, at("oso", "metros"), 1.2)
     poner(boom, at("oso", "seiscientos"), 1.0)
