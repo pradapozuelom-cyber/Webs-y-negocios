@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Literatura XVIII y XIX</title>
+<meta name="claude:search" content="Guía de estudio interactiva de literatura española de los siglos XVIII y XIX: teatro neoclásico y romántico, lírica romántica y novela realista y naturalista. Incluye esquema, fichas de autores con características y obras, tarjetas para memorizar y un test de autoevaluación. Parecida a un cuaderno de repaso o unos apuntes de bachillerato.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study: clear, calm, a little theatrical
+   IDEA a theatre programme in three acts: Razón (blue), Emoción (crimson), Realidad (ochre)
+   PICTURE three tall act columns with their period and key works, the whole syllabus at a glance
+   COLOUR white paper / night ink; blue #1d4f91, crimson #b0233a, ochre #8a6418
+   TYPE Spectral display + Source Sans 3 text
+   LAYOUT title + countdown across the top, act columns beneath; tabs; phone stacks everything */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121316);--ink:light-dark(#17181b,#ecebe7);--mute:light-dark(#5b5e66,#a5a8b0);--line:light-dark(#e2e2e6,#2c2e34);--card:light-dark(#f6f6f8,#1b1d21);
+--raz:light-dark(#1d4f91,#7fb0f0);--emo:light-dark(#b0233a,#f08a99);--rea:light-dark(#8a6418,#e0b45a);
+--razbg:light-dark(#e8eef8,#16233a);--emobg:light-dark(#f9e7ea,#33161c);--reabg:light-dark(#f6efdf,#2c2414)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Spectral,Georgia,serif;line-height:1.08;letter-spacing:-.015em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px)}
+h2{font-size:clamp(26px,3.4vw,34px);margin-bottom:12px}
+h3{font-size:21px;margin:20px 0 6px}
+p{margin:6px 0}
+ul{margin:6px 0;padding-left:1.2em}
+li{margin:3px 0}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top .wrap{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-end;justify-content:space-between}
+.top p{color:var(--mute);margin-top:10px;max-width:60ch}
+.count{border:2px solid var(--ink);border-radius:14px;padding:10px 18px;text-align:center;white-space:nowrap}
+.count b{display:block;font:700 44px/1 Spectral,serif}
+.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding-top:0}
+.act{padding:22px clamp(16px,2.4vw,30px) 26px;color:var(--ink)}
+.act.r{background:var(--razbg)}.act.e{background:var(--emobg)}.act.x{background:var(--reabg)}
+.act .k{font:700 15px/1 "Source Sans 3",sans-serif}
+.act.r .k,.r .c{color:var(--raz)}.act.e .k,.e .c{color:var(--emo)}.act.x .k,.x .c{color:var(--rea)}
+.act h2{margin:6px 0 4px}
+.act .per{color:var(--mute);font-size:15px;margin-bottom:14px}
+.work{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:8px;padding:7px 0;border-top:1px solid color-mix(in srgb,var(--ink) 14%,transparent);font-size:16px;line-height:1.3}
+.work .c{font-weight:700;font-variant-numeric:tabular-nums}
+.work i{font-style:italic;font-weight:600}
+.work span{color:var(--mute)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px)}
+nav a{flex:none;padding:10px 16px;border-radius:999px;color:var(--ink);text-decoration:none;font-weight:600;min-height:44px;display:flex;align-items:center}
+nav a[aria-current]{background:var(--ink);color:var(--bg)}
+.view{display:none}.view.on{display:block}
+.sec{border-radius:16px;padding:20px clamp(16px,2.5vw,28px);margin:0 0 22px}
+.sec.r{background:var(--razbg)}.sec.e{background:var(--emobg)}.sec.x{background:var(--reabg)}
+.sec h2 .n{font-size:.8em;opacity:.7}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.box{background:var(--bg);border-radius:12px;padding:14px 16px}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--bg);border-radius:12px;overflow:hidden;font-size:16px}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}
+th{font-weight:700}
+td:first-child{font-weight:600;white-space:nowrap}
+.tip{font-size:15px;color:var(--mute)}
+mark{background:color-mix(in srgb,var(--rea) 22%,transparent);color:inherit;padding:0 2px;border-radius:3px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+button{font:inherit;font-weight:600;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer}
+button:focus-visible,nav a:focus-visible{outline:3px solid var(--raz);outline-offset:2px}
+button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.authors{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.au{border-radius:14px;padding:16px 18px;border:1px solid var(--line);background:var(--card)}
+.au h3{margin:0 0 2px}
+.au .tag{font-size:14px;font-weight:700}
+.au.r .tag{color:var(--raz)}.au.e .tag{color:var(--emo)}.au.x .tag{color:var(--rea)}
+.au .ob{margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+.au .ob i{font-weight:600}
+.flash{max-width:720px;margin:0 auto;text-align:center}
+.card{min-height:260px;border-radius:20px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:28px;cursor:pointer;border:2px solid var(--line);background:var(--card);user-select:none}
+.card .q{font:700 clamp(24px,3.6vw,32px)/1.15 Spectral,serif}
+.card .a{font-size:18px;text-align:left;max-width:56ch}
+.card .h{margin-top:16px;color:var(--mute);font-size:14px}
+.card.r{border-color:var(--raz)}.card.e{border-color:var(--emo)}.card.x{border-color:var(--rea)}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+.prog{color:var(--mute);margin:10px 0;font-variant-numeric:tabular-nums}
+.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin:8px auto 0;max-width:420px}
+.bar div{height:100%;background:var(--rea);transition:width .3s}
+.qz{max-width:760px;margin:0 auto}
+.qq{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px}
+.qq p{font-weight:700;margin:0 0 10px}
+.opts{display:grid;gap:8px}
+.opts button{border-radius:10px;text-align:left;font-weight:400}
+.opts button.ok{background:color-mix(in srgb,#2e8b57 22%,var(--bg));border-color:#2e8b57}
+.opts button.ko{background:color-mix(in srgb,var(--emo) 20%,var(--bg));border-color:var(--emo)}
+.why{font-size:15px;color:var(--mute);margin-top:8px}
+.score{font:700 30px Spectral,serif;text-align:center;margin:10px 0 18px}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:12px;background:var(--card)}
+summary{font-weight:700;cursor:pointer;min-height:28px}
+details div{margin-top:10px}
+@media(max-width:900px){.acts{grid-template-columns:minmax(0,1fr)}.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){body{font-size:16px}table{font-size:14px}th,td{padding:7px 8px}td:first-child{white-space:normal}.count b{font-size:34px}}
+@media(prefers-reduced-motion:reduce){.bar div{transition:none}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+  <div>
+    <h1>Literatura española de los siglos XVIII y XIX</h1>
+    <p>Todo lo que entra en el examen: teatro, lírica y novela. De los autores, solo características y obras, sin biografía.</p>
+  </div>
+  <div class="count"><b id="days">–</b><span id="dlabel">días para el examen</span></div>
+</div></header>
+
+<section class="acts" aria-label="Resumen en tres actos">
+  <div class="act r"><div class="k">Acto I · Siglo XVIII</div><h2>La razón</h2><div class="per">Neoclasicismo: enseñar, ser útil, seguir reglas</div><div id="w-r"></div></div>
+  <div class="act e"><div class="k">Acto II · 1.ª mitad del XIX</div><h2>La emoción</h2><div class="per">Romanticismo (llega a España hacia 1834): libertad, el yo, conmover</div><div id="w-e"></div></div>
+  <div class="act x"><div class="k">Acto III · 2.ª mitad del XIX</div><h2>La realidad</h2><div class="per">Realismo y Naturalismo: observar y retratar la sociedad</div><div id="w-x"></div></div>
+</section>
+
+<nav><div class="wrap" id="tabs">
+  <a href="#esquema">Esquema</a><a href="#autores">Autores</a><a href="#tarjetas">Tarjetas</a><a href="#test">Test</a><a href="#preguntas">Preguntas de examen</a>
+</div></nav>
+
+<main class="band"><div class="wrap">
+
+<section class="view" id="v-esquema">
+  <div class="sec r">
+    <h2><span class="n">1.</span> El teatro en el siglo XVIII</h2>
+    <p>Hay <b>tres estilos</b>:</p>
+    <div class="tbl"><table>
+      <tr><th>Estilo</th><th>Qué es</th><th>Autores</th></tr>
+      <tr><td>Rococó</td><td>Punto intermedio entre Barroco y Neoclasicismo. Aún pesa la tradición barroca (comedias de figurón, de magia y de santos). El teatro se decanta por la <b>tragedia</b>.</td><td>Nicolás Fernández de Moratín, Vicente García de la Huerta</td></tr>
+      <tr><td>Neoclasicismo</td><td>Finales del XVIII. Se basa en el <b>didactismo</b> (enseñar), el <b>utilitarismo</b> (ser útil a la sociedad) y el <b>arte reflexivo</b> (dirigido a la inteligencia). Reglas estrictas.</td><td>Leandro Fernández de Moratín</td></tr>
+      <tr><td>Prerromanticismo</td><td>Basado en el <b>sentimentalismo</b>, pero dentro de límites razonables (por eso no es Romanticismo pleno). Tintes de <b>crítica social y política</b>.</td><td>José Cadalso</td></tr>
+    </table></div>
+    <h3>Leandro Fernández de Moratín</h3>
+    <p>Hombre de la Ilustración. Usa el teatro para <b>reflexionar sobre la educación</b> de su tiempo y criticar costumbres irracionales.</p>
+    <div class="grid2">
+      <div class="box"><b><i>La comedia nueva</i> o <i>El café</i></b><p>Critica el mal teatro de su época y a los malos autores. El tiempo real coincide con el dramático (dos horas): ejemplo perfecto de la <b>unidad de tiempo</b>.</p></div>
+      <div class="box"><b><i>El sí de las niñas</i></b> (su obra más conocida)<p>Critica la <b>educación irresponsable</b> de las jóvenes y los <b>matrimonios concertados por interés</b>. Doña Francisca va a casarse con don Diego (rico y mayor), pero ama a don Carlos, sobrino de este. Don Diego descubre la verdad y renuncia: la felicidad se basa en la libertad de elección.</p><p class="tip">Mismo tema en <i>El viejo y la niña</i> y <i>El barón</i>.</p></div>
+    </div>
+  </div>
+
+  <div class="sec e">
+    <h2><span class="n">2.</span> El teatro en el siglo XIX</h2>
+    <h3>2.1. El teatro romántico</h3>
+    <p>Nace de la polémica entre el teatro reformado del XVIII y un teatro nuevo, más libre. Gana este último, que recupera mucho de la comedia del Siglo de Oro.</p>
+    <div class="tbl"><table>
+      <tr><th>Rasgo</th><th>En qué consiste</th></tr>
+      <tr><td>Rechazo de las tres unidades</td><td>No respeta tiempo, espacio y acción. Cambios continuos de escenario.</td></tr>
+      <tr><td>Mezcla de lo trágico y lo cómico</td><td>Provoca fuertes contrastes.</td></tr>
+      <tr><td>Mezcla de prosa y verso</td><td>Variedad de versos y estrofas (polimetría).</td></tr>
+      <tr><td>Abandono del didactismo</td><td>Busca <b>conmover</b>, no adoctrinar.</td></tr>
+      <tr><td>Temas</td><td>Amor trágico y fatalista; historia nacional; recreación de obras del Siglo de Oro (<i>Don Juan Tenorio</i> se basa en <i>El burlador de Sevilla</i>, de Tirso de Molina).</td></tr>
+      <tr><td>Escenografía</td><td><b>Efectismo</b>: ruinas, cementerios, iglesias; sonidos, ecos, luces.</td></tr>
+      <tr><td>Personajes</td><td>Marginados sociales: héroes y heroínas románticos.</td></tr>
+    </table></div>
+    <p>Obras más representativas: <i>Don Álvaro o la fuerza del sino</i> (Duque de Rivas), <i>Don Juan Tenorio</i> (José Zorrilla) y <i>Los amantes de Teruel</i> (Juan Eugenio Hartzenbusch).</p>
+    <h3>2.2. El teatro del Realismo</h3>
+    <ul>
+      <li>Temas de la realidad, costumbres y situaciones cotidianas.</li>
+      <li>Lengua viva, ajustada a los personajes, sin adorno.</li>
+      <li>El espectador se identifica con lo que ve en escena.</li>
+    </ul>
+    <div class="tbl"><table>
+      <tr><th>Autor</th><th>Rasgo</th><th>Obras</th></tr>
+      <tr><td>José de Echegaray</td><td>Premio Nobel. Teatro de ideas, tesis sobre la moral.</td><td><i>El gran galeoto</i>; <i>O locura o santidad</i></td></tr>
+      <tr><td>Benito Pérez Galdós</td><td>Teatro contestatario.</td><td><i>Realidad</i>; <i>La loca de la casa</i>; <i>Electra</i></td></tr>
+      <tr><td>Manuel Tamayo y Baus</td><td>Empezó romántico; luego obras morales que defienden valores tradicionales.</td><td><i>Lo positivo</i>; <i>Lances de honor</i></td></tr>
+    </table></div>
+  </div>
+
+  <div class="sec e">
+    <h2><span class="n">3.</span> La lírica romántica</h2>
+    <p>El Romanticismo surge en <b>Alemania e Inglaterra</b> a finales del XVIII y llega a España hacia <b>1834</b> (llegada al trono de Isabel II). Exalta la libertad individual, la originalidad y la creatividad sin barreras. La poesía es el género ideal para mostrar el mundo interior del escritor.</p>
+    <div class="grid2">
+      <div class="box"><b>Temas</b>
+        <ul>
+          <li><b>Intimidad</b>: sentimientos, tono pesimista y melancólico.</li>
+          <li><b>Libertad</b>: el yo no se reconoce en la sociedad.</li>
+          <li><b>Rebeldía</b>: piratas, reos, mendigos, personajes satánicos.</li>
+          <li><b>Paisaje</b>: reflejo del ánimo; lugares nocturnos, ruinas, naturaleza embravecida, paisajes exóticos.</li>
+          <li><b>Nacionalismo</b>: el pasado nacional y sus valores.</li>
+          <li><b>Filosóficos</b>: Dios, sentido de la existencia, la muerte.</li>
+          <li><b>Políticos</b>: el progreso.</li>
+        </ul></div>
+      <div class="box"><b>Características de estilo</b>
+        <ul>
+          <li><b>Subjetivismo</b>: el poeta muestra sus estados de ánimo.</li>
+          <li><b>Formas narrativas</b>: romances y leyendas.</li>
+          <li><b>Polimetría</b>: mezcla de versos y estrofas distintos.</li>
+          <li><b>Musicalidad</b>: valores rítmicos y sonoros.</li>
+          <li>Lengua con <b>intensa adjetivación</b> y oraciones <b>interrogativas y exclamativas</b>.</li>
+        </ul>
+        <b>Tres rasgos del arte romántico</b>
+        <ul>
+          <li><b>Originalidad</b>: lenguaje nuevo, sin reglas.</li>
+          <li><b>Experimentación</b>: innovaciones, sobre todo métricas.</li>
+          <li><b>Efectismo</b>: impresionar y conmover, dirigido a los sentimientos.</li>
+        </ul></div>
+    </div>
+    <p class="tip">Autores: José de Espronceda, Gustavo Adolfo Bécquer y Rosalía de Castro (ver pestaña Autores).</p>
+  </div>
+
+  <div class="sec x">
+    <h2><span class="n">4.</span> La novela realista y naturalista</h2>
+    <p>Segunda mitad del XIX. Influyen el <b>positivismo</b> (observación rigurosa de la realidad y experimentación como única forma de conocer el mundo), el desarrollo de la burguesía y los movimientos obreros. El narrador deja de ser testigo: se vuelve <b>contestatario</b> y la palabra tiene valor sociopolítico.</p>
+    <p>Nacen en <b>Francia</b> (Flaubert, Zola, Stendhal); en Inglaterra, Dickens; en Rusia, Dostoievski y Tolstói.</p>
+    <div class="tbl"><table>
+      <tr><th></th><th>Realismo</th><th>Naturalismo</th></tr>
+      <tr><td>Objetivo</td><td>Reproducción fiel de la realidad, «como una máquina fotográfica», sin quitar lo desagradable.</td><td>Evolución del Realismo: explicar la conducta por el <b>entorno social</b> y la <b>herencia genética</b> (determinismo).</td></tr>
+      <tr><td>Personajes</td><td>Ricos en matices; estudio psicológico y de estados de ánimo.</td><td>Personajes en gran pobreza y marginación.</td></tr>
+      <tr><td>Temas</td><td>Denuncia social; forma de vivir de la burguesía.</td><td>Ambientes degradados y sórdidos que influyen en la conducta.</td></tr>
+      <tr><td>Ambiente</td><td>Entornos burgueses.</td><td>Entornos obreros.</td></tr>
+      <tr><td>Estilo / técnica</td><td>Prosa sencilla y clara; refleja el habla viva (coloquialismos, vulgarismos).</td><td>Narrador omnisciente que observa y experimenta como un científico.</td></tr>
+    </table></div>
+    <h3>La novela realista en España: dos grupos</h3>
+    <div class="grid2">
+      <div class="box"><b>1.º Mayores</b>: Pedro Antonio de Alarcón, José María Pereda, Juan Valera y Galdós. Salvo Galdós, tradicionalismo católico. Precedente: Fernán Caballero.</div>
+      <div class="box"><b>2.º Jóvenes</b>: Emilia Pardo Bazán, Leopoldo Alas «Clarín», Vicente Blasco Ibáñez. Ideología progresista; con ellos el Realismo llega a su cumbre.</div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-autores">
+  <div class="filters" id="af"></div>
+  <div class="authors" id="al"></div>
+</section>
+
+<section class="view" id="v-tarjetas">
+  <div class="flash">
+    <div class="filters" id="ff" style="justify-content:center"></div>
+    <div class="prog" id="fp"></div>
+    <div class="card" id="fc" tabindex="0" role="button" aria-live="polite"></div>
+    <div class="row">
+      <button id="fprev">← Anterior</button>
+      <button id="frep">Repasar</button>
+      <button id="fok">Me la sé ✓</button>
+      <button id="fnext">Siguiente →</button>
+    </div>
+    <div class="bar"><div id="fbar"></div></div>
+    <div class="row"><button id="fshuf">Barajar</button><button id="freset">Empezar de cero</button></div>
+    <p class="tip">Toca la tarjeta para darle la vuelta. Flechas ← → del teclado para moverte.</p>
+  </div>
+</section>
+
+<section class="view" id="v-test">
+  <div class="qz">
+    <div class="score" id="qs"></div>
+    <div id="ql"></div>
+    <div class="row"><button id="qnew">Nuevo test (otras preguntas)</button></div>
+  </div>
+</section>
+
+<section class="view" id="v-preguntas">
+  <div class="qz">
+    <p class="tip">Preguntas de desarrollo como las del libro. Intenta responder en voz alta o en papel y luego abre la respuesta modelo.</p>
+    <div id="pl"></div>
+  </div>
+</section>
+
+</div></main>
+
+<script>
+{
+const ACT={r:'Siglo XVIII · Neoclasicismo',e:'Romanticismo',x:'Realismo y Naturalismo'};
+const WORKS={
+r:[['1792','La comedia nueva o El café','Moratín'],['1806','El sí de las niñas','Moratín'],['XVIII','Prerromanticismo','José Cadalso']],
+e:[['1835','Don Álvaro o la fuerza del sino','Duque de Rivas'],['1840','El estudiante de Salamanca','Espronceda'],['1844','Don Juan Tenorio','Zorrilla'],['1863','Cantares gallegos','Rosalía de Castro'],['1871','Rimas','Bécquer']],
+x:[['1873','Pepita Jiménez','Valera'],['1876','Doña Perfecta','Galdós'],['1884','La Regenta','Clarín'],['1886','Los pazos de Ulloa','Pardo Bazán'],['1887','Fortunata y Jacinta','Galdós']]};
+for(const k in WORKS)document.getElementById('w-'+k).innerHTML=WORKS[k].map(w=>`<div class="work"><span class="c">${w[0]}</span><div><i>${w[1]}</i><br><span>${w[2]}</span></div></div>`).join('');
+
+const AUT=[
+{n:'Leandro Fernández de Moratín',a:'r',g:'Teatro neoclásico',c:['Ilustrado: teatro didáctico y reflexivo, sometido a reglas (tres unidades).','Reflexiona sobre la educación y critica costumbres irracionales.','Critica el mal teatro y a los autores sin formación.'],o:[['La comedia nueva o El café','crítica del mal teatro; unidad de tiempo (tiempo real = dramático)'],['El sí de las niñas','contra la mala educación de las jóvenes y los matrimonios concertados por interés'],['El viejo y la niña / El barón','mismo tema']]},
+{n:'José Cadalso',a:'r',g:'Prerromanticismo',c:['Sentimentalismo dentro de límites razonables.','Crítica social y política.'],o:[]},
+{n:'N. F. de Moratín y V. García de la Huerta',a:'r',g:'Rococó',c:['Teatro a medio camino entre Barroco y Neoclasicismo.','Cultivan sobre todo la tragedia.'],o:[]},
+{n:'Duque de Rivas (Ángel de Saavedra)',a:'e',g:'Teatro romántico',c:['Liberal; su estreno supuso el asentamiento del Romanticismo en España.','Temas: honor, discriminación, amor y sobre todo el destino (fatalidad).','Elementos fantásticos y diálogos de gran fuerza dramática.'],o:[['Don Álvaro o la fuerza del sino (1835)','don Álvaro, un indiano, mata por accidente al padre de Leonor; los hermanos buscan venganza; al final mueren Leonor y su hermano y don Álvaro se suicida en una tormenta']]},
+{n:'José Zorrilla',a:'e',g:'Teatro romántico',c:['Cultivó poesía y teatro; gran éxito.','Crea uno de los grandes mitos: don Juan, versión suavizada del de Tirso de Molina (El burlador de Sevilla).','Don Juan: galán burlador víctima de su obsesión. Doña Inés: mujer idealista; su amor le salva.','Usa el ovillejo; creatividad y originalidad.'],o:[['Don Juan Tenorio (1844)','salvación por amor']]},
+{n:'Juan Eugenio Hartzenbusch',a:'e',g:'Teatro romántico',c:['Otra obra representativa del teatro romántico.'],o:[['Los amantes de Teruel','']]},
+{n:'José de Espronceda',a:'e',g:'Lírica romántica',c:['Prototipo del hombre romántico: rebelde, aventurero, idealista.','Estilo grandilocuente, retórico y sonoro; polimetría; abundante adjetivación.'],o:[['«Canción del pirata»','himno a la libertad marginal'],['«Himno al sol»',''],['El estudiante de Salamanca','poema narrativo'],['El diablo mundo','obra caótica de 8000 versos; incluye el «Canto a Teresa», elegía a su gran amor']]},
+{n:'Gustavo Adolfo Bécquer',a:'e',g:'Lírica (posromántico)',c:['Obra breve pero clave para la poesía contemporánea.','Estilo sencillo, cotidiano e íntimo; se aleja de la grandilocuencia de Espronceda.','Rimas cortas, pocas estrofas; unión de lo popular y lo culto.','Endecasílabos + heptasílabos; rima asonante en los pares, impares sueltos.'],o:[['Rimas (79 poemas)','I–XI: la poesía · XII–XXIX: amor esperanzado · XXX–LI: desengaño · LII–LXXIX: soledad, muerte, angustia'],['Leyendas','relatos en prosa, fantásticos, de origen popular']]},
+{n:'Rosalía de Castro',a:'e',g:'Lírica (posromántica)',c:['Figura del Rexurdimento (renacer de la lengua y cultura gallega).','Tono pesimista; denuncia social; soledad, muerte y dolor de existir.'],o:[['Cantares gallegos y Follas novas (en gallego)','miseria y problemas sociales de Galicia'],['En las orillas del Sar (en castellano)','pesimismo; conflicto entre sueños y realidad']]},
+{n:'José de Echegaray',a:'x',g:'Teatro realista',c:['Premio Nobel. Teatro de ideas con tesis sobre la moral.'],o:[['El gran galeoto',''],['O locura o santidad','']]},
+{n:'Manuel Tamayo y Baus',a:'x',g:'Teatro realista',c:['Empezó romántico; luego obras que defienden valores tradicionales.'],o:[['Lo positivo',''],['Lances de honor','']]},
+{n:'Benito Pérez Galdós',a:'x',g:'Novela realista (y teatro)',c:['El mejor escritor del Realismo español: quiso novelar toda la España de su siglo.','Mucha investigación y documentación; rica caracterización psicológica.','Técnicas: narrador omnisciente, diálogo, estilo indirecto, monólogo interior; habla cotidiana.'],o:[['Episodios nacionales','46 novelas sobre la historia del XIX contada por personajes anónimos (Trafalgar)'],['Novelas de tesis','Doña Perfecta (1876): ideología progresista frente a conservadora'],['Novelas españolas contemporáneas','retrato de Madrid: La desheredada, Miau, Fortunata y Jacinta (su mejor obra)'],['Novelas espiritualistas','sueño y locura, personajes quijotescos: Misericordia, Nazarín, Tristana'],['Teatro','Realidad, La loca de la casa, Electra']]},
+{n:'Juan Valera',a:'x',g:'Novela realista',c:['«Realismo moderado»: elimina lo más desagradable de la realidad y añade elementos poco verosímiles.','Estilo muy cuidado; gran ambientación y descripción psicológica, sobre todo femenina.'],o:[['Pepita Jiménez (1873)','mezcla carácter epistolar (cartas) y narración directa']]},
+{n:'Leopoldo Alas «Clarín»',a:'x',g:'Novela naturalista',c:['Periodista, crítico literario y narrador.','Liberal republicano: critica la corrupción política, la ignorancia, el atraso, la superstición y el caciquismo.','Profunda caracterización psicológica, ironía y amargura.'],o:[['La Regenta (1884)','cumbre del Naturalismo español: triángulo Ana Ozores – Fermín de Pas (su confesor) – Álvaro Mesía, en Vetusta (Oviedo)'],['¡Adiós, Cordera!','cuento: el campo frente a la tecnología y la deshumanización'],['Pipá','novela corta']]},
+{n:'Emilia Pardo Bazán',a:'x',g:'Novela naturalista',c:['Defensora del feminismo y de los derechos de la mujer.','Defensora del Naturalismo; una de las mejores novelistas del XIX.','Escribió novelas, cuentos, libros de viajes y teatro.'],o:[['Los pazos de Ulloa','su novela más destacada']]}
+];
+const af=document.getElementById('af'),al=document.getElementById('al');
+let aSel='all';
+const fbtns=(el,sel,fn)=>{el.innerHTML=[['all','Todos'],['r',ACT.r],['e',ACT.e],['x',ACT.x]].map(([k,t])=>`<button data-k="${k}" class="${k===sel?'on':''}">${t}</button>`).join('');el.onclick=ev=>{const b=ev.target.closest('button');if(b)fn(b.dataset.k)}};
+const drawA=()=>{fbtns(af,aSel,k=>{aSel=k;drawA()});al.innerHTML=AUT.filter(x=>aSel==='all'||x.a===aSel).map(x=>`<article class="au ${x.a}"><div class="tag">${x.g}</div><h3>${x.n}</h3><ul>${x.c.map(c=>`<li>${c}</li>`).join('')}</ul>${x.o.length?`<div class="ob"><b>Obras</b><ul>${x.o.map(o=>`<li><i>${o[0]}</i>${o[1]?': '+o[1]:''}</li>`).join('')}</ul></div>`:''}</article>`).join('')};
+drawA();
+
+const CARDS=[
+['r','¿Cuáles son los tres estilos del teatro del XVIII?','Rococó, Neoclasicismo y Prerromanticismo.'],
+['r','Tres bases del Neoclasicismo','Didactismo (enseñar), utilitarismo (ser útil) y arte reflexivo (apelar a la razón).'],
+['r','Rococó: ¿qué género prefiere y quién destaca?','La tragedia. Nicolás Fernández de Moratín y Vicente García de la Huerta.'],
+['r','Prerromanticismo: ¿en qué se basa? ¿Autor?','Sentimentalismo dentro de límites razonables, con crítica social y política. José Cadalso.'],
+['r','¿Qué critica La comedia nueva o El café?','El mal teatro de la época y a los malos autores. Tiempo real = dramático (unidad de tiempo).'],
+['r','¿Qué critica El sí de las niñas?','La educación irresponsable de las jóvenes y los matrimonios concertados por interés, sin amor.'],
+['r','El sí de las niñas: personajes','Doña Francisca (joven), don Diego (rico y mayor), don Carlos (sobrino de don Diego, al que ella ama), doña Irene (la madre).'],
+['e','Rasgos del teatro romántico (7)','Rechazo de las tres unidades, mezcla trágico/cómico, mezcla prosa/verso, abandono del didactismo, temas de amor fatal e historia, escenografía efectista, personajes marginados.'],
+['e','Tres obras más representativas del teatro romántico','Don Álvaro o la fuerza del sino (Duque de Rivas), Don Juan Tenorio (Zorrilla), Los amantes de Teruel (Hartzenbusch).'],
+['e','¿Cuál es el verdadero antagonista en Don Álvaro?','El destino, la fatalidad: el héroe no puede escapar de su trágico destino.'],
+['e','¿Qué supuso el estreno de Don Álvaro (1835)?','El asentamiento definitivo del Romanticismo en España.'],
+['e','Don Juan Tenorio: ¿en qué obra se basa y qué cambia?','En El burlador de Sevilla (Tirso de Molina). Suaviza al héroe y añade la salvación por amor.'],
+['e','¿Qué simbolizan don Juan y doña Inés?','Don Juan: el galán burlador víctima de su obsesión. Doña Inés: la mujer idealista cuyo amor redime.'],
+['e','¿Dónde y cuándo surge el Romanticismo? ¿Cuándo llega a España?','Alemania e Inglaterra, finales del XVIII. A España hacia 1834.'],
+['e','Temas de la lírica romántica','Intimidad, libertad, rebeldía, paisaje, nacionalismo, temas filosóficos y políticos.'],
+['e','¿Qué es la polimetría?','Mezclar versos y estrofas distintos en una misma obra.'],
+['e','Tres rasgos del arte romántico','Originalidad, experimentación y efectismo.'],
+['e','Estilo de Espronceda','Grandilocuente, retórico, sonoro; polimetría y mucha adjetivación.'],
+['e','Obras de Espronceda','«Canción del pirata», «Himno al sol», El estudiante de Salamanca, El diablo mundo (con el «Canto a Teresa»).'],
+['e','Estilo de Bécquer','Sencillo, cotidiano e íntimo. Poemas breves y musicales. Endecasílabos y heptasílabos, rima asonante en los pares.'],
+['e','Temas de las Rimas de Bécquer','La poesía, el amor (esperanzado y desdichado), la soledad, la muerte y la angustia.'],
+['e','Obras de Rosalía de Castro','En gallego: Cantares gallegos y Follas novas. En castellano: En las orillas del Sar.'],
+['e','¿Qué es el Rexurdimento?','El renacer de la lengua y la cultura gallegas; Rosalía es su gran figura.'],
+['x','¿Qué es el positivismo?','Corriente que propone la observación rigurosa y la experimentación como única manera de conocer el mundo.'],
+['x','Realismo: objetivo y ambiente','Reproducir fielmente la realidad, como una cámara. Entornos burgueses.'],
+['x','Naturalismo: qué añade','Explica la conducta por el entorno social y la herencia genética (determinismo). Entornos obreros, pobreza.'],
+['x','Teatro del Realismo: autores','Echegaray (Nobel; El gran galeoto), Galdós (Electra), Tamayo y Baus (Lo positivo).'],
+['x','Los dos grupos de novelistas realistas españoles','Mayores: Alarcón, Pereda, Valera, Galdós. Jóvenes y progresistas: Pardo Bazán, Clarín, Blasco Ibáñez.'],
+['x','Los cuatro tipos de novelas de Galdós','Episodios nacionales, novelas de tesis (Doña Perfecta), Novelas españolas contemporáneas (Fortunata y Jacinta), novelas espiritualistas (Misericordia, Nazarín).'],
+['x','Fortunata y Jacinta: ¿qué representa cada una?','Jacinta: esposa legítima, clase burguesa. Fortunata: amante, clases populares. Juanito Santa Cruz entre ambas.'],
+['x','Técnicas narrativas de Galdós','Narrador omnisciente, diálogo, estilo indirecto, monólogo interior; habla cotidiana.'],
+['x','Juan Valera: rasgo y obra','Realismo moderado, estilo cuidado, psicología femenina. Pepita Jiménez.'],
+['x','Clarín: obra maestra y tema','La Regenta (1884), cumbre del Naturalismo: Ana Ozores, Fermín de Pas y Álvaro Mesía en Vetusta (Oviedo).'],
+['x','¿Qué critica Clarín?','Corrupción política, ignorancia, atraso, superstición y caciquismo. Cuento: ¡Adiós, Cordera!'],
+['x','Emilia Pardo Bazán','Feminista y defensora del Naturalismo. Los pazos de Ulloa.']
+];
+const LS=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
+let known=new Set(LS('lit-known')||[]),fSel='all',order=CARDS.map((_,i)=>i),fi=0,flip=false;
+const fc=document.getElementById('fc'),ff=document.getElementById('ff');
+const deck=()=>order.filter(i=>fSel==='all'||CARDS[i][0]===fSel);
+const drawF=()=>{fbtns(ff,fSel,k=>{fSel=k;fi=0;flip=false;drawF()});const d=deck();if(fi>=d.length)fi=0;const c=CARDS[d[fi]];
+fc.className='card '+c[0];fc.innerHTML=flip?`<div class="a">${c[2]}</div><div class="h">${known.has(d[fi])?'✓ Te la sabes':'Toca para ver la pregunta'}</div>`:`<div class="q">${c[1]}</div><div class="h">Toca para ver la respuesta</div>`;
+const kn=d.filter(i=>known.has(i)).length;document.getElementById('fp').textContent=`Tarjeta ${fi+1} de ${d.length} · te sabes ${kn}`;document.getElementById('fbar').style.width=(d.length?kn/d.length*100:0)+'%'};
+const mv=s=>{const n=deck().length;fi=(fi+s+n)%n;flip=false;drawF()};
+fc.onclick=()=>{flip=!flip;drawF()};
+fc.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();flip=!flip;drawF()}};
+document.getElementById('fprev').onclick=()=>mv(-1);
+document.getElementById('fnext').onclick=()=>mv(1);
+document.getElementById('fok').onclick=()=>{known.add(deck()[fi]);LS('lit-known',[...known]);mv(1)};
+document.getElementById('frep').onclick=()=>{known.delete(deck()[fi]);LS('lit-known',[...known]);order.push(order.splice(order.indexOf(deck()[fi]),1)[0]);flip=false;drawF()};
+document.getElementById('fshuf').onclick=()=>{order.sort(()=>Math.random()-.5);fi=0;flip=false;drawF()};
+document.getElementById('freset').onclick=()=>{known.clear();LS('lit-known',[]);fi=0;flip=false;drawF()};
+document.addEventListener('keydown',e=>{if(!document.getElementById('v-tarjetas').classList.contains('on'))return;if(e.key==='ArrowLeft')mv(-1);if(e.key==='ArrowRight')mv(1)});
+drawF();
+
+const Q=[
+['¿Qué estilo del XVIII es un punto intermedio entre Barroco y Neoclasicismo?',['Rococó','Prerromanticismo','Realismo','Naturalismo'],0,'El Rococó mantiene influencia barroca y prefiere la tragedia.'],
+['¿Cuál NO es una base del Neoclasicismo?',['Didactismo','Utilitarismo','Arte reflexivo','Efectismo'],3,'El efectismo es romántico.'],
+['¿A quién consideramos prerromántico?',['José Cadalso','Zorrilla','Galdós','Bécquer'],0,'Cadalso: sentimentalismo con límites y crítica social.'],
+['En El sí de las niñas, doña Francisca está enamorada de…',['Don Diego','Don Carlos','Don Álvaro','Don Juan'],1,'Don Carlos, sobrino de don Diego.'],
+['La comedia nueva o El café es ejemplo perfecto de la unidad de…',['acción','lugar','tiempo','estilo'],2,'El tiempo real coincide con el dramático (dos horas).'],
+['El teatro romántico busca…',['enseñar','conmover','adoctrinar','respetar las reglas'],1,'Abandona el didactismo.'],
+['¿Quién escribió Don Álvaro o la fuerza del sino?',['Zorrilla','Duque de Rivas','Hartzenbusch','Espronceda'],1,'Ángel de Saavedra, Duque de Rivas (1835).'],
+['¿Quién escribió Los amantes de Teruel?',['Hartzenbusch','Echegaray','Moratín','Valera'],0,'Juan Eugenio Hartzenbusch.'],
+['Don Juan Tenorio se basa en…',['El sí de las niñas','El burlador de Sevilla','La Celestina','El estudiante de Salamanca'],1,'De Tirso de Molina; Zorrilla suaviza al héroe.'],
+['¿Qué personaje simboliza el amor idealista que redime?',['Doña Inés','Leonor','Fortunata','Ana Ozores'],0,'Doña Inés, en Don Juan Tenorio.'],
+['El Romanticismo llega a España hacia…',['1700','1834','1880','1900'],1,'Coincide con la llegada al trono de Isabel II.'],
+['La mezcla de versos y estrofas distintos se llama…',['polimetría','hipérbaton','ovillejo','asonancia'],0,'Rasgo típico romántico.'],
+['¿Qué autor tiene un estilo grandilocuente y sonoro?',['Bécquer','Espronceda','Rosalía','Valera'],1,'Bécquer, en cambio, es sencillo e íntimo.'],
+['«Canción del pirata» es de…',['Espronceda','Zorrilla','Bécquer','Clarín'],0,'Himno a la libertad marginal.'],
+['En las Rimas de Bécquer la rima suele ser…',['consonante en todos los versos','asonante en los pares','libre','asonante en los impares'],1,'Los impares quedan sueltos.'],
+['¿Qué obra de Rosalía está escrita en castellano?',['Cantares gallegos','Follas novas','En las orillas del Sar','Leyendas'],2,'Las otras dos están en gallego.'],
+['¿Qué corriente filosófica influye en el Realismo?',['Positivismo','Ilustración','Idealismo','Existencialismo'],0,'Observación y experimentación.'],
+['El Naturalismo explica la conducta por…',['el destino','el entorno y la herencia','la razón','la religión'],1,'Determinismo.'],
+['¿Dónde surgen el Realismo y el Naturalismo?',['España','Francia','Rusia','Alemania'],1,'Flaubert, Zola, Stendhal.'],
+['¿Cuántos Episodios nacionales escribió Galdós?',['24','46','79','12'],1,'24 son las Novelas españolas contemporáneas; 79, las Rimas.'],
+['Doña Perfecta es una novela…',['espiritualista','de tesis','naturalista de Clarín','epistolar'],1,'Progresistas frente a conservadores.'],
+['¿Qué representa Fortunata?',['La burguesía','Las clases populares','El clero','La aristocracia'],1,'Jacinta representa la burguesía.'],
+['Misericordia y Nazarín son novelas…',['espiritualistas','de tesis','románticas','episodios nacionales'],0,'Sueño, locura, personajes quijotescos.'],
+['Pepita Jiménez es de…',['Valera','Galdós','Pardo Bazán','Clarín'],0,'Mezcla cartas y narración directa.'],
+['La Regenta transcurre en Vetusta, que representa…',['Madrid','Oviedo','Sevilla','La Coruña'],1,'Novela de Clarín (1884).'],
+['¿Quién es el confesor de Ana Ozores?',['Álvaro Mesía','Fermín de Pas','Juanito Santa Cruz','Don Diego'],1,'El Magistral.'],
+['¿Qué autora defendió el feminismo y escribió Los pazos de Ulloa?',['Rosalía de Castro','Emilia Pardo Bazán','Fernán Caballero','Doña Irene'],1,'También defendió el Naturalismo.'],
+['¿Qué autor del teatro realista ganó el Nobel?',['Echegaray','Tamayo y Baus','Galdós','Zorrilla'],0,'El gran galeoto.'],
+['¿Cuál de estos pertenece al grupo joven y progresista?',['Pereda','Alarcón','Clarín','Valera'],2,'Con Pardo Bazán y Blasco Ibáñez.'],
+['¿Qué cuento es de Clarín?',['¡Adiós, Cordera!','El viajero','Trafalgar','Miau'],0,'El viajero es de Pardo Bazán.']
+];
+let qs=[],ans={};
+const newQ=()=>{qs=Q.map((_,i)=>i).sort(()=>Math.random()-.5).slice(0,12);ans={};drawQ()};
+const drawQ=()=>{const done=Object.keys(ans).length,ok=qs.filter(i=>ans[i]===Q[i][2]).length;
+document.getElementById('qs').textContent=done===qs.length?`Nota: ${(ok/qs.length*10).toFixed(1).replace('.',',')} / 10`:`${done} de ${qs.length} respondidas · ${ok} bien`;
+document.getElementById('ql').innerHTML=qs.map((i,n)=>{const q=Q[i],a=ans[i];return `<div class="qq"><p>${n+1}. ${q[0]}</p><div class="opts">${q[1].map((o,j)=>`<button data-q="${i}" data-o="${j}" class="${a===undefined?'':j===q[2]?'ok':j===a?'ko':''}" ${a===undefined?'':'disabled'}>${o}</button>`).join('')}</div>${a===undefined?'':`<div class="why">${a===q[2]?'¡Bien! ':'Correcta: '+q[1][q[2]]+'. '}${q[3]}</div>`}</div>`}).join('')};
+document.getElementById('ql').onclick=e=>{const b=e.target.closest('button[data-q]');if(!b||b.disabled)return;ans[b.dataset.q]=+b.dataset.o;drawQ()};
+document.getElementById('qnew').onclick=()=>{newQ();scrollTo(0,document.getElementById('v-test').offsetTop-80)};
+newQ();
+
+const P=[
+['Explica las características del teatro neoclásico y relaciónalas con El sí de las niñas.','El Neoclasicismo (finales del XVIII) se basa en el didactismo, el utilitarismo y el arte reflexivo; sigue reglas como las tres unidades. Moratín usa el teatro para educar: en <i>El sí de las niñas</i> critica la mala educación de las jóvenes y los matrimonios concertados por interés. La resolución es racional: don Diego renuncia a casarse con doña Francisca al saber que ama a don Carlos. Mensaje: la felicidad nace de la libertad de elección.'],
+['Compara el teatro neoclásico y el romántico.','Neoclásico: respeta las tres unidades, separa géneros, busca enseñar (didactismo), apela a la razón. Romántico: rompe las unidades, mezcla lo trágico y lo cómico y la prosa con el verso, busca conmover, usa escenografía efectista (ruinas, cementerios) y personajes marginados con amores trágicos y un destino fatal.'],
+['¿Qué papel tiene el destino en Don Álvaro o la fuerza del sino?','El destino es el verdadero antagonista. Una cadena de desgracias (muerte accidental del padre de Leonor, venganza de los hermanos, duelos) lleva a la muerte de Leonor y al suicidio de don Álvaro. Es la máxima expresión del pesimismo romántico: el héroe no puede escapar de su destino.'],
+['Compara la poesía de Espronceda y la de Bécquer.','Espronceda: estilo grandilocuente, retórico y sonoro, polimetría y mucha adjetivación; temas de rebeldía y libertad («Canción del pirata»). Bécquer: estilo sencillo, cotidiano e íntimo; poemas breves y musicales (Rimas) sobre la poesía, el amor, la soledad y la muerte; une lo popular y lo culto y abre la poesía contemporánea.'],
+['Diferencias entre Realismo y Naturalismo.','Ambos parten del positivismo y de la observación. El Realismo reproduce fielmente la realidad, con personajes de rica psicología, denuncia social y ambientes burgueses, en prosa sencilla que refleja el habla viva. El Naturalismo es su evolución: explica la conducta por el entorno social y la herencia (determinismo); presenta pobreza y marginación en ambientes obreros, con un narrador omnisciente que actúa como científico.'],
+['Explica la obra de Benito Pérez Galdós.','Es el mejor novelista del Realismo español. Escribió Episodios nacionales (46 novelas sobre la historia del XIX), novelas de tesis (Doña Perfecta), Novelas españolas contemporáneas, retrato de Madrid (La desheredada, Miau, Fortunata y Jacinta, su mejor obra) y novelas espiritualistas (Misericordia, Nazarín). Destaca por la documentación, la psicología de los personajes y técnicas como el narrador omnisciente, el diálogo y el monólogo interior.']
+];
+document.getElementById('pl').innerHTML=P.map(p=>`<details><summary>${p[0]}</summary><div>${p[1]}</div></details>`).join('');
+
+const ex=new Date(2026,11,15),t=new Date();t.setHours(0,0,0,0);const dd=Math.round((ex-t)/864e5);
+document.getElementById('days').textContent=dd>0?dd:'¡Hoy!';
+document.getElementById('dlabel').textContent=dd>1?'días para el examen':dd===1?'día para el examen':dd===0?'examen martes 15':'examen hecho';
+
+const views=['esquema','autores','tarjetas','test','preguntas'];
+const route=()=>{const h=location.hash.slice(1),v=views.includes(h)?h:'esquema';for(const x of views)document.getElementById('v-'+x).classList.toggle('on',x===v);for(const a of document.querySelectorAll('#tabs a'))a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v)};
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
