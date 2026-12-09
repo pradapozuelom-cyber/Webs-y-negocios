@@ -1,5 +1,5 @@
 <title>Webs y Negocios</title>
-<meta name="claude:search" content="Presentación animada de Webs y Negocios: página web, asistente virtual que responde a clientes, vídeos para redes y presencia en Google para empresas. Se recorre como una web de una sola página con móviles animados, un chat que se escribe solo, un vídeo de ejemplo y los pasos para empezar. Parecido a un dossier comercial o una landing page de agencia.">
+<meta name="claude:search" content="Presentación animada de Webs y Negocios: página web, asistente virtual que responde a clientes y presencia en Google para empresas. Se recorre como una web de una sola página con móviles animados, un chat que se escribe solo, avisos de clientes reservados y los pasos para empezar. Parecido a un dossier comercial o una landing page de agencia.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -86,6 +86,8 @@ nav{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-
 /* video */
 .vid{width:100%;height:100%;object-fit:cover;display:block;background:#000}
 .play{position:absolute;left:14px;right:14px;bottom:16px;display:flex;justify-content:space-between;color:#fff;font-size:12px;font-weight:700;text-shadow:0 1px 3px #000}
+.noti{margin:12px 12px 0;background:rgba(255,255,255,.14);border-radius:18px;padding:11px 13px;font-size:12.5px;line-height:1.35;animation:pop .5s cubic-bezier(.2,1.4,.4,1) both}
+.noti b{display:block;font-size:13px;margin-bottom:2px}
 /* google */
 .gl{padding:44px 14px 14px;height:100%;background:#fff}
 .gBar{border:1.5px solid #dfe1e8;border-radius:30px;padding:11px 16px;font-size:14px;display:flex;gap:8px;align-items:center}
@@ -145,8 +147,8 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </section>
 
 <div class="strip" aria-hidden="true"><div>
-  <span>Página web</span><em>✦</em><span>Asistente 24 h</span><em>✦</em><span>Vídeos para redes</span><em>✦</em><span>Google</span><em>✦</em><span>Reservas automáticas</span><em>✦</em>
-  <span>Página web</span><em>✦</em><span>Asistente 24 h</span><em>✦</em><span>Vídeos para redes</span><em>✦</em><span>Google</span><em>✦</em><span>Reservas automáticas</span><em>✦</em>
+  <span>Página web</span><em>✦</em><span>Asistente 24 h</span><em>✦</em><span>Responde a las 3 a.m.</span><em>✦</em><span>Google</span><em>✦</em><span>Reservas automáticas</span><em>✦</em>
+  <span>Página web</span><em>✦</em><span>Asistente 24 h</span><em>✦</em><span>Responde a las 3 a.m.</span><em>✦</em><span>Google</span><em>✦</em><span>Reservas automáticas</span><em>✦</em>
 </div></div>
 
 <section class="band" id="que"><div class="in">
@@ -194,12 +196,15 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </div>
 
   <div class="row">
-    <div class="dev"><div class="phone"><div class="notch"></div><div class="scr" style="background:#000">
-      <video class="vid" src="video_ejemplo.mp4" poster="video_poster.jpg" autoplay muted loop playsinline></video>
-      <div class="play"><span>▶ Vídeo de ejemplo</span><span>0:14</span></div>
+    <div class="dev"><div class="phone"><div class="notch"></div><div class="scr" style="background:linear-gradient(170deg,#1b2350,#0b0e1e);color:#fff">
+      <div style="padding:52px 16px 0;text-align:center"><div style="font:700 56px 'Space Grotesk'">08:00</div><div style="font-size:13px;opacity:.7">Martes, al despertar</div></div>
+      <div class="noti" style="animation-delay:.2s"><b>Asistente · 3 clientes nuevos esta noche</b>Lucía, Pedro y Ana han reservado cita.</div>
+      <div class="noti" style="animation-delay:.9s"><b>Cita · Pedro G.</b>Hoy a las 9:00 · Cambio de frenos</div>
+      <div class="noti" style="animation-delay:1.6s"><b>Presupuesto pedido · Ana R.</b>Quiere precio de 4 neumáticos. Te dejé su teléfono.</div>
+      <div class="noti" style="animation-delay:2.3s"><b>Preguntas respondidas: 14</b>Horarios, ubicación y servicios. Sin que tú contestes ninguna.</div>
     </div></div></div>
-    <div><span class="num">03</span><h2>Vídeos que paran el dedo</h2><p class="lead">Vídeos cortos para Instagram, TikTok y tu web: animados o con fotos y vídeos de tu negocio, con ritmo, textos y música. Para que te conozcan sin que tengas que grabar ni editar.</p>
-      <ul class="ul"><li>Formato vertical para redes</li><li>Gancho en el primer segundo</li><li>Hechos con el estilo de tu marca</li></ul></div>
+    <div><span class="num">03</span><h2>Te despiertas con los clientes ya apuntados</h2><p class="lead">Mientras tú descansas o estás trabajando, el asistente atiende, reserva y te deja todo ordenado. Tú solo miras el móvil y empiezas el día.</p>
+      <ul class="ul"><li>Aviso al momento de cada cita o contacto</li><li>Nombre, teléfono y lo que necesita cada cliente</li><li>Responde las preguntas repetidas por ti</li></ul></div>
   </div>
 
   <div class="row rev">
