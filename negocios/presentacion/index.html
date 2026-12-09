@@ -1,0 +1,258 @@
+<title>Webs y Negocios</title>
+<meta name="claude:search" content="Presentación animada de Webs y Negocios: página web, asistente virtual que responde a clientes, vídeos para redes y presencia en Google para empresas. Se recorre como una web de una sola página con móviles animados, un chat que se escribe solo, un vídeo de ejemplo y los pasos para empezar. Parecido a un dossier comercial o una landing page de agencia.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a sales piece that must make a business owner say "qué pasada"
+   IDEA a working day of their business, shown live on phones: the web, the bot answering at 3 a.m., the video, Google
+   PICTURE a big phone in the hero where a customer chat types itself; every section has its own live device
+   COLOUR night ink #0b0e1e ground, electric yellow #ffe11a brand, white device surfaces, signal green for "hecho"
+   TYPE Space Grotesk 700 display + Inter text
+   LAYOUT laptop: title left, phone right, then full-width bands alternating device/text; phone: title, phone, text */
+:root{color-scheme:dark;--bg:#0b0e1e;--bg2:#12162c;--ink:#f4f5fb;--mute:#a9aec8;--yel:#ffe11a;--blu:#4d6bff;--grn:#2fd27a;--line:rgba(255,255,255,.12)}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(48px,7vw,110px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.05}
+h1{font-size:clamp(40px,6.4vw,78px)}
+h2{font-size:clamp(32px,4.4vw,54px);margin-bottom:18px}
+h3{font-size:22px;margin-bottom:6px}
+p.lead{font-size:clamp(17px,1.6vw,20px);color:var(--mute);max-width:34em}
+.logo{display:flex;align-items:center;gap:10px;font:700 17px "Space Grotesk",sans-serif}
+.logo svg{width:34px;height:34px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--yel);color:#0b0e1e;font-weight:700;text-decoration:none;padding:15px 24px;border-radius:40px;font-size:17px;transition:transform .2s}
+.btn:hover{transform:translateY(-2px) scale(1.02)}
+.btn.sec{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+/* hero */
+.hero{margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 28px);background:radial-gradient(900px 600px at 80% 30%,#1f2a6b 0,transparent 60%),radial-gradient(600px 500px at 10% 90%,#2a1d55 0,transparent 60%),var(--bg);position:relative;overflow:hidden}
+.heroG{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,5vw,70px);align-items:center;margin-top:clamp(30px,6vw,70px)}
+.hero h1 span{color:var(--yel)}
+.hero .lead{margin:22px 0 30px}
+.acc{display:flex;gap:12px;flex-wrap:wrap}
+.bolt{position:absolute;right:-60px;top:-40px;width:420px;opacity:.07;pointer-events:none}
+/* phone */
+.phone{width:min(330px,82vw);aspect-ratio:9/19;margin:0 auto;border-radius:46px;background:#05060d;padding:11px;box-shadow:0 0 0 2px #2a2f4a,0 40px 80px -20px rgba(0,0,0,.7),0 0 120px -30px rgba(77,107,255,.6);position:relative}
+.scr{width:100%;height:100%;border-radius:36px;overflow:hidden;background:#fff;color:#141726;position:relative}
+.notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:90px;height:24px;background:#05060d;border-radius:20px;z-index:3}
+.chatTop{background:#101532;color:#fff;padding:44px 16px 12px;display:flex;gap:10px;align-items:center}
+.av{width:38px;height:38px;border-radius:50%;background:var(--yel);display:grid;place-items:center;color:#101532;font:700 16px "Space Grotesk"}
+.chatTop b{display:block;font-size:15px}.chatTop small{font-size:12px;color:#8ff0b8}
+.msgs{padding:14px 12px;display:flex;flex-direction:column;gap:9px;background:#eef0f7;height:calc(100% - 96px);overflow:hidden;justify-content:flex-end}
+.m{max-width:82%;padding:9px 12px;border-radius:16px;font-size:14px;line-height:1.35;animation:pop .35s cubic-bezier(.2,1.4,.4,1) both}
+.c{align-self:flex-end;background:#2b3fd6;color:#fff;border-bottom-right-radius:4px}
+.b{align-self:flex-start;background:#fff;border-bottom-left-radius:4px;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.t{font-size:11px;color:#8a90aa;align-self:center}
+.dots{display:inline-flex;gap:4px}.dots i{width:7px;height:7px;border-radius:50%;background:#9aa0bb;animation:blink 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.9)}}
+@keyframes blink{50%{opacity:.25}}
+.badge{position:absolute;background:#fff;color:#141726;border-radius:16px;padding:10px 14px;font-size:13px;font-weight:600;box-shadow:0 20px 40px -10px rgba(0,0,0,.5);display:flex;gap:9px;align-items:center;animation:float 5s ease-in-out infinite}
+.badge i{width:10px;height:10px;border-radius:50%;background:var(--grn);flex:none}
+.b1{left:-40px;top:22%}.b2{right:-30px;bottom:-14px;animation-delay:-2.5s}
+@keyframes float{50%{transform:translateY(-12px)}}
+.pw{position:relative}
+/* strip */
+.strip{border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;padding-block:18px;background:var(--bg2)}
+.strip div{display:inline-block;animation:run 28s linear infinite;font:700 clamp(20px,2.4vw,28px) "Space Grotesk"}
+.strip span{margin:0 26px}.strip em{color:var(--yel);font-style:normal}
+@keyframes run{to{transform:translateX(-50%)}}
+/* feature rows */
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,90px);align-items:center}
+.row+.row{margin-top:clamp(70px,9vw,130px)}
+.row.rev .dev{order:2}
+.num{font:700 15px "Space Grotesk";color:var(--yel);margin-bottom:14px;display:inline-block;border:1.5px solid var(--yel);border-radius:30px;padding:4px 12px}
+.ul{list-style:none;margin-top:20px;display:grid;gap:10px}
+.ul li{display:flex;gap:12px;color:#d9dcec}
+.ul li:before{content:"";flex:none;width:22px;height:22px;border-radius:50%;background:var(--grn) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12l4 4 8-8' fill='none' stroke='%23062' stroke-width='3'/%3E%3C/svg%3E") center/16px no-repeat;margin-top:2px}
+/* web mock */
+.site{height:100%;overflow:hidden;position:relative}
+.siteIn{animation:scroll 14s ease-in-out infinite alternate}
+@keyframes scroll{0%,12%{transform:translateY(0)}88%,100%{transform:translateY(-58%)}}
+.sNav{display:flex;justify-content:space-between;align-items:center;padding:42px 16px 12px;font:700 15px "Space Grotesk"}
+.sNav span{background:#e2451f;color:#fff;font:600 11px Inter;padding:7px 11px;border-radius:20px}
+.sHero{margin:0 12px;border-radius:20px;background:linear-gradient(150deg,#e2451f,#ff8a3d);color:#fff;padding:22px 16px;height:220px;position:relative;overflow:hidden}
+.sHero b{font:700 26px/1.05 "Space Grotesk";display:block;max-width:9em}
+.sHero small{display:block;margin-top:8px;font-size:12px;opacity:.9}
+.sHero .ck{position:absolute;right:-10px;bottom:-10px;width:130px}
+.sSec{padding:16px 14px 4px;font:700 16px "Space Grotesk"}
+.sGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 12px}
+.sCard{background:#f3f4f8;border-radius:14px;padding:12px;font-size:12px}
+.sCard b{display:block;font-size:13px}.sCard i{display:block;height:46px;border-radius:9px;margin-bottom:8px;font-style:normal}
+.sRev{margin:10px 12px;background:#f3f4f8;border-radius:14px;padding:12px;font-size:12px}
+.stars{color:#f5a400;letter-spacing:2px}
+.sBtn{margin:12px;background:#141726;color:#fff;text-align:center;border-radius:30px;padding:12px;font-weight:700;font-size:13px}
+/* video */
+.vid{width:100%;height:100%;object-fit:cover;display:block;background:#000}
+.play{position:absolute;left:14px;right:14px;bottom:16px;display:flex;justify-content:space-between;color:#fff;font-size:12px;font-weight:700;text-shadow:0 1px 3px #000}
+/* google */
+.gl{padding:44px 14px 14px;height:100%;background:#fff}
+.gBar{border:1.5px solid #dfe1e8;border-radius:30px;padding:11px 16px;font-size:14px;display:flex;gap:8px;align-items:center}
+.gBar .cur{display:inline-block;width:2px;height:16px;background:#2b3fd6;animation:blink 1s infinite;vertical-align:middle}
+.map{margin-top:12px;height:150px;border-radius:14px;background:#e8efe3;position:relative;overflow:hidden}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.pin{position:absolute;left:52%;top:30%;width:30px;animation:drop 2.4s cubic-bezier(.3,1.6,.5,1) infinite}
+@keyframes drop{0%{transform:translateY(-60px);opacity:0}25%,85%{transform:translateY(0);opacity:1}100%{opacity:0}}
+.res{margin-top:10px;border-radius:14px;padding:12px;border:1.5px solid #dfe1e8;font-size:12px}
+.res.top{border:2px solid #2b3fd6;box-shadow:0 8px 20px -8px rgba(43,63,214,.5)}
+.res b{font-size:14px;display:block}.res .op{color:#14924a;font-weight:600}
+.res.dim{opacity:.45}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:40px;position:relative}
+.steps:before{content:"";position:absolute;left:4%;right:4%;top:30px;height:3px;background:linear-gradient(90deg,var(--yel),var(--blu));opacity:.5}
+.st{position:relative}
+.st .n{width:62px;height:62px;border-radius:50%;background:var(--bg);border:3px solid var(--yel);display:grid;place-items:center;font:700 24px "Space Grotesk";color:var(--yel);margin-bottom:18px;position:relative}
+.st:nth-child(2) .n{animation-delay:.6s}.st:nth-child(3) .n{animation-delay:1.2s}.st:nth-child(4) .n{animation-delay:1.8s}
+.st .n{animation:glow 2.4s infinite}
+@keyframes glow{0%,30%{box-shadow:0 0 0 0 rgba(255,225,26,.6);background:var(--yel);color:var(--bg)}60%,100%{box-shadow:0 0 0 18px rgba(255,225,26,0);background:var(--bg);color:var(--yel)}}
+.st p{color:var(--mute)}
+.final{background:var(--yel);color:#0b0e1e;text-align:left}
+.final .in{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:40px;align-items:center}
+.final p{font-size:19px;margin-top:14px;max-width:30em}
+.final .btn{background:#0b0e1e;color:var(--yel);font-size:19px;padding:18px 28px}
+.tel{font:700 clamp(30px,4vw,44px) "Space Grotesk";margin-top:14px;white-space:nowrap}
+footer{color:var(--mute);font-size:13px}
+footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:860px){.heroG,.row,.final .in{grid-template-columns:minmax(0,1fr)}.row.rev .dev{order:0}.steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:34px}.steps:before{display:none}.b1{left:-6px}.b2{right:-6px}}
+@media(max-width:600px){.hide-s{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<section class="band hero">
+  <svg class="bolt" viewBox="0 0 100 160"><path d="M60 0L10 90h34l-14 70 60-100H52z" fill="#ffe11a"/></svg>
+  <div class="in">
+    <nav>
+      <div class="logo"><svg viewBox="0 0 34 34"><rect width="34" height="34" rx="10" fill="#ffe11a"/><path d="M19 5L9 19h7l-3 10 11-15h-7z" fill="#0b0e1e"/></svg>Webs y Negocios</div>
+      <a class="btn sec hide-s" href="https://wa.me/34644168165">Hablemos por WhatsApp</a>
+    </nav>
+    <div class="heroG">
+      <div>
+        <h1>Tu negocio atiende, vende y se da a conocer. <span>Incluso mientras duermes.</span></h1>
+        <p class="lead">Página web, asistente virtual que responde a tus clientes al momento y vídeos que llaman la atención en redes. Todo hecho a medida y sin que tengas que tocar nada técnico.</p>
+        <div class="acc"><a class="btn" href="https://wa.me/34644168165">Quiero ver mi demo</a><a class="btn sec" href="#que">Ver qué hacemos</a></div>
+      </div>
+      <div class="pw">
+        <div class="phone"><div class="notch"></div><div class="scr">
+          <div class="chatTop"><div class="av">TN</div><div><b>Tu Negocio</b><small>● En línea · responde al momento</small></div></div>
+          <div class="msgs" id="chat"></div>
+        </div></div>
+        <div class="badge b1"><i></i>Cita reservada · 03:12</div>
+        <div class="badge b2"><i></i>Nuevo cliente desde Google</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="strip" aria-hidden="true"><div>
+  <span>Página web</span><em>✦</em><span>Asistente 24 h</span><em>✦</em><span>Vídeos para redes</span><em>✦</em><span>Google</span><em>✦</em><span>Reservas automáticas</span><em>✦</em>
+  <span>Página web</span><em>✦</em><span>Asistente 24 h</span><em>✦</em><span>Vídeos para redes</span><em>✦</em><span>Google</span><em>✦</em><span>Reservas automáticas</span><em>✦</em>
+</div></div>
+
+<section class="band" id="que"><div class="in">
+  <h2>Qué hacemos por tu empresa</h2>
+  <p class="lead" style="margin-bottom:clamp(50px,7vw,90px)">Cuatro piezas que trabajan juntas para que te encuentren, confíen en ti y te escriban.</p>
+
+  <div class="row">
+    <div class="dev"><div class="phone"><div class="notch"></div><div class="scr site"><div class="siteIn">
+      <div class="sNav">Taller Roda<span>Pedir cita</span></div>
+      <div class="sHero"><b>Tu coche, listo hoy mismo.</b><small>Mecánica, neumáticos y ITV sin esperas.</small>
+        <svg class="ck" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="rgba(255,255,255,.18)"/><circle cx="60" cy="60" r="34" fill="none" stroke="#fff" stroke-width="10"/><circle cx="60" cy="60" r="10" fill="#fff"/></svg></div>
+      <div class="sSec">Servicios</div>
+      <div class="sGrid">
+        <div class="sCard"><i style="background:#ffd9cc"></i><b>Revisión</b>Aceite y filtros</div>
+        <div class="sCard"><i style="background:#d6e0ff"></i><b>Neumáticos</b>Todas las marcas</div>
+        <div class="sCard"><i style="background:#d8f5e3"></i><b>Pre-ITV</b>Pasa a la primera</div>
+        <div class="sCard"><i style="background:#fff1c2"></i><b>Frenos</b>Revisión gratis</div>
+      </div>
+      <div class="sSec">Opiniones</div>
+      <div class="sRev"><span class="stars">★★★★★</span><br>"Me lo arreglaron en el día y me explicaron todo."</div>
+      <div class="sRev"><span class="stars">★★★★★</span><br>"Trato de diez. Repetiré seguro."</div>
+      <div class="sBtn">Pedir cita por WhatsApp</div>
+      <div class="sSec">Dónde estamos</div>
+      <div class="sRev">Abierto de lunes a viernes · 8:00 a 19:00</div>
+    </div></div></div></div>
+    <div><span class="num">01</span><h2>Una web que da ganas de llamarte</h2><p class="lead">Diseñada primero para el móvil, que es donde te buscan. Rápida, clara y con un botón para pedir cita o escribirte en un toque.</p>
+      <ul class="ul"><li>Tus servicios, fotos y opiniones bien presentados</li><li>Botón directo a WhatsApp, llamada o reserva</li><li>Tu dominio propio y lista para Google</li></ul></div>
+  </div>
+
+  <div class="row rev">
+    <div class="dev"><div class="phone"><div class="notch"></div><div class="scr">
+      <div class="chatTop"><div class="av">TR</div><div><b>Asistente de Taller Roda</b><small>● Responde al momento</small></div></div>
+      <div class="msgs">
+        <div class="t">Hoy · 23:47</div>
+        <div class="m c">¿Cuánto tardáis en cambiar las pastillas de freno?</div>
+        <div class="m b">¡Hola! Normalmente en una hora lo tienes listo 🙂 ¿Quieres que te reserve hueco mañana?</div>
+        <div class="m c">Sí, por la mañana</div>
+        <div class="m b">Tengo libre a las 9:00 o a las 11:30. ¿Cuál te viene mejor?</div>
+        <div class="m c">A las 9</div>
+        <div class="m b">¡Reservado! Mañana a las 9:00. Te mando un recordatorio esta noche ✅</div>
+      </div>
+    </div></div></div>
+    <div><span class="num">02</span><h2>Un asistente que nunca deja a un cliente sin respuesta</h2><p class="lead">Contesta al instante a cualquier hora con la información de tu negocio: horarios, servicios, presupuestos y citas. Tú solo recibes los clientes ya listos.</p>
+      <ul class="ul"><li>Funciona en tu web y puede ir en WhatsApp</li><li>Habla como tú quieras: cercano o formal</li><li>Te avisa de cada reserva o contacto nuevo</li></ul></div>
+  </div>
+
+  <div class="row">
+    <div class="dev"><div class="phone"><div class="notch"></div><div class="scr" style="background:#000">
+      <video class="vid" src="video_ejemplo.mp4" poster="video_poster.jpg" autoplay muted loop playsinline></video>
+      <div class="play"><span>▶ Vídeo de ejemplo</span><span>0:14</span></div>
+    </div></div></div>
+    <div><span class="num">03</span><h2>Vídeos que paran el dedo</h2><p class="lead">Vídeos cortos para Instagram, TikTok y tu web: animados o con fotos y vídeos de tu negocio, con ritmo, textos y música. Para que te conozcan sin que tengas que grabar ni editar.</p>
+      <ul class="ul"><li>Formato vertical para redes</li><li>Gancho en el primer segundo</li><li>Hechos con el estilo de tu marca</li></ul></div>
+  </div>
+
+  <div class="row rev">
+    <div class="dev"><div class="phone"><div class="notch"></div><div class="scr gl">
+      <div class="gBar"><svg width="16" height="16" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7" fill="none" stroke="#666" stroke-width="2.5"/><path d="M15 15l6 6" stroke="#666" stroke-width="2.5"/></svg><span id="q"></span><span class="cur"></span></div>
+      <div class="map"><svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice"><path d="M0 40h300M0 105h300M70 0v150M190 0v150" stroke="#fff" stroke-width="12"/><path d="M0 75C80 60 150 95 300 70" stroke="#cfe0f5" stroke-width="16" fill="none"/></svg>
+        <svg class="pin" viewBox="0 0 30 40"><path d="M15 0C7 0 0 6 0 15c0 11 15 25 15 25s15-14 15-25C30 6 23 0 15 0z" fill="#e2451f"/><circle cx="15" cy="15" r="6" fill="#fff"/></svg></div>
+      <div class="res top"><b>Taller Roda</b><span class="stars">★★★★★</span> 4,9 · <span class="op">Abierto ahora</span><br>Web · Cómo llegar · WhatsApp</div>
+      <div class="res dim"><b>Otro taller</b>★★★☆☆ 3,6 · Cerrado</div>
+      <div class="res dim"><b>Otro taller más</b>Sin web ni fotos</div>
+    </div></div></div>
+    <div><span class="num">04</span><h2>Que te encuentren cuando te buscan</h2><p class="lead">Tu ficha de Google bien montada y tu web preparada para que, cuando alguien de tu zona busque lo que haces, aparezcas tú con buena pinta.</p>
+      <ul class="ul"><li>Fotos, horario y servicios al día</li><li>Enlace directo a web, mapa y WhatsApp</li><li>Te ayudo a conseguir más reseñas</li></ul></div>
+  </div>
+  <p style="color:var(--mute);font-size:13px;margin-top:50px">Los negocios de los ejemplos son inventados, para que veas cómo quedaría.</p>
+</div></section>
+
+<section class="band" style="background:var(--bg2)"><div class="in">
+  <h2>Así trabajamos</h2>
+  <p class="lead">Sin líos, sin letra pequeña y hablando siempre con la misma persona.</p>
+  <div class="steps">
+    <div class="st"><div class="n">1</div><h3>Hablamos</h3><p>Me cuentas a qué se dedica tu empresa y qué necesitas.</p></div>
+    <div class="st"><div class="n">2</div><h3>Ves tu demo</h3><p>Te preparo tu web y tu asistente con tu nombre antes de decidir nada.</p></div>
+    <div class="st"><div class="n">3</div><h3>Lo ajustamos</h3><p>Cambiamos textos, fotos y colores hasta que te encante.</p></div>
+    <div class="st"><div class="n">4</div><h3>Lo lanzamos</h3><p>Todo funcionando, y yo me encargo de que siga así.</p></div>
+  </div>
+</div></section>
+
+<section class="band final"><div class="in">
+  <div><h2>Primero lo ves con tu nombre. Luego decides.</h2><p>Te preparo una demo de tu web y tu asistente sin compromiso. Si te convence, seguimos; si no, no pasa nada.</p></div>
+  <div><a class="btn" href="https://wa.me/34644168165">Pedir mi demo</a><div class="tel">644 168 165</div><div style="font-weight:600">WhatsApp o llamada</div></div>
+</div></section>
+
+<footer class="band" style="padding-block:28px"><div class="in"><span>Webs y Negocios · Webs, asistentes virtuales y vídeos para empresas</span><span>WhatsApp 644 168 165</span></div></footer>
+
+<script>
+{
+const chat=document.getElementById('chat');
+const guion=[['t','Hoy · 03:12'],['c','Hola, ¿tenéis hueco mañana?'],['b','¡Hola! 😊 Sí, mañana tengo libre a las 10:00 y a las 17:30. ¿Te reservo alguna?'],['c','A las 17:30 perfecto'],['b','¡Hecho! Mañana a las 17:30. ¿Me dices tu nombre?'],['c','Lucía'],['b','Gracias, Lucía. Te llegará un recordatorio ✅']];
+const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const pinta=(k,txt)=>{const d=document.createElement('div');d.className=k==='t'?'t':'m '+k;d.textContent=txt;chat.appendChild(d);return d};
+if(quieto){guion.forEach(g=>pinta(g[0],g[1]))}else{
+  let i=0;
+  const paso=()=>{
+    if(i>=guion.length){setTimeout(()=>{chat.innerHTML='';i=0;paso()},4000);return}
+    const [k,txt]=guion[i++];
+    if(k==='b'){const e=document.createElement('div');e.className='m b';e.innerHTML='<span class="dots"><i></i><i></i><i></i></span>';chat.appendChild(e);
+      setTimeout(()=>{e.remove();pinta(k,txt);setTimeout(paso,1300)},1100)}
+    else{pinta(k,txt);setTimeout(paso,k==='t'?400:1100)}
+  };
+  guion.slice(0,3).forEach(g=>pinta(g[0],g[1]));i=3;setTimeout(paso,1200);
+}
+const q=document.getElementById('q');const frase='taller mecánico cerca de mí';
+if(quieto){q.textContent=frase}else{let j=0;const escribe=()=>{q.textContent=frase.slice(0,j);j++;if(j<=frase.length)setTimeout(escribe,90);else setTimeout(()=>{j=0;escribe()},3500)};escribe()}
+}
+</script>
