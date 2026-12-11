@@ -34,7 +34,7 @@ ESCENAS = [
     {"tipo": "tapon", "lineas": [("N", "Además, la puerta es como un tapón: es más grande que el hueco. Para abrirla, primero hay que meterla hacia dentro… contra esas diez toneladas.")]},
     {"tipo": "cierre", "lineas": [("N", "Y por si acaso: fuera hay cincuenta grados bajo cero."),
                                   ("P", "Vale, vale… me siento."),
-                                  ("N", "Sígueme para ver qué le pasa a Palito mañana. Esto es lo último… y ya.")]},
+                                  ("N", "Sígueme para más aventuras de Palito. Esto es lo último… y ya.")]},
 ]
 
 SUELO_A = 1470
@@ -318,7 +318,7 @@ def esc_cierre(fr, ui, p, e, ctx):
         k = eb(cl((p - p3) / 0.12))
         stick(d, W / 2, 1560, 0.6, dict(lean=0, piernas=[(12, 0), (-12, 0)], brazos=[(160, 175), (160, 175)]), cara="feliz", t=t)
         texto(du, (W / 2, 420), "SÍGUEME", int(150 * max(k, .05)), AMARILLO, stroke=13)
-        texto(du, (W / 2, 560), "mañana, otra de Palito", int(60 * max(k, .05)), BLANCO, stroke=7)
+        texto(du, (W / 2, 560), "más aventuras de Palito", int(60 * max(k, .05)), BLANCO, stroke=7)
         if p > pf:
             k2 = eb(cl((p - pf) / 0.1))
             gs.rayo(du, W / 2 - 60, 650, 170, AMARILLO)

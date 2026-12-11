@@ -34,7 +34,7 @@ ESCENAS = [
                                   ("N", "El problema es salir. Para sacar una pierna de golpe, haría falta la fuerza de levantar un coche.")]},
     {"tipo": "truco", "lineas": [("N", "El truco: mueve las piernas despacito, para que entre agua. Túmbate hacia atrás, como si flotaras en la piscina. Y sal poco a poco.")]},
     {"tipo": "cierre", "lineas": [("P", "¡Libre!"),
-                                  ("N", "Sígueme para ver qué le pasa a Palito mañana. Esto es lo último… y ya.")]},
+                                  ("N", "Sígueme para más aventuras de Palito. Esto es lo último… y ya.")]},
 ]
 
 NIVEL = 1420          # superficie de la arena movediza
@@ -279,7 +279,7 @@ def esc_cierre(fr, ui, p, e, ctx):
         k = eb(cl((p - p2) / 0.12))
         stick(d, W / 2, 1560, 0.6, dict(lean=0, piernas=[(12, 0), (-12, 0)], brazos=[(160, 175), (160, 175)]), cara="feliz", t=t)
         texto(du, (W / 2, 420), "SÍGUEME", int(150 * max(k, .05)), AMARILLO, stroke=13)
-        texto(du, (W / 2, 560), "mañana, otra de Palito", int(60 * max(k, .05)), BLANCO, stroke=7)
+        texto(du, (W / 2, 560), "más aventuras de Palito", int(60 * max(k, .05)), BLANCO, stroke=7)
         if p > pf:
             k2 = eb(cl((p - pf) / 0.1))
             gs.rayo(du, W / 2 - 60, 650, 170, AMARILLO)
