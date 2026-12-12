@@ -326,11 +326,11 @@ def main(solo_frames=None):
     alarma = np.sign(np.sin(2 * np.pi * 760 * ta)) * 0.07
     x = 0.0
     while x < S["mito"]["fin"]:
-        poner(alarma, x, 1.0)
+        poner(alarma, x, 0.35)
         x += 0.5
     for i in range(int(S["mito"]["fin"])):
-        poner(caida, i, 0.5)
-    poner(chasquido, 0.0, 1.3)
+        poner(caida, i, 0.12)
+    poner(chasquido, 0.0, 0.8)
     poner(boom, 0.05, 1.0)
     for s in segs[1:]:
         poner(gs.whoosh(), s["ini"] - 0.15, 0.6)
@@ -345,7 +345,11 @@ def main(solo_frames=None):
     poner(ding, at("freno", "otis"), 0.9)
     poner(ding, at("cierre", "sigueme"), 1.0)
     mus = st.musica_tension(segs, len(voz))
-    mezcla = np.clip(voz + sfx * 0.9 + mus, -1, 1)
+    # la voz manda: baja efectos y música mientras se habla
+    env = np.convolve(np.abs(voz), np.ones(int(0.05 * SR)) / int(0.05 * SR), mode="same")
+    env = np.convolve(np.clip(env / 0.05, 0, 1), np.ones(int(0.25 * SR)) / int(0.25 * SR), mode="same")
+    duck = 1 - 0.7 * env
+    mezcla = np.clip(voz * 1.1 + (sfx * 0.9 + mus) * duck, -1, 1)
     wav = SALIDA / "ascensor.wav"
     with wave.open(str(wav), "wb") as wf:
         wf.setnchannels(1)
