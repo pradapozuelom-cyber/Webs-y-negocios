@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apuntes de literatura</title>
+<meta name="claude:search" content="Apuntes para leer y estudiar de literatura española de los siglos XVIII y XIX, en cuatro puntos: teatro del XVIII, teatro del XIX, lírica romántica y novela realista. Cada punto lleva su teoría y justo debajo las fichas de sus autores con características y obras. Parecido a unos apuntes o un resumen de bachillerato.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study, one long readable document: clear, calm, a little theatrical
+   IDEA a theatre programme in three acts: Razón (blue), Emoción (crimson), Realidad (ochre)
+   PICTURE three tall act columns with their period and key works, the whole syllabus at a glance
+   COLOUR white paper / night ink; blue #1d4f91, crimson #b0233a, ochre #8a6418
+   TYPE Spectral display + Source Sans 3 text
+   LAYOUT title + countdown across the top, act columns beneath; tabs; phone stacks everything */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121316);--ink:light-dark(#17181b,#ecebe7);--mute:light-dark(#5b5e66,#a5a8b0);--line:light-dark(#e2e2e6,#2c2e34);--card:light-dark(#f6f6f8,#1b1d21);
+--raz:light-dark(#1d4f91,#7fb0f0);--emo:light-dark(#b0233a,#f08a99);--rea:light-dark(#8a6418,#e0b45a);
+--razbg:light-dark(#e8eef8,#16233a);--emobg:light-dark(#f9e7ea,#33161c);--reabg:light-dark(#f6efdf,#2c2414)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Spectral,Georgia,serif;line-height:1.08;letter-spacing:-.015em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px)}
+h2{font-size:clamp(26px,3.4vw,34px);margin-bottom:12px}
+h3{font-size:21px;margin:20px 0 6px}
+p{margin:6px 0}
+ul{margin:6px 0;padding-left:1.2em}
+li{margin:3px 0}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top .wrap{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-end;justify-content:space-between}
+.top p{color:var(--mute);margin-top:10px;max-width:60ch}
+.count{border:2px solid var(--ink);border-radius:14px;padding:10px 18px;text-align:center;white-space:nowrap}
+.count b{display:block;font:700 44px/1 Spectral,serif}
+.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding-top:0}
+.act{padding:22px clamp(16px,2.4vw,30px) 26px;color:var(--ink)}
+.act.r{background:var(--razbg)}.act.e{background:var(--emobg)}.act.x{background:var(--reabg)}
+.act .k{font:700 15px/1 "Source Sans 3",sans-serif}
+.act.r .k,.r .c{color:var(--raz)}.act.e .k,.e .c{color:var(--emo)}.act.x .k,.x .c{color:var(--rea)}
+.act h2{margin:6px 0 4px}
+.act .per{color:var(--mute);font-size:15px;margin-bottom:14px}
+.work{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:8px;padding:7px 0;border-top:1px solid color-mix(in srgb,var(--ink) 14%,transparent);font-size:16px;line-height:1.3}
+.work .c{font-weight:700;font-variant-numeric:tabular-nums}
+.work i{font-style:italic;font-weight:600}
+.work span{color:var(--mute)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px)}
+nav a{flex:none;padding:10px 16px;border-radius:999px;color:var(--ink);text-decoration:none;font-weight:600;min-height:44px;display:flex;align-items:center}
+nav a[aria-current]{background:var(--ink);color:var(--bg)}
+.view{display:none}.view.on{display:block}
+.sec{border-radius:16px;padding:20px clamp(16px,2.5vw,28px);margin:0 0 22px}
+.sec.r{background:var(--razbg)}.sec.e{background:var(--emobg)}.sec.x{background:var(--reabg)}
+.sec h2 .n{font-size:.8em;opacity:.7}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.box{background:var(--bg);border-radius:12px;padding:14px 16px}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--bg);border-radius:12px;overflow:hidden;font-size:16px}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}
+th{font-weight:700}
+td:first-child{font-weight:600;white-space:nowrap}
+.tip{font-size:15px;color:var(--mute)}
+mark{background:color-mix(in srgb,var(--rea) 22%,transparent);color:inherit;padding:0 2px;border-radius:3px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+button{font:inherit;font-weight:600;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer}
+button:focus-visible,nav a:focus-visible{outline:3px solid var(--raz);outline-offset:2px}
+button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.authors{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.au{border-radius:14px;padding:16px 18px;border:1px solid var(--line);background:var(--card)}
+.au h3{margin:0 0 2px}
+.au .tag{font-size:14px;font-weight:700}
+.au.r .tag{color:var(--raz)}.au.e .tag{color:var(--emo)}.au.x .tag{color:var(--rea)}
+.au .ob{margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+.au .ob i{font-weight:600}
+.flash{max-width:720px;margin:0 auto;text-align:center}
+.card{min-height:260px;border-radius:20px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:28px;cursor:pointer;border:2px solid var(--line);background:var(--card);user-select:none}
+.card .q{font:700 clamp(24px,3.6vw,32px)/1.15 Spectral,serif}
+.card .a{font-size:18px;text-align:left;max-width:56ch}
+.card .h{margin-top:16px;color:var(--mute);font-size:14px}
+.card.r{border-color:var(--raz)}.card.e{border-color:var(--emo)}.card.x{border-color:var(--rea)}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+.prog{color:var(--mute);margin:10px 0;font-variant-numeric:tabular-nums}
+.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin:8px auto 0;max-width:420px}
+.bar div{height:100%;background:var(--rea);transition:width .3s}
+.qz{max-width:760px;margin:0 auto}
+.qq{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px}
+.qq p{font-weight:700;margin:0 0 10px}
+.opts{display:grid;gap:8px}
+.opts button{border-radius:10px;text-align:left;font-weight:400}
+.opts button.ok{background:color-mix(in srgb,#2e8b57 22%,var(--bg));border-color:#2e8b57}
+.opts button.ko{background:color-mix(in srgb,var(--emo) 20%,var(--bg));border-color:var(--emo)}
+.why{font-size:15px;color:var(--mute);margin-top:8px}
+.score{font:700 30px Spectral,serif;text-align:center;margin:10px 0 18px}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:12px;background:var(--card)}
+summary{font-weight:700;cursor:pointer;min-height:28px}
+details div{margin-top:10px}
+@media(max-width:900px){.acts{grid-template-columns:minmax(0,1fr)}.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){body{font-size:16px}table{font-size:14px}th,td{padding:7px 8px}td:first-child{white-space:normal}.count b{font-size:34px}}
+@media(prefers-reduced-motion:reduce){.bar div{transition:none}}
+
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.toc a{padding:10px 16px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;min-height:44px;display:flex;align-items:center}
+.sec .authors{margin-top:8px}.sec .au{background:var(--bg)}
+@media(min-width:900px){.tocw{position:sticky;top:0;z-index:5;background:var(--bg);padding-top:10px}}
+</style></head><body>
+<header class="band top"><div class="wrap"><div><h1>Apuntes de literatura: siglos XVIII y XIX</h1><p>Cada punto con su teoría y, justo debajo, sus autores: características y obras.</p></div></div></header>
+<main class="band" style="padding-top:0"><div class="wrap">
+<div class="tocw"><nav class="toc" aria-label="Puntos del tema" style="position:static;border:0"><a href="#p1">1. Teatro siglo XVIII</a><a href="#p2">2. Teatro siglo XIX</a><a href="#p3">3. Lírica romántica</a><a href="#p4">4. Novela realista</a></nav></div>
+
+  <div class="sec r" id="p1">
+    <h2><span class="n">1.</span> El teatro en el siglo XVIII</h2>
+    <p>Hay <b>tres estilos</b>:</p>
+    <div class="tbl"><table>
+      <tr><th>Estilo</th><th>Qué es</th><th>Autores</th></tr>
+      <tr><td>Rococó</td><td>Punto intermedio entre Barroco y Neoclasicismo. Aún pesa la tradición barroca (comedias de figurón, de magia y de santos). El teatro se decanta por la <b>tragedia</b>.</td><td>Nicolás Fernández de Moratín, Vicente García de la Huerta</td></tr>
+      <tr><td>Neoclasicismo</td><td>Finales del XVIII. Se basa en el <b>didactismo</b> (enseñar), el <b>utilitarismo</b> (ser útil a la sociedad) y el <b>arte reflexivo</b> (dirigido a la inteligencia). Reglas estrictas.</td><td>Leandro Fernández de Moratín</td></tr>
+      <tr><td>Prerromanticismo</td><td>Basado en el <b>sentimentalismo</b>, pero dentro de límites razonables (por eso no es Romanticismo pleno). Tintes de <b>crítica social y política</b>.</td><td>José Cadalso</td></tr>
+    </table></div>
+    <h3>Leandro Fernández de Moratín</h3>
+    <p>Hombre de la Ilustración. Usa el teatro para <b>reflexionar sobre la educación</b> de su tiempo y criticar costumbres irracionales.</p>
+    <div class="grid2">
+      <div class="box"><b><i>La comedia nueva</i> o <i>El café</i></b><p>Critica el mal teatro de su época y a los malos autores. El tiempo real coincide con el dramático (dos horas): ejemplo perfecto de la <b>unidad de tiempo</b>.</p></div>
+      <div class="box"><b><i>El sí de las niñas</i></b> (su obra más conocida)<p>Critica la <b>educación irresponsable</b> de las jóvenes y los <b>matrimonios concertados por interés</b>. Doña Francisca va a casarse con don Diego (rico y mayor), pero ama a don Carlos, sobrino de este. Don Diego descubre la verdad y renuncia: la felicidad se basa en la libertad de elección.</p><p class="tip">Mismo tema en <i>El viejo y la niña</i> y <i>El barón</i>.</p></div>
+    </div>
+    <h3>Autores del punto 1</h3><div class="authors"><article class="au r"><div class="tag">Autor · Teatro neoclásico</div><h3>Leandro Fernández de Moratín</h3><b>Características</b><ul><li>Ilustrado: teatro didáctico y reflexivo, sometido a reglas (tres unidades).</li><li>Reflexiona sobre la educación y critica costumbres irracionales.</li><li>Critica el mal teatro y a los autores sin formación.</li></ul><div class="ob"><b>Obras</b><ul><li><i>La comedia nueva o El café</i>: crítica del mal teatro; unidad de tiempo (tiempo real = dramático)</li><li><i>El sí de las niñas</i>: contra la mala educación de las jóvenes y los matrimonios concertados por interés</li><li><i>El viejo y la niña / El barón</i>: mismo tema</li></ul></div></article><article class="au r"><div class="tag">Autor · Rococó</div><h3>Nicolás Fernández de Moratín y Vicente García de la Huerta</h3><b>Características</b><ul><li>Teatro a medio camino entre Barroco y Neoclasicismo.</li><li>Aún pesa la tradición barroca (comedias de figurón, de magia y de santos).</li><li>Cultivan sobre todo la tragedia.</li><li>Tu libro solo da estas características; las obras de abajo son un extra.</li></ul><div class="ob"><b>Obras</b><ul><li><i>Hormesinda</i>: extra: tragedia de Nicolás Fernández de Moratín (padre de Leandro)</li><li><i>Raquel</i>: extra: tragedia de Vicente García de la Huerta</li></ul></div></article><article class="au r"><div class="tag">Autor · Prerromanticismo</div><h3>José Cadalso</h3><b>Características</b><ul><li>Sentimentalismo dentro de límites razonables (por eso aún no es Romanticismo pleno).</li><li>Crítica social y política.</li><li>Tu libro solo da estas características; las obras de abajo son un extra.</li></ul><div class="ob"><b>Obras</b><ul><li><i>Cartas marruecas</i>: extra, no sale en tu libro: crítica de la sociedad española</li><li><i>Noches lúgubres</i>: extra, no sale en tu libro: obra sentimental, de ambiente nocturno</li></ul></div></article></div>
+  </div>
+
+  <div class="sec e" id="p2">
+    <h2><span class="n">2.</span> El teatro en el siglo XIX</h2>
+    <h3>2.1. El teatro romántico</h3>
+    <p>Nace de la polémica entre el teatro reformado del XVIII y un teatro nuevo, más libre. Gana este último, que recupera mucho de la comedia del Siglo de Oro.</p>
+    <div class="tbl"><table>
+      <tr><th>Rasgo</th><th>En qué consiste</th></tr>
+      <tr><td>Rechazo de las tres unidades</td><td>No respeta tiempo, espacio y acción. Cambios continuos de escenario.</td></tr>
+      <tr><td>Mezcla de lo trágico y lo cómico</td><td>Provoca fuertes contrastes.</td></tr>
+      <tr><td>Mezcla de prosa y verso</td><td>Variedad de versos y estrofas (polimetría).</td></tr>
+      <tr><td>Abandono del didactismo</td><td>Busca <b>conmover</b>, no adoctrinar.</td></tr>
+      <tr><td>Temas</td><td>Amor trágico y fatalista; historia nacional; recreación de obras del Siglo de Oro (<i>Don Juan Tenorio</i> se basa en <i>El burlador de Sevilla</i>, de Tirso de Molina).</td></tr>
+      <tr><td>Escenografía</td><td><b>Efectismo</b>: ruinas, cementerios, iglesias; sonidos, ecos, luces.</td></tr>
+      <tr><td>Personajes</td><td>Marginados sociales: héroes y heroínas románticos.</td></tr>
+    </table></div>
+    <p>Obras más representativas: <i>Don Álvaro o la fuerza del sino</i> (Duque de Rivas), <i>Don Juan Tenorio</i> (José Zorrilla) y <i>Los amantes de Teruel</i> (Juan Eugenio Hartzenbusch).</p>
+    <h3>Autores del teatro romántico</h3><div class="authors"><article class="au e"><div class="tag">Autor · Teatro romántico</div><h3>Duque de Rivas (Ángel de Saavedra)</h3><b>Características</b><ul><li>Liberal; su estreno supuso el asentamiento del Romanticismo en España.</li><li>Temas: honor, discriminación, amor y sobre todo el destino (fatalidad).</li><li>Elementos fantásticos y diálogos de gran fuerza dramática.</li></ul><div class="ob"><b>Obras</b><ul><li><i>Don Álvaro o la fuerza del sino (1835)</i>: don Álvaro, un indiano, mata por accidente al padre de Leonor; los hermanos buscan venganza; al final mueren Leonor y su hermano y don Álvaro se suicida en una tormenta</li></ul></div></article><article class="au e"><div class="tag">Autor · Teatro romántico</div><h3>José Zorrilla</h3><b>Características</b><ul><li>Cultivó poesía y teatro; gran éxito.</li><li>Crea uno de los grandes mitos: don Juan, versión suavizada del de Tirso de Molina (El burlador de Sevilla).</li><li>Don Juan: galán burlador víctima de su obsesión. Doña Inés: mujer idealista; su amor le salva.</li><li>Usa el ovillejo; creatividad y originalidad.</li></ul><div class="ob"><b>Obras</b><ul><li><i>Don Juan Tenorio (1844)</i>: salvación por amor</li></ul></div></article><article class="au e"><div class="tag">Autor · Teatro romántico</div><h3>Juan Eugenio Hartzenbusch</h3><b>Características</b><ul><li>Otra obra representativa del teatro romántico.</li></ul><div class="ob"><b>Obras</b><ul><li><i>Los amantes de Teruel</i></li></ul></div></article></div>
+    <h3>2.2. El teatro del Realismo</h3>
+    <ul>
+      <li>Temas de la realidad, costumbres y situaciones cotidianas.</li>
+      <li>Lengua viva, ajustada a los personajes, sin adorno.</li>
+      <li>El espectador se identifica con lo que ve en escena.</li>
+    </ul>
+    <div class="tbl"><table>
+      <tr><th>Autor</th><th>Rasgo</th><th>Obras</th></tr>
+      <tr><td>José de Echegaray</td><td>Premio Nobel. Teatro de ideas, tesis sobre la moral.</td><td><i>El gran galeoto</i>; <i>O locura o santidad</i></td></tr>
+      <tr><td>Benito Pérez Galdós</td><td>Teatro contestatario.</td><td><i>Realidad</i>; <i>La loca de la casa</i>; <i>Electra</i></td></tr>
+      <tr><td>Manuel Tamayo y Baus</td><td>Empezó romántico; luego obras morales que defienden valores tradicionales.</td><td><i>Lo positivo</i>; <i>Lances de honor</i></td></tr>
+    </table></div>
+  </div>
+
+  <div class="sec e" id="p3">
+    <h2><span class="n">3.</span> La lírica romántica</h2>
+    <p>El Romanticismo surge en <b>Alemania e Inglaterra</b> a finales del XVIII y llega a España hacia <b>1834</b> (llegada al trono de Isabel II). Exalta la libertad individual, la originalidad y la creatividad sin barreras. La poesía es el género ideal para mostrar el mundo interior del escritor.</p>
+    <div class="grid2">
+      <div class="box"><b>Temas</b>
+        <ul>
+          <li><b>Intimidad</b>: sentimientos, tono pesimista y melancólico.</li>
+          <li><b>Libertad</b>: el yo no se reconoce en la sociedad.</li>
+          <li><b>Rebeldía</b>: piratas, reos, mendigos, personajes satánicos.</li>
+          <li><b>Paisaje</b>: reflejo del ánimo; lugares nocturnos, ruinas, naturaleza embravecida, paisajes exóticos.</li>
+          <li><b>Nacionalismo</b>: el pasado nacional y sus valores.</li>
+          <li><b>Filosóficos</b>: Dios, sentido de la existencia, la muerte.</li>
+          <li><b>Políticos</b>: el progreso.</li>
+        </ul></div>
+      <div class="box"><b>Características de estilo</b>
+        <ul>
+          <li><b>Subjetivismo</b>: el poeta muestra sus estados de ánimo.</li>
+          <li><b>Formas narrativas</b>: romances y leyendas.</li>
+          <li><b>Polimetría</b>: mezcla de versos y estrofas distintos.</li>
+          <li><b>Musicalidad</b>: valores rítmicos y sonoros.</li>
+          <li>Lengua con <b>intensa adjetivación</b> y oraciones <b>interrogativas y exclamativas</b>.</li>
+        </ul>
+        <b>Tres rasgos del arte romántico</b>
+        <ul>
+          <li><b>Originalidad</b>: lenguaje nuevo, sin reglas.</li>
+          <li><b>Experimentación</b>: innovaciones, sobre todo métricas.</li>
+          <li><b>Efectismo</b>: impresionar y conmover, dirigido a los sentimientos.</li>
+        </ul></div>
+    </div>
+    <h3>Autores de la lírica romántica</h3><div class="authors"><article class="au e"><div class="tag">Autor · Lírica romántica</div><h3>José de Espronceda</h3><b>Características</b><ul><li>Prototipo del hombre romántico: rebelde, aventurero, idealista.</li><li>Estilo grandilocuente, retórico y sonoro; polimetría; abundante adjetivación.</li></ul><div class="ob"><b>Obras</b><ul><li><i>«Canción del pirata»</i>: himno a la libertad marginal</li><li><i>«Himno al sol»</i></li><li><i>El estudiante de Salamanca</i>: poema narrativo</li><li><i>El diablo mundo</i>: obra caótica de 8000 versos; incluye el «Canto a Teresa», elegía a su gran amor</li></ul></div></article><article class="au e"><div class="tag">Autor · Lírica (posromántico)</div><h3>Gustavo Adolfo Bécquer</h3><b>Características</b><ul><li>Obra breve pero clave para la poesía contemporánea.</li><li>Estilo sencillo, cotidiano e íntimo; se aleja de la grandilocuencia de Espronceda.</li><li>Rimas cortas, pocas estrofas; unión de lo popular y lo culto.</li><li>Endecasílabos + heptasílabos; rima asonante en los pares, impares sueltos.</li></ul><div class="ob"><b>Obras</b><ul><li><i>Rimas (79 poemas)</i>: I–XI: la poesía · XII–XXIX: amor esperanzado · XXX–LI: desengaño · LII–LXXIX: soledad, muerte, angustia</li><li><i>Leyendas</i>: relatos en prosa, fantásticos, de origen popular</li></ul></div></article><article class="au e"><div class="tag">Autor · Lírica (posromántica)</div><h3>Rosalía de Castro</h3><b>Características</b><ul><li>Figura del Rexurdimento (renacer de la lengua y cultura gallega).</li><li>Tono pesimista; denuncia social; soledad, muerte y dolor de existir.</li></ul><div class="ob"><b>Obras</b><ul><li><i>Cantares gallegos y Follas novas (en gallego)</i>: miseria y problemas sociales de Galicia</li><li><i>En las orillas del Sar (en castellano)</i>: pesimismo; conflicto entre sueños y realidad</li></ul></div></article></div>
+  </div>
+
+  <div class="sec x" id="p4">
+    <h2><span class="n">4.</span> La novela realista y naturalista</h2>
+    <p>Segunda mitad del XIX. Influyen el <b>positivismo</b> (observación rigurosa de la realidad y experimentación como única forma de conocer el mundo), el desarrollo de la burguesía y los movimientos obreros. El narrador deja de ser testigo: se vuelve <b>contestatario</b> y la palabra tiene valor sociopolítico.</p>
+    <p>Nacen en <b>Francia</b> (Flaubert, Zola, Stendhal); en Inglaterra, Dickens; en Rusia, Dostoievski y Tolstói.</p>
+    <div class="tbl"><table>
+      <tr><th></th><th>Realismo</th><th>Naturalismo</th></tr>
+      <tr><td>Objetivo</td><td>Reproducción fiel de la realidad, «como una máquina fotográfica», sin quitar lo desagradable.</td><td>Evolución del Realismo: explicar la conducta por el <b>entorno social</b> y la <b>herencia genética</b> (determinismo).</td></tr>
+      <tr><td>Personajes</td><td>Ricos en matices; estudio psicológico y de estados de ánimo.</td><td>Personajes en gran pobreza y marginación.</td></tr>
+      <tr><td>Temas</td><td>Denuncia social; forma de vivir de la burguesía.</td><td>Ambientes degradados y sórdidos que influyen en la conducta.</td></tr>
+      <tr><td>Ambiente</td><td>Entornos burgueses.</td><td>Entornos obreros.</td></tr>
+      <tr><td>Estilo / técnica</td><td>Prosa sencilla y clara; refleja el habla viva (coloquialismos, vulgarismos).</td><td>Narrador omnisciente que observa y experimenta como un científico.</td></tr>
+    </table></div>
+    <h3>La novela realista en España: dos grupos</h3>
+    <div class="grid2">
+      <div class="box"><b>1.º Mayores</b>: Pedro Antonio de Alarcón, José María Pereda, Juan Valera y Galdós. Salvo Galdós, tradicionalismo católico. Precedente: Fernán Caballero.</div>
+      <div class="box"><b>2.º Jóvenes</b>: Emilia Pardo Bazán, Leopoldo Alas «Clarín», Vicente Blasco Ibáñez. Ideología progresista; con ellos el Realismo llega a su cumbre.</div>
+    </div>
+    <h3>Autores de la novela realista y naturalista</h3><div class="authors"><article class="au x"><div class="tag">Autor · Novela realista (y teatro)</div><h3>Benito Pérez Galdós</h3><b>Características</b><ul><li>El mejor escritor del Realismo español: quiso novelar toda la España de su siglo.</li><li>Mucha investigación y documentación; rica caracterización psicológica.</li><li>Técnicas: narrador omnisciente, diálogo, estilo indirecto, monólogo interior; habla cotidiana.</li></ul><div class="ob"><b>Obras</b><ul><li><i>Episodios nacionales</i>: 46 novelas sobre la historia del XIX contada por personajes anónimos (Trafalgar)</li><li><i>Novelas de tesis</i>: Doña Perfecta (1876): ideología progresista frente a conservadora</li><li><i>Novelas españolas contemporáneas</i>: retrato de Madrid: La desheredada, Miau, Fortunata y Jacinta (su mejor obra)</li><li><i>Novelas espiritualistas</i>: sueño y locura, personajes quijotescos: Misericordia, Nazarín, Tristana</li></ul></div></article><article class="au x"><div class="tag">Autor · Novela realista</div><h3>Juan Valera</h3><b>Características</b><ul><li>«Realismo moderado»: elimina lo más desagradable de la realidad y añade elementos poco verosímiles.</li><li>Estilo muy cuidado; gran ambientación y descripción psicológica, sobre todo femenina.</li></ul><div class="ob"><b>Obras</b><ul><li><i>Pepita Jiménez (1873)</i>: mezcla carácter epistolar (cartas) y narración directa</li></ul></div></article><article class="au x"><div class="tag">Autor · Novela naturalista</div><h3>Leopoldo Alas «Clarín»</h3><b>Características</b><ul><li>Periodista, crítico literario y narrador.</li><li>Liberal republicano: critica la corrupción política, la ignorancia, el atraso, la superstición y el caciquismo.</li><li>Profunda caracterización psicológica, ironía y amargura.</li></ul><div class="ob"><b>Obras</b><ul><li><i>La Regenta (1884)</i>: cumbre del Naturalismo español: triángulo Ana Ozores – Fermín de Pas (su confesor) – Álvaro Mesía, en Vetusta (Oviedo)</li><li><i>¡Adiós, Cordera!</i>: cuento: el campo frente a la tecnología y la deshumanización</li><li><i>Pipá</i>: novela corta</li></ul></div></article><article class="au x"><div class="tag">Autor · Novela naturalista</div><h3>Emilia Pardo Bazán</h3><b>Características</b><ul><li>Defensora del feminismo y de los derechos de la mujer.</li><li>Defensora del Naturalismo; una de las mejores novelistas del XIX.</li><li>Escribió novelas, cuentos, libros de viajes y teatro.</li></ul><div class="ob"><b>Obras</b><ul><li><i>Los pazos de Ulloa</i>: su novela más destacada</li></ul></div></article></div>
+  </div>
+
+</div></main></body></html>
