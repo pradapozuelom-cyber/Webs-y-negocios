@@ -27,15 +27,15 @@
 
 ## 4. Lista de próximos episodios (por orden)
 1. Te traga una ballena (hecho)
-2. Te cae un meteorito cerca
-3. Te pica una medusa (¿hacer pis encima sirve? mito)
-4. Te quedas encerrado en un coche que se hunde
-5. Te persigue un oso (¿hacerse el muerto?)
+2. Te quedas encerrado en un coche que se hunde (cotidiano, como el rayo)
+3. Te persigue un oso (¿hacerse el muerto?)
+4. Te encuentras con un tiburón
+5. Te pica una medusa (¿hacer pis encima sirve? mito)
 6. Te quedas sin oxígeno en el Everest
 7. Te cae un rayo en la piscina
 8. Caes por un agujero que atraviesa la Tierra
 9. Te muerde una serpiente (¿chupar el veneno? mito)
-10. Te encuentras con un tiburón
+10. Te cae un meteorito cerca
 11. Te quedas atrapado en una avalancha
 12. Te tragas un chicle (¿7 años en la tripa? mito)
 
@@ -51,3 +51,28 @@ Mirar en YouTube Studio:
 - **Corto plazo:** un vídeo al día sin fallar durante 30 días.
 - **Monetización (Programa de Socios de YouTube):** 1.000 suscriptores y 10 millones de visualizaciones de Shorts en 90 días, o 1.000 suscriptores y 4.000 horas de vídeos largos.
 - **Más adelante:** cuando un vídeo pase de 50.000 visualizaciones, hacer un vídeo largo recopilatorio de "Palito sobrevive a TODO" (8–10 minutos), que cuenta para las horas.
+
+## 7. Revisión semana 1 (domingo 13 dic 2026)
+| Vídeo | Visualizaciones | Me gusta | Suscriptores | Compartido |
+|---|---|---|---|---|
+| Rayo en el coche (4 días) | 2.423 | 31 | +1 | 2 |
+| Arenas movedizas (2 días) | 1.574 (+325 en 48 h, sigue subiendo) | 19 | +4 | 1 |
+| Puerta del avión (3 días) | 1.366 | 16 | +2 | 0 |
+| Ascensor (1 día) | 1.333 | 21 | 0 | 1 |
+| Ballena (2 horas) | 1.330 | 23 | +2 | 0 |
+| GTA 6 (formato antiguo) | 42 | 8 | 0 | 0 |
+
+Canal: 38 suscriptores, 10.300 visualizaciones en 7 días. Público adulto: 25–54 años, sobre todo 35–44.
+
+**Conclusiones**
+- Palito tiene suelo fijo: todos pasan de 1.300. El formato antiguo (GTA 6) está muerto: solo Palito.
+- La ballena hizo en 2 horas lo que el ascensor en un día: animal + caso real + medidor de PELIGRO funciona.
+- El rayo ganó por ser peligro cotidiano (tu coche). Mezclar cotidiano y animales.
+- Arenas sigue creciendo: los temas "de siempre" dan visitas durante días.
+- Fallo: casi nadie comparte (0–2 por vídeo) y pocos se suscriben.
+
+**Cambios desde ya**
+- Final alterno: un día pregunta para comentar, otro día "Mándaselo a alguien que…" para compartir. Comparar.
+- Siempre que se pueda, caso real con fecha y lugar.
+- Público adulto: datos serios, humor seco; nada infantil.
+- Meta realista: 100 suscriptores a final de diciembre, 1.000 en marzo.
