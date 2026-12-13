@@ -150,7 +150,7 @@ RUTAS = [[(0, -292), (95, -292), (165, -198), (255, -182), (280, -140), (280, -7
          [(0, -292), (-100, -292), (-150, -198), (-235, -185), (-275, -150), (-275, -70), (-220, -70), (-185, 0)]]
 
 
-def coche(fr, cx, cy, s, t, cara="feliz", brazos=None, color=ROJO, rx=False, techo=True, pelo=0.0, bote=0.0):
+def coche(fr, cx, cy, s, t, cara="feliz", brazos=None, color=ROJO, rx=False, techo=True, pelo=0.0, bote=0.0, palito=True):
     """Coche de perfil mirando a la derecha; (cx, cy) = punto del suelo bajo el centro."""
     cy = cy - bote
     P = lambda x, y: (cx + x * s, cy + y * s)  # noqa: E731
@@ -173,7 +173,10 @@ def coche(fr, cx, cy, s, t, cara="feliz", brazos=None, color=ROJO, rx=False, tec
             dc.polygon([P(*p) for p in v], fill=(28, 32, 48))
     ss = 0.31 * s
     pose = dict(lean=0, piernas=[(85, 85), (80, 80)], brazos=brazos or [(55, 95), (50, 100)])
-    pts = stick(dc, cx + 55 * s, cy - 64 * s, ss / 1.0, pose, cara=cara, t=t, mira=1, bob=False)
+    if palito:
+        pts = stick(dc, cx + 55 * s, cy - 64 * s, ss / 1.0, pose, cara=cara, t=t, mira=1, bob=False)
+    else:
+        pts = {"cabeza": (cx + 55 * s, cy - 240 * s), "neck": (cx + 55 * s, cy - 200 * s)}
     hc = pts["cabeza"]
     if pelo > 0:
         rnd = random.Random(int(t * 15))
