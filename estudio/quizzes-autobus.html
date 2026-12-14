@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quizzes de literatura</title>
+<meta name="claude:search" content="Carpeta de quizzes cortos de literatura española de los siglos XVIII y XIX para repasar desde el móvil o el iPad: uno por cada punto del tema, uno con las trampas típicas y un repaso final mezclado. Preguntas de opción múltiple con corrección al momento y nota. Parecido a unas fichas de autoevaluación.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study, calm and encouraging for a nervous morning
+   IDEA a folder of quiz cards, one tab per point, same three act colours as the guide
+   PICTURE the folder of quiz cards itself, each with its colour and best score
+   COLOUR white / night ink; blue #1d4f91, crimson #b0233a, ochre #8a6418, green for success
+   TYPE Spectral display + Source Sans 3 text
+   LAYOUT folder grid of quizzes; inside a quiz one question at a time, big tap targets for the bus */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121316);--ink:light-dark(#17181b,#ecebe7);--mute:light-dark(#5b5e66,#a5a8b0);--line:light-dark(#e2e2e6,#2c2e34);--card:light-dark(#f6f6f8,#1b1d21);
+--r:light-dark(#1d4f91,#7fb0f0);--e:light-dark(#b0233a,#f08a99);--x:light-dark(#8a6418,#e0b45a);--m:light-dark(#3d3f46,#c8cad0);--ok:light-dark(#1f7a47,#6fd39b);
+--rb:light-dark(#e8eef8,#16233a);--eb:light-dark(#f9e7ea,#33161c);--xb:light-dark(#f6efdf,#2c2414);--mb:light-dark(#eeeef1,#22242a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Spectral,Georgia,serif;line-height:1.08;letter-spacing:-.015em;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,6vw,46px)}
+h2{font-size:clamp(24px,4.5vw,32px)}
+.band{padding:clamp(22px,4vw,48px) max(5vw,16px)}
+.wrap{max-width:820px;margin:0 auto}
+.sub{color:var(--mute);margin:8px 0 22px}
+.folder{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.qcard{all:unset;box-sizing:border-box;display:block;cursor:pointer;border-radius:16px;padding:18px;min-height:132px;border:2px solid transparent}
+.qcard:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.qcard .t{font:700 22px/1.15 Spectral,serif;margin:4px 0 6px}
+.qcard .k{font-weight:700;font-size:15px}
+.qcard .s{color:var(--mute);font-size:15px}
+.c-r{background:var(--rb)}.c-r .k{color:var(--r)}
+.c-e{background:var(--eb)}.c-e .k{color:var(--e)}
+.c-x{background:var(--xb)}.c-x .k{color:var(--x)}
+.c-m{background:var(--mb)}.c-m .k{color:var(--m)}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+button{font:inherit;font-weight:600;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:10px 18px;min-height:46px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.prog{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin:6px 0 18px}
+.prog div{height:100%;background:var(--ink);transition:width .25s}
+.count{color:var(--mute);font-variant-numeric:tabular-nums}
+.q{font:700 clamp(22px,4.4vw,28px)/1.2 Spectral,serif;margin:0 0 16px}
+.opts{display:grid;gap:10px}
+.opts button{border-radius:12px;text-align:left;font-weight:400;padding:14px 16px;min-height:54px}
+.opts button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 20%,var(--bg));font-weight:700}
+.opts button.ko{border-color:var(--e);background:color-mix(in srgb,var(--e) 18%,var(--bg))}
+.why{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--card)}
+.next{margin-top:14px;background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.big{font:700 clamp(44px,10vw,64px)/1 Spectral,serif;margin:10px 0}
+.msg{font-size:19px;margin:6px 0 16px}
+.fails{padding-left:1.2em}.fails li{margin:6px 0}
+.hide{display:none}
+.note{color:var(--mute);font-size:15px;margin-top:22px}
+@media(prefers-reduced-motion:reduce){.prog div{transition:none}}
+</style>
+</head>
+<body>
+<main class="band"><div class="wrap">
+  <section id="home">
+    <h1>Quizzes para el autobús</h1>
+    <p class="sub">Elige uno, contesta tocando y te corrige al momento. Cada quiz se puede repetir: las preguntas salen en otro orden.</p>
+    <div class="folder" id="folder"></div>
+    <p class="note">Ya has estudiado todo esto. Si fallas alguna, lee la explicación y sigue: estás repasando, no examinándote. ¡Mucha suerte! 🍀</p>
+  </section>
+  <section id="play" class="hide">
+    <div class="top"><button id="back">← Carpeta</button><span class="count" id="cnt"></span></div>
+    <div class="prog"><div id="bar"></div></div>
+    <div id="stage"></div>
+  </section>
+</div></main>
+<script>
+{
+const QZ=[
+{id:'p1',c:'r',k:'Punto 1',t:'Teatro del siglo XVIII',q:[
+['¿Cuáles son los tres estilos del teatro del siglo XVIII?',['Rococó, Neoclasicismo y Prerromanticismo','Barroco, Rococó y Romanticismo','Neoclasicismo, Realismo y Naturalismo'],0,'Rococó, Neoclasicismo y Prerromanticismo.'],
+['¿Qué género prefiere el Rococó?',['La comedia de figurón','La tragedia','El drama romántico'],1,'Conserva comedias barrocas, pero se decanta por la TRAGEDIA.'],
+['¿Quiénes son los autores del Rococó?',['Leandro F. de Moratín y Cadalso','Nicolás F. de Moratín y Vicente García de la Huerta','Zorrilla y el Duque de Rivas'],1,'Nicolás (el padre de Leandro) y García de la Huerta.'],
+['Las tres bases del Neoclasicismo son…',['Didactismo, utilitarismo y arte reflexivo','Originalidad, experimentación y efectismo','Subjetivismo, polimetría y musicalidad'],0,'Enseñar, ser útil y apelar a la razón.'],
+['El Prerromanticismo se basa en…',['El efectismo','El sentimentalismo dentro de límites razonables','La observación científica'],1,'Sentimiento sí, pero con límites; por eso aún no es Romanticismo pleno.'],
+['¿Quién representa el Prerromanticismo?',['José Cadalso','Leandro F. de Moratín','José Zorrilla'],0,'José Cadalso, con crítica social y política.'],
+['¿Qué critica La comedia nueva o El café?',['Los matrimonios por interés','El mal teatro y los malos autores','La corrupción política'],1,'El mal teatro de la época.'],
+['La comedia nueva es ejemplo de la unidad de…',['Lugar','Acción','Tiempo'],2,'TIEMPO: la obra dura dos horas y la historia también.'],
+['¿Qué critica El sí de las niñas?',['La mala educación de las jóvenes y los matrimonios por interés','El destino trágico','La vida burguesa de Madrid'],0,'Educación irresponsable y matrimonios concertados sin amor.'],
+['¿Cómo acaba El sí de las niñas?',['Doña Francisca se casa con don Diego','Don Diego renuncia y bendice la unión de Francisca y don Carlos','Don Carlos muere en un duelo'],1,'Resolución racional: la felicidad nace de la libertad de elección.']]},
+{id:'p2',c:'e',k:'Punto 2',t:'Teatro del siglo XIX',q:[
+['¿Qué busca el teatro romántico?',['Enseñar','Conmover','Respetar las reglas'],1,'Abandona el didactismo: busca conmover, no adoctrinar.'],
+['¿Qué rasgo NO es del teatro romántico?',['Mezcla de lo trágico y lo cómico','Respeto de las tres unidades','Personajes marginados'],1,'El teatro romántico ROMPE las tres unidades.'],
+['La escenografía romántica es…',['Sencilla','Efectista: ruinas, cementerios, luces','Burguesa y realista'],1,'Efectismo para impresionar al espectador.'],
+['¿Quién escribió Don Álvaro o la fuerza del sino?',['José Zorrilla','Duque de Rivas (Ángel de Saavedra)','Hartzenbusch'],1,'Duque de Rivas = Ángel de Saavedra. Estreno en 1835.'],
+['En Don Álvaro, el verdadero enemigo es…',['El padre de Leonor','El destino','Don Juan'],1,'«La fuerza del SINO»: sino = destino.'],
+['Don Juan Tenorio se basa en…',['El burlador de Sevilla, de Tirso de Molina','El sí de las niñas','La Celestina'],0,'Zorrilla suaviza al héroe de Tirso.'],
+['¿Qué simboliza doña Inés?',['La venganza','La mujer idealista cuyo amor salva a don Juan','La burguesía'],1,'Salvación por amor.'],
+['¿Quién escribió Los amantes de Teruel?',['Hartzenbusch','Echegaray','Tamayo y Baus'],0,'Juan Eugenio Hartzenbusch.'],
+['¿Qué autor del teatro realista ganó el Nobel?',['Galdós','Echegaray','Tamayo y Baus'],1,'José de Echegaray: El gran galeoto.'],
+['Lo positivo y Lances de honor son de…',['Tamayo y Baus','Galdós','Zorrilla'],0,'Empezó romántico y luego defendió valores tradicionales.']]},
+{id:'p3',c:'e',k:'Punto 3',t:'Lírica romántica',q:[
+['¿Dónde surge el Romanticismo y cuándo llega a España?',['Francia, 1700','Alemania e Inglaterra; hacia 1834','Italia, 1880'],1,'Llega con el reinado de Isabel II.'],
+['La poesía romántica se caracteriza por el…',['Objetivismo','Subjetivismo','Didactismo'],1,'SUBJETIVISMO: el poeta muestra sus sentimientos.'],
+['Mezclar versos y estrofas distintos se llama…',['Polimetría','Efectismo','Hipérbaton'],0,'Polimetría.'],
+['Los tres rasgos del arte romántico son…',['Originalidad, experimentación y efectismo','Didactismo, utilitarismo y razón','Sencillez, brevedad y rima'],0,'Originalidad, experimentación, efectismo.'],
+['Piratas, reos y mendigos aparecen en el tema de…',['La rebeldía','El paisaje','La intimidad'],0,'Rebeldía: personajes marginados.'],
+['¿Cómo es el estilo de Espronceda?',['Sencillo e íntimo','Grandilocuente, retórico y sonoro','Pesimista y en gallego'],1,'Espronceda = grandilocuente.'],
+['«Canción del pirata» es de…',['Bécquer','Espronceda','Rosalía'],1,'Himno a la libertad.'],
+['La obra de Bécquer es…',['Extensa e insuficiente','Breve pero fundamental para la poesía contemporánea','Extensa y grandilocuente'],1,'BREVE pero FUNDAMENTAL.'],
+['La rima de las Rimas de Bécquer es…',['Consonante en todos los versos','Asonante en los pares; impares sueltos','Sin rima'],1,'Asonante en los pares.'],
+['¿Qué obra de Rosalía está en castellano?',['Cantares gallegos','Follas novas','En las orillas del Sar'],2,'Las otras dos están en gallego (Rexurdimento).']]},
+{id:'p4',c:'x',k:'Punto 4',t:'Novela realista',q:[
+['La literatura realista se desarrolla en…',['La primera mitad del XIX','La segunda mitad del XIX','La segunda mitad del XX'],1,'Segunda mitad del siglo XIX.'],
+['¿Qué corriente filosófica influye en el Realismo?',['El positivismo','La Ilustración','El idealismo'],0,'Observación rigurosa y experimentación.'],
+['¿Dónde surgen el Realismo y el Naturalismo?',['España','Francia','Rusia'],1,'Flaubert, Zola, Stendhal.'],
+['El Realismo se caracteriza por…',['La evasión y la subjetividad','La descripción minuciosa y objetiva de la sociedad','El destino trágico'],1,'Como una cámara de fotos.'],
+['El Naturalismo explica la conducta por…',['El entorno social y la herencia genética','El destino','La razón'],0,'Determinismo.'],
+['Realismo: ambientes ___ · Naturalismo: ambientes ___',['burgueses · obreros','obreros · burgueses','rurales · nocturnos'],0,'Burgueses / obreros.'],
+['¿Cuál es la mejor obra de Galdós?',['Doña Perfecta','Fortunata y Jacinta','Trafalgar'],1,'Fortunata y Jacinta (1886-87).'],
+['¿Qué son los Episodios nacionales?',['46 novelas sobre la historia del XIX','24 novelas sobre Madrid','79 poemas'],0,'46 = Episodios · 24 = Contemporáneas · 79 = Rimas.'],
+['¿Quién escribió Pepita Jiménez?',['Clarín','Juan Valera','Pardo Bazán'],1,'Valera: realismo moderado, estilo cuidado.'],
+['¿Quién escribió La Regenta?',['Galdós','Leopoldo Alas «Clarín»','Valera'],1,'Cumbre del Naturalismo español (1884).'],
+['Emilia Pardo Bazán fue…',['Poeta del Rexurdimento','Feminista y defensora del Naturalismo','Autora de teatro romántico'],1,'Los pazos de Ulloa.']]},
+{id:'tr',c:'m',k:'Las trampas',t:'Lo que más te lía',q:[
+['El Rococó prefiere…',['La comedia de figurón','La tragedia'],1,'TRAGEDIA (aunque conserva comedias barrocas).'],
+['El autor de El sí de las niñas es…',['Nicolás Fernández de Moratín','Leandro Fernández de Moratín'],1,'LEANDRO. Nicolás es su padre, del Rococó.'],
+['Jacinta, en Fortunata y Jacinta, representa…',['La clase burguesa','Las clases populares'],0,'Jacinta = esposa legítima del señorito rico = BURGUESÍA.'],
+['Fortunata representa…',['La clase burguesa','Las clases populares'],1,'Fortunata = la amante, mujer del PUEBLO.'],
+['El cuento de Clarín sobre el campo y la tecnología es…',['Pipá','¡Adiós, Cordera!'],1,'Cordera es una vaca → el campo. Pipá es una novela corta.'],
+['En La Regenta, el confesor de Ana Ozores es…',['Fermín de Pas','Álvaro Mesía'],0,'Fermín de Pas = confesor (el Magistral). Álvaro Mesía = el seductor.'],
+['Episodios nacionales: ¿cuántas novelas?',['24','46'],1,'46. Las 24 son las Novelas españolas contemporáneas.'],
+['79 poemas son…',['Las Rimas de Bécquer','Los Episodios nacionales'],0,'79 = Rimas.'],
+['Ángel de Saavedra y el Duque de Rivas son…',['Dos autores distintos','La misma persona'],1,'La misma persona: Don Álvaro.'],
+['El efectismo es un rasgo…',['Neoclásico','Romántico'],1,'Romántico. Lo neoclásico es didactismo, utilitarismo, arte reflexivo.'],
+['La Comedia nueva es ejemplo de la unidad de…',['Lugar','Tiempo'],1,'TIEMPO: dos horas reales = dos horas de obra.'],
+['En Don Álvaro el enemigo es…',['El padre de Leonor','El destino'],1,'La fuerza del SINO = destino.']]},
+{id:'mx',c:'m',k:'Repaso final',t:'Todo mezclado',mix:12}
+];
+const $=id=>document.getElementById(id);
+const LS=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
+const best=LS('bus-best')||{};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pool=()=>QZ.filter(z=>z.q).flatMap(z=>z.q);
+const len=z=>z.q?z.q.length:z.mix;
+const home=()=>{$('play').classList.add('hide');$('home').classList.remove('hide');
+$('folder').innerHTML=QZ.map(z=>`<button class="qcard c-${z.c}" data-id="${z.id}"><div class="k">${z.k}</div><div class="t">${z.t}</div><div class="s">${len(z)} preguntas${best[z.id]!==undefined?` · tu mejor nota: ${best[z.id]}/${len(z)}`:''}</div></button>`).join('');scrollTo(0,0)};
+let cur,qs,i,ok,fails,answered;
+const start=id=>{cur=QZ.find(z=>z.id===id);qs=shuf(cur.q||shuf(pool()).slice(0,cur.mix)).map(q=>{const o=shuf(q[1].map((t,j)=>({t,c:j===q[2]})));return{q:q[0],o,w:q[3]}});i=0;ok=0;fails=[];
+$('home').classList.add('hide');$('play').classList.remove('hide');show()};
+const show=()=>{answered=false;const q=qs[i];$('cnt').textContent=`${cur.k} · pregunta ${i+1} de ${qs.length} · ${ok} bien`;$('bar').style.width=(i/qs.length*100)+'%';
+$('stage').innerHTML=`<p class="q">${esc(q.q)}</p><div class="opts">${q.o.map((o,j)=>`<button data-j="${j}">${esc(o.t)}</button>`).join('')}</div><div id="fb"></div>`;scrollTo(0,0)};
+const pick=j=>{if(answered)return;answered=true;const q=qs[i],right=q.o[j].c;if(right)ok++;else fails.push(q);
+[...document.querySelectorAll('.opts button')].forEach((b,k)=>{b.disabled=true;if(q.o[k].c)b.classList.add('ok');else if(k===j)b.classList.add('ko')});
+$('fb').innerHTML=`<div class="why">${right?'✅ ¡Bien! ':'❌ '}${esc(q.w)}</div><button class="next" id="nx">${i+1<qs.length?'Siguiente →':'Ver resultado'}</button>`;$('cnt').textContent=`${cur.k} · pregunta ${i+1} de ${qs.length} · ${ok} bien`;$('nx').focus({preventScroll:true})};
+const end=()=>{$('bar').style.width='100%';const n=qs.length,nota=ok/n*10;if(best[cur.id]===undefined||ok>best[cur.id]){best[cur.id]=ok;LS('bus-best',best)}
+const msg=nota>=9?'¡Bordado! Lo tienes.':nota>=7?'¡Muy bien! Repasa solo lo que has fallado.':nota>=5?'Aprobado. Lee los fallos y repite el quiz.':'Tranquilo: lee los fallos con calma y vuelve a intentarlo.';
+$('cnt').textContent=cur.k+' · terminado';
+$('stage').innerHTML=`<h2>${esc(cur.t)}</h2><div class="big">${ok} / ${n}</div><p class="msg">${msg}</p>${fails.length?`<b>Para repasar:</b><ul class="fails">${fails.map(f=>`<li>${esc(f.q)}<br><b>${esc(f.o.find(o=>o.c).t)}</b></li>`).join('')}</ul>`:''}<div class="top"><button class="next" id="again">Repetir este quiz</button><button id="tohome">Volver a la carpeta</button></div>`;scrollTo(0,0)};
+$('folder').onclick=e=>{const b=e.target.closest('[data-id]');if(b)start(b.dataset.id)};
+$('stage').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.j!==undefined)pick(+b.dataset.j);else if(b.id==='nx'){i++;i<qs.length?show():end()}else if(b.id==='again')start(cur.id);else if(b.id==='tohome')home()};
+$('back').onclick=home;
+home();
+}
+</script>
+</body>
+</html>
