@@ -76,3 +76,6 @@ Canal: 38 suscriptores, 10.300 visualizaciones en 7 días. Público adulto: 25�
 - Siempre que se pueda, caso real con fecha y lugar.
 - Público adulto: datos serios, humor seco; nada infantil.
 - Meta realista: 100 suscriptores a final de diciembre, 1.000 en marzo.
+
+## 8. Regla nueva (15 dic): el peligro desde el fotograma 0
+El oso empezaba con Palito paseando tranquilo y el oso no salía hasta el segundo 1,5. A partir de ahora, todos los vídeos arrancan con el peligro ya en pantalla, el texto grande (¡TIBURÓN!, ¡ÑAC!, ¡ZAS!…) y un golpe de sonido desde el primer fotograma. Nunca empezar con Palito tranquilo.
