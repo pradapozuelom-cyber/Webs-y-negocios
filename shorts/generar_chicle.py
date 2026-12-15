@@ -56,7 +56,7 @@ def bola(d, x, y, r):
 
 def esc_gancho(fr, ui, p, e, ctx):
     t = ctx["t"]
-    pt = tpal(e, "tragar", defecto=0.2)
+    pt = 0.0
     ps = tpal(e, "siete", defecto=0.65)
     fr.alpha_composite(st.grad((255, 200, 120), (250, 150, 110)))
     d = ImageDraw.Draw(fr, "RGBA")
@@ -71,13 +71,15 @@ def esc_gancho(fr, ui, p, e, ctx):
         bola(d, hc[0], y, 22)
         texto(ImageDraw.Draw(ui, "RGBA"), (hc[0] + 200, hc[1]), "¡GLUP!", 80, BLANCO, stroke=8)
     du = ImageDraw.Draw(ui, "RGBA")
+    if p < ps:
+        texto(du, (W / 2, 440), "¡SE LO TRAGÓ!", int(120 * aparece(p, -0.08)), (255, 70, 50), stroke=12)
     if p > ps:
         k = aparece(p, ps)
         du.rounded_rectangle([W / 2 - 270 * k, 380, W / 2 + 270 * k, 700], 30, fill=BLANCO, outline=NEGRO, width=8)
         du.rectangle([W / 2 - 270 * k, 380, W / 2 + 270 * k, 470], fill=(220, 40, 50))
         texto(du, (W / 2, 425), "CALENDARIO", int(44 * k), BLANCO)
         texto(du, (W / 2, 590), "7 AÑOS", int(110 * k), NEGRO)
-    ctx["cam"] = (1.0 + 0.1 * p, W / 2, 900)
+    ctx["cam"] = (1.0 + 0.1 * p, W / 2, 900, math.sin(t * 50) * 8 * (p < 0.12), 0)
 
 
 def esc_viaje(fr, ui, p, e, ctx):
@@ -164,6 +166,7 @@ ESC = {"gancho": esc_gancho, "viaje": esc_viaje, "sale": esc_sale, "real": esc_r
        "cierre": ep.cierre_pregunta("¿TÚ TAMBIÉN", "TE LO CREÍAS?")}
 INTENSIDAD = {"gancho": 0.7, "viaje": 0.5, "sale": 0.4, "real": 0.9, "cierre": 0.4}
 EFECTOS = [
+    ("gancho", None, 0.0, "boom", 1.2),
     ("gancho", "tragar", 0, "blup", 2.0), ("gancho", "siete", 0, "boom", 1.0),
     ("viaje", "Mentira", 0, "boom", 1.1), ("viaje", "camino", 0, "blup", 1.5),
     ("sale", None, 0.05, "tic", 1.0), ("sale", None, 0.2, "tic", 1.0), ("sale", None, 0.35, "tic", 1.0),

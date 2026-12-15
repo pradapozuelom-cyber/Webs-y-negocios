@@ -87,7 +87,7 @@ def esc_gancho(fr, ui, p, e, ctx):
     pv = tpal(e, "víbora", defecto=0.3)
     pa = tpal(e, "amigo", defecto=0.6)
     pc = tpal(e, "chuparle", defecto=0.8)
-    mordido = p > pv
+    mordido = True
     if not mordido:
         pts = stick(d, 330, 1560, 0.7, st.pose_andar(t * 7), cara="feliz", t=t)
     else:
@@ -95,16 +95,16 @@ def esc_gancho(fr, ui, p, e, ctx):
         pie = (pts["pie0"][0] - 40, pts["pie0"][1] - 20)
         for k in (-14, 14):
             d.ellipse([pie[0] + k - 7, pie[1] - 7, pie[0] + k + 7, pie[1] + 7], fill=(220, 30, 40))
-    vibora(d, 640 - 120 * eo(cl(p / max(pv, 0.1))), 1540, 0.9, t, mira=-1, ataque=1.0 if pv - 0.05 < p < pv + 0.1 else 0.0)
+    vibora(d, 520, 1540, 0.9, t, mira=-1, ataque=1.0 if p < 0.15 else 0.0)
     if p > pa:
         k = eo(cl((p - pa) / 0.15))
         stick(d, W + 150 - 330 * k, 1600, 0.7, dict(lean=-25 if p > pc else 0, piernas=[(10, 0), (-10, 0)], brazos=[(60, 90), (40, 80)]),
               cara="listo", t=t, mira=-1, sombrero="pelo")
     du = ImageDraw.Draw(ui, "RGBA")
     if mordido:
-        texto(du, (W / 2, 440), "¡ÑAC!", int(170 * aparece(p, pv)), (255, 70, 50), stroke=14)
-        pildora(du, W / 2, 610, "VÍBORA", int(64 * aparece(p, pv + 0.05)), PIEL, BLANCO)
-    ctx["cam"] = (1.0 + 0.06 * p, W / 2, 1300, math.sin(t * 50) * 8 * (pv < p < pv + 0.1), 0)
+        texto(du, (W / 2, 440), "¡ÑAC!", int(170 * aparece(p, -0.08)), (255, 70, 50), stroke=14)
+        pildora(du, W / 2, 610, "VÍBORA", int(64 * aparece(p, pv)), PIEL, BLANCO)
+    ctx["cam"] = (1.0 + 0.06 * p, W / 2, 1300, math.sin(t * 50) * 8 * (p < 0.12), 0)
     ctx["vig"] = ((120, 0, 0), 0.4 * mordido)
 
 
@@ -225,6 +225,7 @@ ESC = {"gancho": esc_gancho, "chupar": esc_chupar, "cuerda": esc_cuerda, "correc
        "cierre": ep.cierre_comparte("MÁNDASELO", "a alguien que salga al campo", "puede salvarle la vida", "vida")}
 INTENSIDAD = {"gancho": 1.0, "chupar": 0.7, "cuerda": 0.7, "correcto": 0.5, "dato": 0.9, "cierre": 0.4}
 EFECTOS = [
+    ("gancho", None, 0.0, "boom", 1.2),
     ("gancho", None, 0.02, "siseo", 1.0), ("gancho", "víbora", 0, "boom", 1.2),
     ("chupar", "película", 0, "boom", 0.9), ("chupar", "bacterias", 0, "pop", 1.0),
     ("cuerda", "Tampoco", 0, "boom", 1.0), ("cuerda", "cortes", 0, "crack", 0.8), ("cuerda", "hielo", 0, "crack", 0.8),

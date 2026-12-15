@@ -71,10 +71,10 @@ def esc_gancho(fr, ui, p, e, ctx):
     pm = tpal(e, "medusa", defecto=0.35)
     pa = tpal(e, "amigo", defecto=0.6)
     pb = tpal(e, "bañador", defecto=0.85)
-    picado = p > pm
+    picado = True
     pts = stick(d, 380, 1520, 0.7, dict(lean=-10, piernas=[(10, 0), (-50, 60)], brazos=[(140, 160), (-140, -160)]) if picado else st.POSES["pie"],
                 cara="susto" if picado else "feliz", t=t)
-    medusa(fr, 560 - 80 * eo(cl(p / 0.35)), 1120, 0.8, t)
+    medusa(fr, 480, 1120, 0.8, t)
     if picado:
         pie = pts["pie1"]
         for k in range(4):
@@ -85,10 +85,10 @@ def esc_gancho(fr, ui, p, e, ctx):
               cara="listo", t=t, mira=-1, sombrero="pelo")
     du = ImageDraw.Draw(ui, "RGBA")
     if picado:
-        texto(du, (W / 2, 440), "¡ZAS!", int(170 * aparece(p, pm)), (255, 70, 50), stroke=14)
+        texto(du, (W / 2, 440), "¡ZAS!", int(170 * aparece(p, -0.08)), (255, 70, 50), stroke=14)
     if p > pb:
         pildora(du, W / 2, 620, "¿QUÉ HACES?", int(70 * aparece(p, pb)), AMARILLO, NEGRO)
-    ctx["cam"] = (1.0 + 0.06 * p, W / 2, 1300, math.sin(t * 50) * 8 * (pm < p < pm + 0.1), 0)
+    ctx["cam"] = (1.0 + 0.06 * p, W / 2, 1300, math.sin(t * 50) * 8 * (p < 0.12), 0)
     ctx["vig"] = ((120, 0, 0), 0.35 * picado)
 
 
@@ -208,6 +208,7 @@ ESC = {"gancho": esc_gancho, "mito": esc_mito, "correcto": esc_correcto, "avispa
        "cierre": ep.cierre_pregunta("¿TE HA PICADO", "UNA MEDUSA?")}
 INTENSIDAD = {"gancho": 0.9, "mito": 0.8, "correcto": 0.5, "avispa": 0.95, "cierre": 0.4}
 EFECTOS = [
+    ("gancho", None, 0.0, "boom", 1.2),
     ("gancho", "medusa", 0, "boom", 1.2), ("gancho", "bañador", 0, "pop", 1.0),
     ("mito", "Ni", 0, "boom", 1.0), ("mito", "veneno", 0, "crack", 0.8),
     ("correcto", "tampoco", 0, "boom", 0.8),

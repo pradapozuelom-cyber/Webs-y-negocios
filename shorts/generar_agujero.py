@@ -68,18 +68,18 @@ def esc_gancho(fr, ui, p, e, ctx):
     t = ctx["t"]
     fr.alpha_composite(FONDOS["esp"])
     d = ImageDraw.Draw(fr, "RGBA")
-    pa = tpal(e, "agujero", defecto=0.45)
+    pa = 0.0
     tierra(d, t)
     du = ImageDraw.Draw(ui, "RGBA")
     if p < pa:
         stick(d, CX - 90, CY - R + 10, 0.45, dict(lean=-20, piernas=[(30, 40), (-10, 10)], brazos=[(150, 160), (130, 150)]), cara="feliz", t=t, mira=1, bob=False)
         ctx["cam"] = (1.6, CX, CY - R)
     else:
-        q = cl((p - pa) / 0.4)
+        q = cl((p - pa) / 0.7)
         palito_cae(fr, CX, CY - R - 40 + 260 * q * q, t, 180 * q)
         ctx["cam"] = (1.6 - 0.6 * eo(q), CX, CY - R + R * eo(q))
-        texto(du, (W / 2, 440), "¡AL AGUJERO!", int(120 * aparece(p, pa)), AMARILLO, stroke=12)
-        pildora(du, W / 2, 1620 - 60, "12.742 km de lado a lado", int(52 * aparece(p, pa + 0.1)), BLANCO, NEGRO)
+        texto(du, (W / 2, 440), "¡AL AGUJERO!", int(120 * aparece(p, -0.08)), AMARILLO, stroke=12)
+        pildora(du, W / 2, 1620 - 60, "12.742 km de lado a lado", int(52 * aparece(p, 0.45)), BLANCO, NEGRO)
 
 
 def esc_cae(fr, ui, p, e, ctx):
@@ -198,6 +198,7 @@ ESC = {"gancho": esc_gancho, "cae": esc_cae, "calor": esc_calor, "otro": esc_otr
        "cierre": ep.cierre_pregunta("¿Y TÚ,", "SALTARÍAS?")}
 INTENSIDAD = {"gancho": 0.8, "cae": 1.0, "calor": 0.95, "otro": 0.5, "dato": 0.4, "cierre": 0.4}
 EFECTOS = [
+    ("gancho", None, 0.0, "boom", 1.2),
     ("gancho", "agujero", 0, "viento", 1.0), ("cae", None, 0.0, "viento", 1.2), ("cae", None, 0.4, "viento", 1.2),
     ("cae", "veinticinco", 0, "boom", 1.2), ("calor", "cinco", 0, "boom", 1.2), ("calor", "Sol", 0, "ding", 0.8),
     ("otro", "cuarenta", 0, "ding", 0.8), ("otro", "caer", 0, "viento", 0.9),

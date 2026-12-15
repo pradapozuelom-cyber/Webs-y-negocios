@@ -67,7 +67,7 @@ def esc_gancho(fr, ui, p, e, ctx):
     fr.alpha_composite(FONDOS["sup"])
     d = ImageDraw.Draw(fr, "RGBA")
     pa = tpal(e, "aleta", defecto=0.55)
-    fx = W + 200 - (W - 80) * eo(cl((p - 0.1) / 0.9))
+    fx = 760 - 300 * eo(cl(p / 0.9))
     fy = 1240
     d.polygon([(fx - 90, fy), (fx + 10, fy - 230), (fx + 120, fy)], fill=GRIS_OSC)
     for k in range(3):
@@ -75,15 +75,14 @@ def esc_gancho(fr, ui, p, e, ctx):
     v = math.sin(t * 6)
     px, py = 300, 1280
     stick(d, px, py + 260, 0.62, dict(lean=0, piernas=[(10, 0), (-10, 0)], brazos=[(120 + 30 * v, 150), (-120 + 30 * v, -150)]),
-          cara="susto" if p > pa else "feliz", t=t, mira=1, bob=False)
+          cara="susto", t=t, mira=1, bob=False)
     d.rectangle([0, 1250, W, H], fill=(25, 110, 180, 230))
     for x in range(-40, W, 140):
         d.arc([x + (t * 60) % 140, 1240, x + 100 + (t * 60) % 140, 1270], 200, 340, fill=(140, 200, 240), width=5)
     du = ImageDraw.Draw(ui, "RGBA")
-    if p > pa:
-        texto(du, (W / 2, 440), "¡ALETA!", int(160 * aparece(p, pa)), (255, 70, 50), stroke=13)
-    ctx["cam"] = (1.0 + 0.1 * p, W / 2, 1250, math.sin(t * 30) * 4 * (p > pa), 0)
-    ctx["vig"] = ((120, 0, 0), 0.4 * (p > pa))
+    texto(du, (W / 2, 440), "¡TIBURÓN!", int(150 * aparece(p, -0.08)), (255, 70, 50), stroke=13)
+    ctx["cam"] = (1.15 + 0.1 * p, W / 2, 1250, math.sin(t * 30) * 4, 0)
+    ctx["vig"] = ((120, 0, 0), 0.45)
 
 
 def esc_huir(fr, ui, p, e, ctx):
@@ -187,6 +186,7 @@ ESC = {"gancho": esc_gancho, "huir": esc_huir, "punto": esc_punto, "dato": esc_d
        "cierre": ep.cierre_pregunta("¿VOLVERÍAS", "AL AGUA?")}
 INTENSIDAD = {"gancho": 1.0, "huir": 1.0, "punto": 0.7, "dato": 0.4, "cierre": 0.4}
 EFECTOS = [
+    ("gancho", None, 0.0, "boom", 1.2),
     ("gancho", "aleta", 0, "boom", 1.2), ("gancho", None, 0.1, "splash", 0.6),
     ("huir", None, 0.05, "splash", 0.9), ("huir", "Mala", 0, "boom", 1.0), ("huir", "despacio", 0, "ding", 0.8),
     ("punto", "nariz", 0, "pop", 0.9), ("punto", "ojos", 0, "ding", 0.9), ("punto", "agallas", 0, "ding", 0.9), ("punto", "débil", 0, "boom", 0.9),
